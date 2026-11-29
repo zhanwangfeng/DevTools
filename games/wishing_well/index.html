@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="许愿池 — 每天一枚心愿币，把心愿交给水。" />
+  <meta name="theme-color" content="#04101d" />
+  <title>许愿池 · 每天，也来许个愿</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-row">
+        <a class="icon-btn" href="../" aria-label="返回游戏列表" title="返回游戏列表">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
+          </svg>
+        </a>
+        <div class="brand" aria-label="许愿池">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+          </svg>
+          <span>许愿池</span>
+        </div>
+      </div>
+
+      <div class="moment-bar" aria-label="此刻信息">
+        <span class="moment-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+          </svg>
+          <span id="todayDate">—</span>
+        </span>
+        <span class="moment-item moment-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+          </svg>
+          <span id="currentTime">--:--:--</span>
+        </span>
+        <button class="moment-item moment-location" id="locationBtn" type="button" aria-label="开启定位获取位置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span id="locationText">开启定位</span>
+        </button>
+        <span class="moment-weather" id="weatherItem" hidden>
+          <svg class="weather-icon" id="weatherIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="weatherText"></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="mainShareBtn" aria-label="生成分享图" title="生成分享图">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.6" />
+          <circle cx="6" cy="12" r="2.6" />
+          <circle cx="18" cy="19" r="2.6" />
+          <path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4" />
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="soundToggle" aria-label="开启背景音乐" title="背景音乐">
+        <svg class="ico-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="m16 9 4 6m0-6-4 6" />
+        </svg>
+        <svg class="ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" />
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="drawerToggle" aria-label="打开收藏册" title="收藏册">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M9 4v16M15 9h3M15 13h3" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="hero">
+    <p class="eyebrow">WISH POND</p>
+    <h1>今天也要许个愿</h1>
+    <p class="daily-line" id="dailyText">正在听水说话…</p>
+
+    <form class="wish-form" id="wishForm" autocomplete="off">
+      <div class="input-wrap">
+        <input id="wishInput" type="text" maxlength="60" placeholder="写下今天的心愿…" aria-label="心愿内容" />
+        <span class="counter" id="charCount">0/60</span>
+      </div>
+      <button class="submit-btn" type="submit">
+        <span id="submitLabel">投币许愿</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 8v8M9.5 10h5" />
+        </svg>
+      </button>
+    </form>
+    <p class="wish-done" id="wishDone" hidden>今日心愿已沉入池底，明日再来</p>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="收藏册">
+    <div class="drawer-header">
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="wishes" role="tab" aria-selected="false">心愿墙</button>
+        <button class="tab" data-tab="cabinet" role="tab" aria-selected="false">心愿币</button>
+        <button class="tab active" data-tab="cards" role="tab" aria-selected="true">心愿卡</button>
+      </div>
+      <button class="close-drawer" id="closeDrawer" aria-label="关闭收藏册">&times;</button>
+    </div>
+
+    <div class="tab-panel hidden" id="panelWishes">
+      <div class="panel-note">沉在池底的心愿，把鼠标移过去看看。</div>
+      <ul class="wish-list" id="wishList"></ul>
+      <p class="wall-empty" id="wallEmpty">还没有心愿，来许下第一个吧。</p>
+    </div>
+
+    <div class="tab-panel hidden" id="panelCabinet">
+      <p class="daily-detail" id="dailyDetail">今日币 · —</p>
+      <div class="cabinet-summary">
+        <div><span class="summary-value" id="cabStreak">0</span><span class="summary-label">连续天数</span></div>
+        <div><span class="summary-value" id="cabProgress">0/12</span><span class="summary-label">本轮收集</span></div>
+        <div><span class="summary-value" id="cabTotal">0</span><span class="summary-label">累计心愿</span></div>
+      </div>
+      <div class="cabinet-cycle" id="cabinetCycle">第 1 轮 · 每天一枚，错过不可补</div>
+      <div class="cabinet-grid" id="cabinetGrid"></div>
+      <div class="rarity-legend">
+        <span><i class="dot copper"></i>铜币</span>
+        <span><i class="dot silver"></i>银币</span>
+        <span><i class="dot gold"></i>金币</span>
+        <span><i class="dot star"></i>星币</span>
+      </div>
+      <p class="cabinet-note">每天 0 点刷新，12 天为一轮。未领取的日子会留下一枚灰色空位。</p>
+    </div>
+
+    <div class="tab-panel" id="panelCards">
+      <p class="panel-note">每次许愿，水都会回赠一张卡。</p>
+      <div class="cabinet-summary">
+        <div><span class="summary-value" id="cardCount">0/144</span><span class="summary-label">已收集</span></div>
+        <div><span class="summary-value" id="cardStar">0</span><span class="summary-label">星卡</span></div>
+        <div><span class="summary-value" id="cardGold">0</span><span class="summary-label">金卡</span></div>
+      </div>
+      <div class="card-album" id="cardAlbum"></div>
+      <div class="rarity-legend">
+        <span><i class="dot copper"></i>铜卡</span>
+        <span><i class="dot silver"></i>银卡</span>
+        <span><i class="dot gold"></i>金卡</span>
+        <span><i class="dot star"></i>星卡</span>
+      </div>
+      <button class="share-btn" id="shareBtn">生成分享图</button>
+    </div>
+  </aside>
+
+  <div class="reveal" id="reveal" aria-hidden="true">
+    <div class="reveal-backdrop"></div>
+    <div class="reveal-inner">
+      <p class="reveal-eyebrow">水回赠你一张卡</p>
+      <div class="reveal-stage" id="revealStage"></div>
+      <p class="reveal-rarity" id="revealRarity"></p>
+      <button class="reveal-btn" id="claimCard">收下 · 看看卡册</button>
+    </div>
+  </div>
+
+  <div class="coin-tooltip" id="coinTooltip" aria-hidden="true"></div>
+
+  <div class="coin-hint" id="coinHint" aria-hidden="true">
+    <button class="coin-hint-close" id="coinHintClose" aria-label="关闭提示">&times;</button>
+    <p class="coin-hint-title" id="coinHintTitle">今日心愿币</p>
+    <p class="coin-hint-desc" id="coinHintDesc" hidden></p>
+    <button class="coin-hint-recycle" id="coinHintRecycle">回收并重许</button>
+  </div>
+
+  <div class="share-modal" id="shareModal" aria-hidden="true">
+    <div class="share-backdrop" id="shareBackdrop"></div>
+    <div class="share-dialog" role="dialog" aria-modal="true" aria-label="分享许愿池">
+      <button class="share-close" id="shareClose" aria-label="关闭预览">&times;</button>
+      <p class="share-eyebrow">WISH POND · 分享图预览</p>
+      <h2>把今天的心愿分享出去</h2>
+      <div class="share-preview"><img id="sharePreview" alt="我的许愿池分享图预览" /></div>
+      <div class="share-actions">
+        <button class="share-action primary" id="downloadShare">下载图片</button>
+        <button class="share-action" id="systemShare">分享</button>
+        <button class="share-action" id="copyShare">复制图片</button>
+      </div>
+      <p class="share-hint" id="shareHint" hidden></p>
+    </div>
+  </div>
+
+  <div class="welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-label="欢迎来到许愿池" aria-hidden="false">
+    <div class="welcome-backdrop" aria-hidden="true"></div>
+    <div class="welcome-dialog">
+      <p class="welcome-eyebrow">WISH POND</p>
+      <h2>欢迎来到许愿池</h2>
+      <p class="welcome-desc">每天一枚心愿币，把心愿交给水。<br />写下今天的心愿，听听水会回赠你什么。</p>
+      <button class="welcome-confirm" id="welcomeConfirm" type="button">确定</button>
+    </div>
+  </div>
+
+  <div class="debug-wrap" id="debugWrap">
+    <button class="debug-toggle" id="debugToggle" type="button" aria-label="打开调试面板">调试</button>
+    <div class="debug-panel hidden" id="debugPanel">
+      <label>时段
+        <select id="debugTime">
+          <option value="auto">自动（按本机时间）</option>
+          <option value="deepNight">深夜 23–05</option>
+          <option value="dawn">拂晓 05–07</option>
+          <option value="morning">清晨 07–10</option>
+          <option value="day">白昼 10–17</option>
+          <option value="dusk">黄昏 17–20</option>
+          <option value="night">晚间 20–23</option>
+        </select>
+      </label>
+      <label>天气
+        <select id="debugWeather">
+          <option value="auto">自动（按定位）</option>
+          <option value="none">无数据</option>
+          <option value="clear">晴</option>
+          <option value="overcast">阴</option>
+          <option value="lightRain">小雨</option>
+          <option value="heavyRain">大雨</option>
+          <option value="snow">雪</option>
+        </select>
+      </label>
+      <button class="debug-reset" id="debugReset" type="button">恢复自动</button>
+    </div>
+  </div>
+
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>
