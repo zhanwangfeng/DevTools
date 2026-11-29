@@ -63,6 +63,7 @@
   });
   const DING_SRC = 'assets/audio/coin-ding.mp3';
   const SPLASH_SRC = 'assets/coin-splash.wav';
+  const IP_GEO_URLS = ['https://get.geojs.io/v1/ip/geo.json', 'https://ipwho.is/'];
   const MUSIC_VOLUME = 0.34;
   const MUSIC_RATE = 1;
   const MUSIC_FADE_MS = 3000;
@@ -668,24 +669,31 @@
     if (!window.fetch) return;
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(4) +
       '&longitude=' + lon.toFixed(4) + '&current=temperature_2m,weather_code&timezone=auto';
-    fetch(url).then(function (res) {
-      if (!res.ok) throw new Error('weather request failed');
-      return res.json();
-    }).then(function (data) {
-      if (token !== locationRequestId) return;
-      const current = data && data.current;
-      if (!current || typeof current.temperature_2m !== 'number' || typeof current.weather_code !== 'number') {
-        throw new Error('weather data missing');
-      }
-      const info = weatherInfo(current.weather_code);
-      weatherIcon.innerHTML = WEATHER_ICONS[info.icon] || WEATHER_ICONS.sun;
-      weatherText.textContent = info.label + ' ' + Math.round(current.temperature_2m) + '°';
-      weatherItem.hidden = false;
-      actualWeatherScene = info.scene || 'none';
-      applyScene();
-    }).catch(function () {
-      if (token === locationRequestId) hideWeather();
-    });
+    // 移动网络下请求可能长时间挂起，超时后按无天气处理
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(function () { controller.abort(); }, 9000) : null;
+    fetch(url, controller ? { signal: controller.signal } : undefined)
+      .then(function (res) {
+        if (!res.ok) throw new Error('weather request failed');
+        return res.json();
+      })
+      .then(function (data) {
+        if (token !== locationRequestId) return;
+        const current = data && data.current;
+        if (!current || typeof current.temperature_2m !== 'number' || typeof current.weather_code !== 'number') {
+          throw new Error('weather data missing');
+        }
+        const info = weatherInfo(current.weather_code);
+        weatherIcon.innerHTML = WEATHER_ICONS[info.icon] || WEATHER_ICONS.sun;
+        weatherText.textContent = info.label + ' ' + Math.round(current.temperature_2m) + '°';
+        weatherItem.hidden = false;
+        actualWeatherScene = info.scene || 'none';
+        applyScene();
+      })
+      .catch(function () {
+        if (token === locationRequestId) hideWeather();
+      })
+      .then(function () { if (timer) clearTimeout(timer); });
   }
 
   function formatCoords(lat, lon) {
@@ -709,13 +717,43 @@
     });
   }
 
+  // 设备定位不可用时，用网络定位兜底获取天气
+  function loadWeatherByIp(token) {
+    if (!window.fetch) return;
+    let index = 0;
+    function tryNext() {
+      if (index >= IP_GEO_URLS.length || token !== locationRequestId) return;
+      const url = IP_GEO_URLS[index++];
+      fetch(url, { mode: 'cors' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || data.success === false || token !== locationRequestId) { tryNext(); return; }
+          const lat = parseFloat(data.latitude);
+          const lon = parseFloat(data.longitude);
+          if (!isFinite(lat) || !isFinite(lon)) { tryNext(); return; }
+          locationText.textContent = data.city || data.region || '按网络位置';
+          locationBtn.setAttribute('aria-label', '重新获取位置');
+          loadWeather(lat, lon, token);
+        })
+        .catch(function () { tryNext(); });
+    }
+    tryNext();
+  }
+
   function requestLocation() {
+    const token = ++locationRequestId;
     if (!navigator.geolocation) {
       locationText.textContent = '设备不支持定位';
       hideWeather();
+      loadWeatherByIp(token);
       return;
     }
-    const token = ++locationRequestId;
+    if (!window.isSecureContext) {
+      locationText.textContent = '需 https 才能定位';
+      hideWeather();
+      loadWeatherByIp(token);
+      return;
+    }
     locationText.textContent = '正在定位…';
     hideWeather();
     navigator.geolocation.getCurrentPosition(function (pos) {
@@ -728,9 +766,11 @@
       loadWeather(lat, lon, token);
     }, function (err) {
       if (token !== locationRequestId) return;
-      locationText.textContent = err && err.code === 1 ? '位置未授权' : '定位失败';
+      const code = err && err.code;
+      locationText.textContent = code === 1 ? '位置未授权' : (code === 3 ? '定位超时' : '定位失败');
       hideWeather();
-    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+      loadWeatherByIp(token);
+    }, { enableHighAccuracy: false, timeout: 25000, maximumAge: 300000 });
   }
 
   function renderWishes() {
