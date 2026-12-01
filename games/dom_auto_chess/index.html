@@ -152,6 +152,35 @@
   .algo-btn:hover { filter: brightness(1.2); }
   .algo-back { display: block; margin-top: 18px; width: 100%; }
 
+  /* 战报图预览 */
+  #reportModal { z-index: 130; }
+  .report-card { width: min(520px, 100%); }
+  .report-preview {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: #0b1020; max-height: 58vh; overflow-y: auto;
+  }
+  .report-preview img {
+    display: block; width: 100%; height: auto;
+    -webkit-touch-callout: default; -webkit-user-select: auto;
+    user-select: auto; pointer-events: auto; touch-action: auto;
+  }
+  .report-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .report-actions button { flex: 1 1 0; min-width: 110px; padding: 10px 10px; font-size: 13px; }
+  .report-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--gold); }
+  .toast {
+    position: fixed; left: 50%; bottom: 34px; z-index: 200;
+    transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+    padding: 10px 18px; border-radius: 10px; font-size: 13px;
+    background: rgba(20,26,44,.96); border: 1px solid var(--line); color: var(--text);
+    box-shadow: 0 12px 32px rgba(0,0,0,.45);
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 640px) {
+    .report-actions { flex-direction: column; }
+    .report-actions button { width: 100%; }
+  }
+
   .board-col { min-width: 0; }
   .board-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
   .phase { font-size: 12px; color: var(--muted); }
@@ -215,6 +244,8 @@
   .result .winner.a { color: #8ecbff; }
   .result .winner.b { color: #ffaaaa; }
   .result .detail { font-size: 12px; color: var(--muted); max-width: 80%; }
+  .result-actions { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  .result-actions button { padding: 10px 20px; font-size: 13px; }
   .log-panel { margin-top: 16px; padding: 14px 16px; }
   .log-head { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
   .log {
@@ -352,12 +383,38 @@
   </div>
 </div>
 
+<div class="modal hidden" id="reportModal">
+  <div class="modal-card report-card">
+    <button class="modal-close" id="reportClose" aria-label="关闭">×</button>
+    <div class="modal-kicker">BATTLE REPORT · 战报图预览</div>
+    <div class="modal-title">本局战报</div>
+    <div class="report-preview"><img id="reportImg" alt="自走棋战报图预览" /></div>
+    <div class="report-actions">
+      <button class="btn-main" id="reportDownload">下载战报图</button>
+      <button class="btn-ghost" id="reportShare">系统分享</button>
+      <button class="btn-ghost" id="reportCopy">复制图片</button>
+    </div>
+    <div class="report-hint hidden" id="reportHint"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
 (() => {
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const el = { urlA: $("urlA"), urlB: $("urlB"), analyzeBtn: $("analyzeBtn"), demoBtn: $("demoBtn"), status: $("status"), setup: $("setup"), arena: $("arena"), board: $("board"), phaseText: $("phaseText"), fightBtn: $("fightBtn"), resetBtn: $("resetBtn"), speedBtn: $("speedBtn"), backBtn: $("backBtn"), log: $("log"), logCount: $("logCount"), logPanel: $("logPanel"), modal: $("detailModal"), modalCard: document.querySelector("#detailModal .modal-card"), modalClose: $("modalClose"), modalKicker: $("modalKicker"), modalTitle: $("modalTitle"), modalBody: $("modalBody"), algoModal: $("algoModal"), algoClose: $("algoClose"), algoBack: $("algoBack"), algoBody: $("algoBody") };
+  const el = { urlA: $("urlA"), urlB: $("urlB"), analyzeBtn: $("analyzeBtn"), demoBtn: $("demoBtn"), status: $("status"), setup: $("setup"), arena: $("arena"), board: $("board"), phaseText: $("phaseText"), fightBtn: $("fightBtn"), resetBtn: $("resetBtn"), speedBtn: $("speedBtn"), backBtn: $("backBtn"), log: $("log"), logCount: $("logCount"), logPanel: $("logPanel"), modal: $("detailModal"), modalCard: document.querySelector("#detailModal .modal-card"), modalClose: $("modalClose"), modalKicker: $("modalKicker"), modalTitle: $("modalTitle"), modalBody: $("modalBody"), algoModal: $("algoModal"), algoClose: $("algoClose"), algoBack: $("algoBack"), algoBody: $("algoBody"), reportModal: $("reportModal"), reportClose: $("reportClose"), reportImg: $("reportImg"), reportDownload: $("reportDownload"), reportShare: $("reportShare"), reportCopy: $("reportCopy"), reportHint: $("reportHint"), toast: $("toast") };
+
+  // ===== 轻提示 =====
+  let toastTimer = 0;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200);
+  }
 
   // ===== 音效（Web Audio 实时合成，无外部音频文件） =====
   const Sound = (() => {
@@ -503,6 +560,9 @@
   let lastFrame = 0;
   let rand = Math.random;
   const logLines = [];
+  const battleEvents = [];   // 战报用的击杀事件流
+  const killCount = { a: 0, b: 0 };
+  let reportData = null;     // 本局战报数据快照
 
   function hash(str) {
     let h = 2166136261;
@@ -1089,6 +1149,15 @@
       target.hp = 0;
       target.alive = false;
       Sound.sfx.die();
+      killCount[attacker.side] = (killCount[attacker.side] || 0) + 1;
+      battleEvents.push({
+        t: battleTime,
+        killer: attacker.side,
+        victim: target.side,
+        name: `${target.cls.name}·${target.label}`,
+        by: `${attacker.cls.name}·${attacker.label}`,
+        dmg: dmg
+      });
       addLog(`${target.side === "a" ? "蓝方" : "红方"}${target.cls.name} 被击倒`, target.side === "a" ? "t-b" : "t-a");
     }
   }
@@ -1153,9 +1222,51 @@
     rafId = requestAnimationFrame(tick);
   }
 
+  function snapshotReport(winner) {
+    const pack = (key) => {
+      const fs = sides[key].fighters;
+      const rar = {};
+      fs.forEach((f) => { rar[f.rarity.name] = (rar[f.rarity.name] || 0) + 1; });
+      return {
+        url: sides[key].url,
+        host: new URL(sides[key].url).hostname,
+        title: sides[key].title,
+        power: sides[key].power,
+        total: fs.length,
+        alive: fs.filter((f) => f.alive).length,
+        kills: killCount[key] || 0,
+        rarities: rar,
+        units: fs.map((f) => ({
+          name: f.cls.name + "·" + f.label,
+          icon: f.cls.icon,
+          side: f.side,
+          stars: f.stars,
+          rarity: f.rarity.name,
+          rarityId: f.rarity.id,
+          rarityColor: f.rarity.color,
+          damage: Math.round(f.damageDone),
+          alive: f.alive,
+          hp: Math.max(0, Math.round(f.hp)),
+          maxHp: f.maxHp,
+          atk: f.atk, def: f.def, spd: f.spd, crit: f.crit
+        }))
+      };
+    };
+    const a = pack("a"), b = pack("b");
+    const all = [...a.units, ...b.units];
+    const top = all.slice().sort((x, y) => y.damage - x.damage).slice(0, 8);
+    reportData = {
+      round, winner, time: battleTime, dateKey: todayKey(),
+      a, b, top,
+      mvp: top.length ? top[0] : null,
+      events: battleEvents.slice(-6)
+    };
+  }
+
   function finish(winner) {
     Sound.sfx[winner ? "win" : "lose"]();
     phase = "done";
+    snapshotReport(winner);
     const overlay = document.createElement("div");
     overlay.className = "result";
     const name = (k) => new URL(sides[k].url).hostname;
@@ -1169,7 +1280,14 @@
     again.className = "btn-main";
     again.textContent = "再战一局";
     again.onclick = startBattle;
-    overlay.appendChild(again);
+    const report = document.createElement("button");
+    report.className = "btn-ghost";
+    report.textContent = "生成战报图";
+    report.onclick = openReportPreview;
+    const actions = document.createElement("div");
+    actions.className = "result-actions";
+    actions.append(again, report);
+    overlay.appendChild(actions);
     el.board.appendChild(overlay);
     addLog(winner ? `战斗结束：${winner === "a" ? "蓝方" : "红方"} 获胜` : "战斗结束：平局");
     setPhaseText();
@@ -1191,6 +1309,10 @@
     round++;
     rand = mulberry32(hash(sides.a.url + ">" + sides.b.url + "#" + round));
     battleTime = 0;
+    battleEvents.length = 0;
+    killCount.a = 0;
+    killCount.b = 0;
+    reportData = null;
     randomizePositions();
     for (const u of allFighters()) {
       u.hp = u.maxHp;
@@ -1232,6 +1354,550 @@
     setPhaseText();
     drawUnits();
   }
+
+  // ===== 战报图：把本局战斗数据画成一张 PNG，可保存 / 系统分享 / 复制 =====
+  const REPORT_W = 1080;
+  let reportDataUrl = "";
+  let reportFileName = "";
+  let reportSavedName = "";
+
+  // 二维码模块矩阵（版本 3，29×29），内容：https://codejson.cn/games/dom_auto_chess/
+  // 直接用矢量方块绘制，避免加载外部图片把 canvas 标记为跨源
+  const REPORT_QR_MODULES = [
+    '11111110110001001111101111111',
+    '10000010111000101110001000001',
+    '10111010001111011011001011101',
+    '10111010110011110100001011101',
+    '10111010011110111101001011101',
+    '10000010001111100011101000001',
+    '11111110101010101010101111111',
+    '00000000110010011111000000000',
+    '10110111000100110111001001011',
+    '11100101011010111001111110001',
+    '00001110000101101000001000110',
+    '00000000010001110010100100001',
+    '10000011100101100111000001100',
+    '11111101111000011001111000111',
+    '01110011010010001111001000111',
+    '00101101101100111001101110010',
+    '01001110111001101011110111010',
+    '01101100001000010000100101110',
+    '10111010110001111000101100100',
+    '00010001011110001101111010100',
+    '11000111000111000111111111100',
+    '00000000100011001110100011111',
+    '11111110110101001011101011010',
+    '10000010101010001010100011011',
+    '10111010010100110100111110111',
+    '10111010111101111000010111001',
+    '10111010110110000010100100101',
+    '10000010010010001000101101010',
+    '11111110111101011110101100010'
+  ];
+  const REPORT_QR_QUIET = 2;
+
+  function drawReportQrCode(g, x, y, size) {
+    const n = REPORT_QR_MODULES.length;
+    const total = n + REPORT_QR_QUIET * 2;
+    const cell = size / total;
+    g.fillStyle = "#ffffff";
+    g.fillRect(x, y, size, size);
+    g.fillStyle = "#0b1020";
+    for (let r = 0; r < n; r++) {
+      const row = REPORT_QR_MODULES[r];
+      for (let c = 0; c < n; c++) {
+        if (row.charAt(c) !== "1") continue;
+        g.fillRect(x + (c + REPORT_QR_QUIET) * cell, y + (r + REPORT_QR_QUIET) * cell, cell + 0.6, cell + 0.6);
+      }
+    }
+  }
+
+  function reportRoundRect(g, x, y, w, h, r) {
+    if (g.roundRect) { g.beginPath(); g.roundRect(x, y, w, h, r); return; }
+    const rr2 = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + rr2, y);
+    g.arcTo(x + w, y, x + w, y + h, rr2);
+    g.arcTo(x + w, y + h, x, y + h, rr2);
+    g.arcTo(x, y + h, x, y, rr2);
+    g.arcTo(x, y, x + w, y, rr2);
+    g.closePath();
+  }
+
+  function reportFitText(g, text, maxWidth) {
+    const s = String(text == null ? "" : text);
+    if (g.measureText(s).width <= maxWidth) return s;
+    let out = s;
+    while (out.length > 1 && g.measureText(out + "…").width > maxWidth) out = out.slice(0, -1);
+    return out + "…";
+  }
+
+  function reportWrap(g, text, maxWidth, maxLines) {
+    const chars = String(text == null ? "" : text);
+    const lines = [];
+    let line = "";
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (line && g.measureText(line + ch).width > maxWidth) {
+        lines.push(line); line = ch;
+        if (lines.length === maxLines) {
+          lines[maxLines - 1] = reportFitText(g, lines[maxLines - 1] + chars.slice(i), maxWidth);
+          return lines;
+        }
+      } else line += ch;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function buildReportCanvas() {
+    const d = reportData;
+    // 先在足够高的临时画布上绘制内容，最后按实际高度裁剪并补背景，避免底部留白或溢出
+    const c = document.createElement("canvas");
+    c.width = REPORT_W;
+    c.height = 3000;
+    const g = c.getContext("2d");
+    const F = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+    // 顶部标识
+    g.fillStyle = "#ffcf6b";
+    g.font = `600 15px ${F}`;
+    g.fillText("DOM ARENA · 战报", 64, 62);
+    g.textAlign = "right";
+    g.fillStyle = "rgba(232,237,247,.5)";
+    g.font = `400 15px ${F}`;
+    g.fillText(`${d.dateKey} · 第 ${d.round} 局 · 用时 ${d.time.toFixed(1)}s`, REPORT_W - 64, 62);
+    g.textAlign = "left";
+
+    // 胜负横幅
+    const winColor = d.winner === "a" ? "#8ecbff" : d.winner === "b" ? "#ffaaaa" : "#d7deee";
+    const winLabel = d.winner === "a" ? "蓝方 获胜" : d.winner === "b" ? "红方 获胜" : "平局";
+    reportRoundRect(g, 56, 92, REPORT_W - 112, 150, 20);
+    g.fillStyle = "rgba(255,255,255,.045)";
+    g.fill();
+    g.strokeStyle = winColor + "66";
+    g.lineWidth = 2;
+    reportRoundRect(g, 56, 92, REPORT_W - 112, 150, 20);
+    g.stroke();
+    g.textAlign = "center";
+    g.font = `42px ${F}`;
+    g.fillText(d.winner ? "🏆" : "🤝", REPORT_W / 2, 152);
+    g.fillStyle = winColor;
+    g.font = `800 42px ${F}`;
+    g.fillText(winLabel, REPORT_W / 2, 202);
+    g.fillStyle = "rgba(232,237,247,.55)";
+    g.font = `400 16px ${F}`;
+    g.fillText(d.winner === "a" ? d.a.host : d.winner === "b" ? d.b.host : d.a.host + "  VS  " + d.b.host, REPORT_W / 2, 226);
+    g.textAlign = "left";
+
+    // 双方战力对比条
+    const barY = 274;
+    const barX = 64, barW = REPORT_W - 128, barH = 30;
+    const total = Math.max(1, d.a.power + d.b.power);
+    const wA = barW * (d.a.power / total);
+    reportRoundRect(g, barX, barY, barW, barH, 15);
+    g.save();
+    g.clip();
+    const gradA = g.createLinearGradient(barX, 0, barX + wA, 0);
+    gradA.addColorStop(0, "#1d5fa8");
+    gradA.addColorStop(1, "#4aa8ff");
+    g.fillStyle = gradA;
+    g.fillRect(barX, barY, wA, barH);
+    const gradB = g.createLinearGradient(barX + wA, 0, barX + barW, 0);
+    gradB.addColorStop(0, "#a83232");
+    gradB.addColorStop(1, "#ff6b6b");
+    g.fillStyle = gradB;
+    g.fillRect(barX + wA, barY, barW - wA, barH);
+    g.restore();
+    g.strokeStyle = "rgba(255,255,255,.14)";
+    g.lineWidth = 1;
+    reportRoundRect(g, barX, barY, barW, barH, 15);
+    g.stroke();
+
+    g.fillStyle = "#8ecbff";
+    g.font = `700 20px ${F}`;
+    g.fillText(`蓝方 ${d.a.power.toLocaleString()}`, barX, barY - 12);
+    g.textAlign = "right";
+    g.fillStyle = "#ffaaaa";
+    g.fillText(`红方 ${d.b.power.toLocaleString()}`, barX + barW, barY - 12);
+    g.textAlign = "left";
+    g.fillStyle = "rgba(232,237,247,.42)";
+    g.font = `400 13px ${F}`;
+    g.fillText(`存活 ${d.a.alive}/${d.a.total}`, barX, barY + barH + 22);
+    g.textAlign = "right";
+    g.fillText(`存活 ${d.b.alive}/${d.b.total}`, barX + barW, barY + barH + 22);
+    g.textAlign = "left";
+
+    // 关键数据卡片
+    const cards = [
+      { label: "总击杀", value: String(d.a.kills + d.b.kills), sub: `蓝 ${d.a.kills} · 红 ${d.b.kills}`, color: "#ffcf6b" },
+      { label: "MVP", value: d.mvp ? d.mvp.icon + " " + d.mvp.name.split("·")[0] : "—", sub: d.mvp ? `${d.mvp.rarity} · ${d.mvp.damage} 伤害` : "无输出", color: d.mvp ? d.mvp.rarityColor : "#8e9ab5" },
+      { label: "最强品质", value: (() => {
+        const best = d.top.reduce((acc, u) => {
+          const idx = RARITIES.findIndex((r) => r.id === u.rarityId);
+          return idx > acc ? idx : acc;
+        }, 0);
+        return RARITIES[best].name;
+      })(), sub: "按 md5 每日抽取", color: (() => {
+        const best = d.top.reduce((acc, u) => {
+          const idx = RARITIES.findIndex((r) => r.id === u.rarityId);
+          return idx > acc ? idx : acc;
+        }, 0);
+        return RARITIES[best].color;
+      })() },
+      { label: "作战时长", value: d.time.toFixed(1) + "s", sub: `品质日 ${d.dateKey}`, color: "#4aa8ff" }
+    ];
+    const cw = (REPORT_W - 128 - 3 * 16) / 4;
+    cards.forEach((card, i) => {
+      const x = 64 + i * (cw + 16);
+      const y = 366;
+      reportRoundRect(g, x, y, cw, 116, 16);
+      g.fillStyle = "rgba(255,255,255,.045)";
+      g.fill();
+      g.strokeStyle = card.color + "44";
+      g.lineWidth = 1;
+      reportRoundRect(g, x, y, cw, 116, 16);
+      g.stroke();
+      g.fillStyle = "rgba(232,237,247,.5)";
+      g.font = `400 13px ${F}`;
+      g.fillText(card.label, x + 18, y + 30);
+      g.fillStyle = card.color;
+      g.font = `700 28px ${F}`;
+      g.fillText(reportFitText(g, card.value, cw - 36), x + 18, y + 68);
+      g.fillStyle = "rgba(232,237,247,.42)";
+      g.font = `400 12px ${F}`;
+      g.fillText(reportFitText(g, card.sub, cw - 36), x + 18, y + 94);
+    });
+
+    // 伤害榜
+    g.fillStyle = "#ffcf6b";
+    g.font = `600 16px ${F}`;
+    g.fillText("伤害榜 TOP 8", 64, 536);
+    let rowY = 566;
+    const maxDmg = Math.max(1, d.top[0] ? d.top[0].damage : 1);
+    d.top.forEach((u, i) => {
+      const h = 54;
+      reportRoundRect(g, 64, rowY, REPORT_W - 128, h, 12);
+      g.fillStyle = "rgba(255,255,255,.035)";
+      g.fill();
+      g.strokeStyle = u.rarityColor + "33";
+      g.lineWidth = 1;
+      reportRoundRect(g, 64, rowY, REPORT_W - 128, h, 12);
+      g.stroke();
+
+      g.fillStyle = "rgba(232,237,247,.45)";
+      g.font = `700 15px ${F}`;
+      g.textAlign = "center";
+      g.fillText(String(i + 1), 88, rowY + 33);
+      g.textAlign = "left";
+
+      g.fillStyle = u.rarityColor;
+      g.beginPath();
+      g.arc(116, rowY + 27, 5, 0, Math.PI * 2);
+      g.fill();
+
+      g.font = `22px ${F}`;
+      g.fillText(u.icon, 132, rowY + 36);
+      g.fillStyle = "#e8edf7";
+      g.font = `600 16px ${F}`;
+      g.fillText(reportFitText(g, u.name, 250), 172, rowY + 25);
+      g.fillStyle = u.rarityColor;
+      g.font = `400 12px ${F}`;
+      g.fillText(`${u.rarity} · ${"★".repeat(u.stars)}${"☆".repeat(5 - u.stars)}`, 172, rowY + 44);
+
+      // 伤害条
+      const bx = 470, bw = 420, by = rowY + 20, bh = 14;
+      reportRoundRect(g, bx, by, bw, bh, 7);
+      g.fillStyle = "rgba(255,255,255,.07)";
+      g.fill();
+      const fw = Math.max(4, bw * (u.damage / maxDmg));
+      const gd = g.createLinearGradient(bx, 0, bx + fw, 0);
+      gd.addColorStop(0, u.side === "a" ? "#1d5fa8" : "#a83232");
+      gd.addColorStop(1, u.side === "a" ? "#4aa8ff" : "#ff6b6b");
+      g.fillStyle = gd;
+      reportRoundRect(g, bx, by, fw, bh, 7);
+      g.fill();
+
+      g.textAlign = "right";
+      g.fillStyle = "#e8edf7";
+      g.font = `700 20px ${F}`;
+      g.fillText(String(u.damage), REPORT_W - 84, rowY + 34);
+      g.fillStyle = u.side === "a" ? "rgba(142,203,255,.75)" : "rgba(255,170,170,.75)";
+      g.font = `400 11px ${F}`;
+      g.fillText(u.side === "a" ? "蓝方" : "红方", REPORT_W - 84, rowY + 47);
+      g.textAlign = "left";
+      rowY += h + 10;
+    });
+
+    // 品质分布
+    const distY = rowY + 24;
+    g.fillStyle = "#ffcf6b";
+    g.font = `600 16px ${F}`;
+    g.fillText("品质分布", 64, distY);
+    // 先算好每方的徽章排布，再据此决定面板高度，避免面板留大片空白
+    const distLayout = [["a", d.a], ["b", d.b]].map(([key, side], si) => {
+      const x = 64 + si * ((REPORT_W - 128) / 2 + 8);
+      const w = (REPORT_W - 128) / 2 - 8;
+      const ordered = RARITIES.filter((r) => side.rarities[r.name]);
+      const rows = [];
+      let row = [];
+      let px = x + 18;
+      ordered.forEach((r) => {
+        const label = `${r.name}×${side.rarities[r.name]}`;
+        g.font = `600 13px ${F}`;
+        const tw = g.measureText(label).width + 18;
+        if (row.length && px + tw > x + w - 14) { rows.push(row); row = []; px = x + 18; }
+        row.push({ label, r, tw });
+        px += tw + 8;
+      });
+      if (row.length) rows.push(row);
+      return { key, side, x, w, rows };
+    });
+    const distRows = Math.max(1, ...distLayout.map((s) => s.rows.length));
+    const distH = 54 + distRows * 30 + 8;
+    distLayout.forEach(({ key, side, x, w, rows }) => {
+      const y = distY + 18;
+      reportRoundRect(g, x, y, w, distH, 14);
+      g.fillStyle = "rgba(255,255,255,.035)";
+      g.fill();
+      g.strokeStyle = (key === "a" ? "rgba(74,168,255,.28)" : "rgba(255,107,107,.28)");
+      g.lineWidth = 1;
+      reportRoundRect(g, x, y, w, distH, 14);
+      g.stroke();
+      g.fillStyle = key === "a" ? "#8ecbff" : "#ffaaaa";
+      g.font = `700 15px ${F}`;
+      g.fillText(`${key === "a" ? "蓝方" : "红方"} · ${side.host}`, x + 18, y + 28);
+      rows.forEach((row, ri) => {
+        let px = x + 18;
+        const py = y + 54 + ri * 30;
+        row.forEach(({ label, r, tw }) => {
+          reportRoundRect(g, px, py - 17, tw, 24, 12);
+          g.fillStyle = r.color + "26";
+          g.fill();
+          g.strokeStyle = r.color + "77";
+          g.lineWidth = 1;
+          reportRoundRect(g, px, py - 17, tw, 24, 12);
+          g.stroke();
+          g.fillStyle = r.color;
+          g.font = `600 13px ${F}`;
+          g.fillText(label, px + 9, py);
+          px += tw + 8;
+        });
+      });
+    });
+
+    // 击杀时间线
+    const tlY = distY + 18 + distH + 34;
+    g.fillStyle = "#ffcf6b";
+    g.font = `600 16px ${F}`;
+    g.fillText("关键战况", 64, tlY);
+    const events = d.events.slice().reverse();
+    if (!events.length) {
+      g.fillStyle = "rgba(232,237,247,.4)";
+      g.font = `400 13px ${F}`;
+      g.fillText("本局无击杀记录", 64, tlY + 26);
+    }
+    events.forEach((ev, i) => {
+      const y = tlY + 28 + i * 30;
+      g.fillStyle = ev.killer === "a" ? "rgba(142,203,255,.8)" : "rgba(255,170,170,.8)";
+      g.font = `400 13px ${F}`;
+      g.fillText(`${ev.t.toFixed(1)}s`, 64, y);
+      g.fillStyle = "rgba(232,237,247,.72)";
+      g.font = `400 13px ${F}`;
+      g.fillText(reportFitText(g, `${ev.by} 击败 ${ev.name}`, 780), 118, y);
+    });
+
+    // 页脚 + 右下角二维码
+    // 二维码 33 个模块（含 2 模块静区），尺寸取 165px 让每格正好 5px，边缘更锐利
+    const qrSize = 165;
+    const qrX = REPORT_W - 64 - qrSize;
+    const fy = tlY + 28 + Math.max(events.length, 1) * 30 + 22;
+    const qrY = fy + 20;
+    g.strokeStyle = "rgba(255,255,255,.08)";
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(64, fy);
+    g.lineTo(REPORT_W - 64, fy);
+    g.stroke();
+
+    const leftMax = qrX - 96;
+    g.fillStyle = "rgba(232,237,247,.34)";
+    g.font = `400 12px ${F}`;
+    g.fillText(reportFitText(g, "DOM 元素 → 棋子 · 品质由 md5(url + DOM路径 + 年月日) 决定，同一棋子每天品质都可能变化", leftMax), 64, fy + 34);
+    g.fillText(reportFitText(g, `蓝方 ${d.a.host} ${d.a.url}`, leftMax), 64, fy + 58);
+    g.fillText(reportFitText(g, `红方 ${d.b.host} ${d.b.url}`, leftMax), 64, fy + 82);
+    g.fillStyle = "rgba(255,207,107,.5)";
+    g.font = `400 13px ${F}`;
+    g.fillText("网页重构 · 自走棋竞技场", 64, fy + 110);
+
+    // 右下角二维码：扫码打开 https://codejson.cn/games/dom_auto_chess/
+    reportRoundRect(g, qrX - 10, qrY - 10, qrSize + 20, qrSize + 20, 14);
+    g.fillStyle = "rgba(255,255,255,.06)";
+    g.fill();
+    g.strokeStyle = "rgba(255,255,255,.12)";
+    g.lineWidth = 1;
+    reportRoundRect(g, qrX - 10, qrY - 10, qrSize + 20, qrSize + 20, 14);
+    g.stroke();
+    drawReportQrCode(g, qrX, qrY, qrSize);
+    g.textAlign = "center";
+    g.fillStyle = "rgba(255,207,107,.92)";
+    g.font = `600 15px ${F}`;
+    g.fillText("扫码打开游戏", qrX + qrSize / 2, qrY + qrSize + 30);
+    g.fillStyle = "rgba(232,237,247,.42)";
+    g.font = `400 12px ${F}`;
+    g.fillText("codejson.cn", qrX + qrSize / 2, qrY + qrSize + 50);
+    g.textAlign = "left";
+
+    // 按实际内容高度裁剪，去掉底部多余留白，并在成品上补背景
+    const finalH = Math.ceil(qrY + qrSize + 50 + 28);
+    const out = document.createElement("canvas");
+    out.width = REPORT_W;
+    out.height = finalH;
+    const og = out.getContext("2d");
+    const bg = og.createLinearGradient(0, 0, 0, finalH);
+    bg.addColorStop(0, "#0d1428");
+    bg.addColorStop(.45, "#080c18");
+    bg.addColorStop(1, "#0b1020");
+    og.fillStyle = bg;
+    og.fillRect(0, 0, REPORT_W, finalH);
+    const glowA = og.createRadialGradient(140, 40, 10, 140, 40, 460);
+    glowA.addColorStop(0, "rgba(74,168,255,.24)");
+    glowA.addColorStop(1, "rgba(74,168,255,0)");
+    og.fillStyle = glowA;
+    og.fillRect(0, 0, REPORT_W, 620);
+    const glowB = og.createRadialGradient(REPORT_W - 140, 40, 10, REPORT_W - 140, 40, 460);
+    glowB.addColorStop(0, "rgba(255,107,107,.22)");
+    glowB.addColorStop(1, "rgba(255,107,107,0)");
+    og.fillStyle = glowB;
+    og.fillRect(0, 0, REPORT_W, 620);
+    og.drawImage(c, 0, 0, REPORT_W, finalH, 0, 0, REPORT_W, finalH);
+    return out;
+  }
+
+  function dataUrlToBlob(url) {
+    const parts = url.split(",");
+    const binary = atob(parts[1]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: "image/png" });
+  }
+
+  function openReportPreview() {
+    if (!reportData) {
+      showToast("还没有战报，先打一局再生成");
+      return;
+    }
+    try {
+      reportDataUrl = buildReportCanvas().toDataURL("image/png");
+    } catch (e) {
+      showToast("战报生成失败");
+      return;
+    }
+    el.reportImg.src = reportDataUrl;
+    const fp = hash(reportDataUrl).toString(16).padStart(8, "0").slice(0, 6);
+    reportFileName = `自走棋战报-${reportData.dateKey}-${fp}.png`;
+    el.reportModal.classList.remove("hidden");
+    el.reportHint.classList.add("hidden");
+    el.reportHint.textContent = "";
+  }
+
+  function closeReportPreview() {
+    el.reportModal.classList.add("hidden");
+  }
+
+  function ensureReportSaved() {
+    if (!reportDataUrl || !reportFileName) return false;
+    if (reportSavedName === reportFileName) {
+      showToast("战报图已保存");
+      return false;
+    }
+    try {
+      const link = document.createElement("a");
+      link.download = reportFileName;
+      link.href = reportDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (e) {
+      showToast("保存失败");
+      return false;
+    }
+    reportSavedName = reportFileName;
+    showToast("战报图已保存");
+    return true;
+  }
+
+  function shareReportImage() {
+    if (!reportDataUrl) return;
+    if (!navigator.share) {
+      el.reportHint.textContent = "当前浏览器不支持系统分享：可长按上方图片分享。";
+      el.reportHint.classList.remove("hidden");
+      return;
+    }
+    const title = "自走棋战报";
+    const text = reportData
+      ? `${reportData.winner === "a" ? "蓝方" : reportData.winner === "b" ? "红方" : "双方"}获胜 · 第 ${reportData.round} 局 · 用时 ${reportData.time.toFixed(1)}s`
+      : "网页重构 · 自走棋竞技场战报";
+    const pageUrl = /^https?:\/\//.test(location.href) ? location.href : "";
+    const textPayload = { title, text };
+    if (pageUrl) textPayload.url = pageUrl; else textPayload.text += " " + location.href;
+
+    let file = null;
+    try { file = new File([dataUrlToBlob(reportDataUrl)], reportFileName, { type: "image/png" }); } catch (e) { file = null; }
+    let payload = textPayload;
+    if (file) {
+      try {
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          payload = { title, text, files: [file] };
+        }
+      } catch (e) { /* 不支持带文件分享 */ }
+    }
+
+    const fallback = () => {
+      el.reportHint.textContent = "系统分享未打开：可长按上方图片分享，或点浏览器右上角菜单分享。";
+      el.reportHint.classList.remove("hidden");
+    };
+    const onFail = (err) => {
+      if (err && err.name === "AbortError") return;
+      if (payload.files) {
+        const retry = navigator.share(textPayload);
+        if (retry && retry.catch) retry.catch((e2) => { if (e2 && e2.name === "AbortError") return; fallback(); });
+        return;
+      }
+      fallback();
+    };
+    try {
+      const result = navigator.share(payload);
+      if (result && result.catch) result.catch(onFail);
+    } catch (e) {
+      onFail(e);
+    }
+  }
+
+  function copyReportImage() {
+    if (!reportDataUrl || !navigator.clipboard || !window.ClipboardItem) {
+      showToast("暂不支持复制");
+      return;
+    }
+    try {
+      const item = new ClipboardItem({ "image/png": dataUrlToBlob(reportDataUrl) });
+      const result = navigator.clipboard.write([item]);
+      if (result && result.then) {
+        result.then(() => showToast("战报图已复制")).catch((err) => {
+          if (err && err.name === "NotAllowedError") showToast("浏览器未授权剪贴板，请改用下载");
+          else showToast("复制失败");
+        });
+      }
+    } catch (e) {
+      showToast("复制失败");
+    }
+  }
+
+  el.reportClose.addEventListener("click", closeReportPreview);
+  el.reportDownload.addEventListener("click", ensureReportSaved);
+  el.reportShare.addEventListener("click", shareReportImage);
+  el.reportCopy.addEventListener("click", copyReportImage);
+  el.reportModal.addEventListener("click", (e) => { if (e.target === el.reportModal) closeReportPreview(); });
 
   el.analyzeBtn.addEventListener("click", async () => {
     let urlA, urlB;
@@ -1284,6 +1950,7 @@
     clearLog();
     el.logPanel.classList.add("hidden");
     phase = "setup";
+    reportData = null;
     el.arena.classList.add("hidden");
     el.setup.classList.remove("hidden");
   });
@@ -1322,7 +1989,8 @@
   document.addEventListener("keydown", () => Bgm.unlock(), { once: true });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (!el.algoModal.classList.contains("hidden")) el.algoModal.classList.add("hidden");
+    if (!el.reportModal.classList.contains("hidden")) el.reportModal.classList.add("hidden");
+    else if (!el.algoModal.classList.contains("hidden")) el.algoModal.classList.add("hidden");
     else el.modal.classList.add("hidden");
   });
 })();
