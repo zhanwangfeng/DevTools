@@ -87,7 +87,17 @@
   .arena { margin-top: 18px; }
   .arena-layout { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(0, 2.5fr) minmax(210px, 1fr); gap: 16px; align-items: start; }
   @media (max-width: 1080px) { .arena-layout { grid-template-columns: 1fr 1fr; } .board-col { grid-column: 1 / -1; grid-row: 1; } }
-  @media (max-width: 640px) { .arena-layout { grid-template-columns: 1fr; } }
+  .arena-tabs { display: none; gap: 8px; }
+  .arena-tabs button { flex: 1 1 0; min-width: 0; padding: 9px 12px; font-size: 13px; white-space: nowrap; }
+  .arena-tabs button[data-side="a"].active { background: linear-gradient(100deg, var(--blue-deep), #3f77b8); }
+  .arena-tabs button[data-side="b"].active { background: linear-gradient(100deg, var(--red-deep), #c25555); }
+  @media (max-width: 640px) {
+    .arena-layout { display: flex; flex-direction: column; align-items: stretch; }
+    .board-col { order: 0; }
+    .arena-tabs { display: flex; order: 1; }
+    .side-card { order: 2; }
+    .arena[data-side="a"] .side-card.b, .arena[data-side="b"] .side-card.a { display: none; }
+  }
   .side-card { padding: 16px; }
   .side-card.b { border-color: rgba(255,107,107,.25); }
   .side-card.a { border-color: rgba(74,168,255,.25); }
@@ -150,7 +160,7 @@
   .board-controls button { padding: 8px 14px; font-size: 12px; }
   .board {
     position: relative; width: 100%;
-    border-radius: 16px; overflow: hidden; user-select: none; touch-action: none;
+    border-radius: 16px; overflow: hidden; user-select: none;
     border: 1px solid rgba(255,255,255,.14);
     background:
       radial-gradient(circle at 50% 50%, rgba(120,90,255,.12), transparent 55%),
@@ -226,6 +236,15 @@
     transition: border-color .15s, transform .12s;
   }
   .nav-back:hover { border-color: var(--blue); transform: translateY(-1px); }
+
+  /* 超窄屏（≤340px）：标题类文本缩小且不换行 */
+  @media (max-width: 340px) {
+    .wrap { padding: 48px 12px 60px; }
+    h1 { font-size: 19px; letter-spacing: 0; white-space: nowrap; }
+    .subtitle { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side-title, .modal-title, .result .winner, .arena-tabs button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .modal-title { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -257,8 +276,13 @@
     <div class="rule-hint">换算规则：每个棋子对应页面里的一个真实元素——标签决定职业，内容量 / 属性数决定星级。品质由 md5(url + DOM路径 + 年月日) 决定，概率：普通35% / 精良28% / 稀有20% / 史诗12% / 传说4% / 神话1%；品质放大属性，同一棋子每天品质都可能变化。点击棋子可查看详情。每方最多 27 个单位，按 3 列随机布阵。</div>
   </section>
 
-  <section class="arena hidden" id="arena">
+  <section class="arena hidden" id="arena" data-side="a">
     <div class="arena-layout">
+      <div class="arena-tabs" role="tablist" aria-label="阵容切换">
+        <button type="button" class="btn-ghost active" data-side="a" role="tab" aria-selected="true">蓝方阵容</button>
+        <button type="button" class="btn-ghost" data-side="b" role="tab" aria-selected="false">红方阵容</button>
+      </div>
+
       <aside class="panel side-card a">
         <div class="side-head"><span class="side-title">蓝方阵容</span><span class="domain" id="domainA"></span></div>
         <div class="power"><b id="powerA">0</b><span>总战力</span></div>
@@ -273,7 +297,7 @@
           <div class="board-controls">
             <button class="btn-main" id="fightBtn">开始对战</button>
             <button class="btn-ghost" id="resetBtn">重新布阵</button>
-            <button class="btn-ghost" id="speedBtn">速度 1×</button>
+            <button class="btn-ghost" id="speedBtn">1×</button>
             <button class="btn-ghost" id="backBtn">更换网址</button>
           </div>
         </div>
@@ -1107,7 +1131,7 @@
   el.resetBtn.addEventListener("click", resetDeploy);
   el.speedBtn.addEventListener("click", () => {
     speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
-    el.speedBtn.textContent = `速度 ${speed}×`;
+    el.speedBtn.textContent = `${speed}×`;
   });
   el.backBtn.addEventListener("click", () => {
     cancelAnimationFrame(rafId);
@@ -1119,11 +1143,24 @@
     el.arena.classList.add("hidden");
     el.setup.classList.remove("hidden");
   });
+  const sideTabs = document.querySelectorAll(".arena-tabs button");
+  sideTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const side = btn.dataset.side;
+      el.arena.dataset.side = side;
+      sideTabs.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    });
+  });
   el.modalClose.addEventListener("click", () => el.modal.classList.add("hidden"));
   el.modal.addEventListener("click", (e) => { if (e.target === el.modal) el.modal.classList.add("hidden"); });
   el.algoClose.addEventListener("click", () => el.algoModal.classList.add("hidden"));
   el.algoBack.addEventListener("click", () => el.algoModal.classList.add("hidden"));
   el.algoModal.addEventListener("click", (e) => { if (e.target === el.algoModal) el.algoModal.classList.add("hidden"); });
+
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (!el.algoModal.classList.contains("hidden")) el.algoModal.classList.add("hidden");

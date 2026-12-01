@@ -63,7 +63,12 @@
   });
   const DING_SRC = 'assets/audio/coin-ding.mp3';
   const SPLASH_SRC = 'assets/coin-splash.wav';
-  const IP_GEO_URLS = ['https://get.geojs.io/v1/ip/geo.json', 'https://ipwho.is/'];
+  const IP_GEO_URLS = [
+    'https://ipwho.is/',
+    'https://get.geojs.io/v1/ip/geo.json',
+    'https://ipinfo.io/json',
+    'https://myip.ipip.net/json'
+  ];
   const MUSIC_VOLUME = 0.34;
   const MUSIC_RATE = 1;
   const MUSIC_FADE_MS = 3000;
@@ -665,35 +670,92 @@
     return { label: '天气多变', icon: 'cloud', scene: 'overcast' };
   }
 
-  function loadWeather(lat, lon, token) {
-    if (!window.fetch) return;
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(4) +
-      '&longitude=' + lon.toFixed(4) + '&current=temperature_2m,weather_code&timezone=auto';
-    // 移动网络下请求可能长时间挂起，超时后按无天气处理
+  function fetchJson(url, timeoutMs) {
+    if (!window.fetch) return Promise.reject(new Error('fetch unavailable'));
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(function () { controller.abort(); }, 9000) : null;
-    fetch(url, controller ? { signal: controller.signal } : undefined)
+    const timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 9000) : null;
+    return fetch(url, controller ? { signal: controller.signal } : undefined)
       .then(function (res) {
-        if (!res.ok) throw new Error('weather request failed');
+        if (!res.ok) throw new Error('request failed');
         return res.json();
       })
       .then(function (data) {
+        if (timer) clearTimeout(timer);
+        return data;
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function parseOpenMeteo(data) {
+    const current = data && data.current;
+    if (!current || typeof current.temperature_2m !== 'number' || typeof current.weather_code !== 'number') return null;
+    return { temp: current.temperature_2m, info: weatherInfo(current.weather_code) };
+  }
+
+  function parseMetNo(data) {
+    const ts = data && data.properties && data.properties.timeseries && data.properties.timeseries[0];
+    if (!ts || !ts.data || !ts.data.instant || !ts.data.instant.details) return null;
+    const details = ts.data.instant.details;
+    if (typeof details.air_temperature !== 'number') return null;
+    const next = ts.data.next_1_hours && ts.data.next_1_hours.details;
+    const precip = next && typeof next.precipitation_amount === 'number' ? next.precipitation_amount : 0;
+    const cloud = typeof details.cloud_area_fraction === 'number' ? details.cloud_area_fraction : 0;
+    let info;
+    if (precip >= 4) info = { label: '大雨', icon: 'rain', scene: 'heavyRain' };
+    else if (precip >= 0.5) info = { label: '雨', icon: 'rain', scene: 'lightRain' };
+    else if (cloud >= 85) info = { label: '阴', icon: 'cloud', scene: 'overcast' };
+    else if (cloud >= 40) info = { label: '多云', icon: 'cloud', scene: 'clear' };
+    else info = { label: '晴', icon: 'sun', scene: 'clear' };
+    return { temp: details.air_temperature, info: info };
+  }
+
+  function parseWttr(data) {
+    const current = data && data.current_condition && data.current_condition[0];
+    if (!current) return null;
+    const temp = parseFloat(current.temp_C);
+    const code = parseInt(current.weatherCode, 10);
+    if (!isFinite(temp) || !isFinite(code)) return null;
+    let info = weatherInfo(code);
+    if (code === 149 || code === 248) info = { label: '雾', icon: 'fog', scene: 'overcast' };
+    return { temp: temp, info: info };
+  }
+
+  function showWeather(result) {
+    weatherIcon.innerHTML = WEATHER_ICONS[result.info.icon] || WEATHER_ICONS.sun;
+    weatherText.textContent = result.info.label + ' ' + Math.round(result.temp) + '°';
+    weatherItem.hidden = false;
+    actualWeatherScene = result.info.scene || 'none';
+    applyScene();
+  }
+
+  function loadWeather(lat, lon, token) {
+    if (!window.fetch) return;
+    const la = lat.toFixed(4);
+    const lo = lon.toFixed(4);
+    const sources = [
+      { url: 'https://api.open-meteo.com/v1/forecast?latitude=' + la +
+          '&longitude=' + lo + '&current=temperature_2m,weather_code&timezone=auto', parse: parseOpenMeteo },
+      { url: 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + la + '&lon=' + lo, parse: parseMetNo },
+      { url: 'https://wttr.in/' + la + ',' + lo + '?format=j1', parse: parseWttr }
+    ];
+    let index = 0;
+    function next() {
+      if (index >= sources.length || token !== locationRequestId) return;
+      const source = sources[index++];
+      fetchJson(source.url, 9000).then(function (data) {
+        const result = source.parse(data);
+        if (!result) throw new Error('weather data missing');
+        if (token === locationRequestId) showWeather(result);
+      }).catch(function () {
         if (token !== locationRequestId) return;
-        const current = data && data.current;
-        if (!current || typeof current.temperature_2m !== 'number' || typeof current.weather_code !== 'number') {
-          throw new Error('weather data missing');
-        }
-        const info = weatherInfo(current.weather_code);
-        weatherIcon.innerHTML = WEATHER_ICONS[info.icon] || WEATHER_ICONS.sun;
-        weatherText.textContent = info.label + ' ' + Math.round(current.temperature_2m) + '°';
-        weatherItem.hidden = false;
-        actualWeatherScene = info.scene || 'none';
-        applyScene();
-      })
-      .catch(function () {
-        if (token === locationRequestId) hideWeather();
-      })
-      .then(function () { if (timer) clearTimeout(timer); });
+        if (index >= sources.length) hideWeather();
+        else next();
+      });
+    }
+    next();
   }
 
   function formatCoords(lat, lon) {
@@ -717,6 +779,17 @@
     });
   }
 
+  function loadWeatherByCity(city, token) {
+    fetchJson('https://wttr.in/' + encodeURIComponent(city) + '?format=j1', 10000)
+      .then(function (data) {
+        if (token !== locationRequestId) return;
+        const result = parseWttr(data);
+        if (result) showWeather(result);
+        else hideWeather();
+      })
+      .catch(function () { if (token === locationRequestId) hideWeather(); });
+  }
+
   // 设备定位不可用时，用网络定位兜底获取天气
   function loadWeatherByIp(token) {
     if (!window.fetch) return;
@@ -724,18 +797,30 @@
     function tryNext() {
       if (index >= IP_GEO_URLS.length || token !== locationRequestId) return;
       const url = IP_GEO_URLS[index++];
-      fetch(url, { mode: 'cors' })
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (data) {
-          if (!data || data.success === false || token !== locationRequestId) { tryNext(); return; }
-          const lat = parseFloat(data.latitude);
-          const lon = parseFloat(data.longitude);
-          if (!isFinite(lat) || !isFinite(lon)) { tryNext(); return; }
-          locationText.textContent = data.city || data.region || '按网络位置';
-          locationBtn.setAttribute('aria-label', '重新获取位置');
-          loadWeather(lat, lon, token);
-        })
-        .catch(function () { tryNext(); });
+      fetchJson(url, 9000).then(function (data) {
+        if (!data || data.success === false || token !== locationRequestId) { tryNext(); return; }
+        let lat = parseFloat(data.latitude);
+        let lon = parseFloat(data.longitude);
+        if ((!isFinite(lat) || !isFinite(lon)) && typeof data.loc === 'string') {
+          const parts = data.loc.split(',');
+          lat = parseFloat(parts[0]);
+          lon = parseFloat(parts[1]);
+        }
+        const locData = data.data && data.data.location ? data.data.location : data.location;
+        if ((!isFinite(lat) || !isFinite(lon)) && locData && locData.length) {
+          const city = locData[1] || locData[0];
+          if (city) {
+            locationText.textContent = city;
+            locationBtn.setAttribute('aria-label', '重新获取位置');
+            loadWeatherByCity(city, token);
+            return;
+          }
+        }
+        if (!isFinite(lat) || !isFinite(lon)) { tryNext(); return; }
+        locationText.textContent = data.city || data.region || '按网络位置';
+        locationBtn.setAttribute('aria-label', '重新获取位置');
+        loadWeather(lat, lon, token);
+      }).catch(function () { tryNext(); });
     }
     tryNext();
   }
@@ -770,7 +855,7 @@
       locationText.textContent = code === 1 ? '位置未授权' : (code === 3 ? '定位超时' : '定位失败');
       hideWeather();
       loadWeatherByIp(token);
-    }, { enableHighAccuracy: false, timeout: 25000, maximumAge: 300000 });
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
 
   function renderWishes() {

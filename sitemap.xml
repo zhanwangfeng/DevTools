@@ -151,6 +151,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://codejson.cn/games/dom_auto_chess/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://codejson.cn/about/</loc>
     <lastmod>2026-08-09</lastmod>
     <changefreq>yearly</changefreq>
