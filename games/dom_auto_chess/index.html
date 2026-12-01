@@ -236,6 +236,14 @@
     transition: border-color .15s, transform .12s;
   }
   .nav-back:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .audio-toggles { position: fixed; top: 14px; right: 14px; z-index: 20; display: flex; gap: 6px; }
+  .audio-toggles button {
+    width: 34px; height: 30px; padding: 0; border-radius: 9px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .audio-toggles button:hover { border-color: var(--blue); }
+  .audio-toggles button.off { opacity: .45; }
 
   /* 超窄屏（≤340px）：标题类文本缩小且不换行 */
   @media (max-width: 340px) {
@@ -249,6 +257,10 @@
 </head>
 <body>
   <a href="../" class="nav-back">← 返回</a>
+  <div class="audio-toggles">
+    <button type="button" id="sfxBtn" title="音效开关" aria-label="音效开关">🔊</button>
+    <button type="button" id="bgmBtn" title="背景音乐开关" aria-label="背景音乐开关">🎵</button>
+  </div>
 <div class="wrap">
   <header>
     <h1>网页重构 · 自走棋竞技场</h1>
@@ -346,6 +358,125 @@
 
   const $ = (id) => document.getElementById(id);
   const el = { urlA: $("urlA"), urlB: $("urlB"), analyzeBtn: $("analyzeBtn"), demoBtn: $("demoBtn"), status: $("status"), setup: $("setup"), arena: $("arena"), board: $("board"), phaseText: $("phaseText"), fightBtn: $("fightBtn"), resetBtn: $("resetBtn"), speedBtn: $("speedBtn"), backBtn: $("backBtn"), log: $("log"), logCount: $("logCount"), logPanel: $("logPanel"), modal: $("detailModal"), modalCard: document.querySelector("#detailModal .modal-card"), modalClose: $("modalClose"), modalKicker: $("modalKicker"), modalTitle: $("modalTitle"), modalBody: $("modalBody"), algoModal: $("algoModal"), algoClose: $("algoClose"), algoBack: $("algoBack"), algoBody: $("algoBody") };
+
+  // ===== 音效（Web Audio 实时合成，无外部音频文件） =====
+  const Sound = (() => {
+    let ctx = null, noiseBuf = null;
+    let sfxOn = localStorage.getItem("dom_chess.sfxOn") !== "false";
+    let lastHit = 0, lastCrit = 0, lastHeal = 0;
+
+    function ensure() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === "suspended") { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+      return ctx;
+    }
+    // 柔和包络的振荡器：sine/triangle 为主，detune 做随机音高微扰，避免连发时机械感
+    function tone(freq, dur, o = {}) {
+      const c = ensure();
+      if (!c || !sfxOn) return;
+      const t = c.currentTime + (o.delay || 0);
+      const wob = o.detune ? 1 + (Math.random() - .5) * o.detune : 1;
+      const osc = c.createOscillator(), g = c.createGain();
+      osc.type = o.type || "sine";
+      osc.frequency.setValueAtTime(freq * wob, t);
+      if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to * wob, t + dur);
+      const vol = o.vol == null ? .045 : o.vol;
+      const atk = o.atk == null ? .01 : o.atk;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + atk);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      osc.connect(g).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + dur + .02);
+    }
+    // 带通滤波噪声：用于打击感（命中、暴击）
+    function impact(dur, vol, freq) {
+      const c = ensure();
+      if (!c || !sfxOn) return;
+      if (!noiseBuf) {
+        noiseBuf = c.createBuffer(1, Math.ceil(c.sampleRate * .3), c.sampleRate);
+        const d = noiseBuf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = noiseBuf;
+      f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 1.1;
+      const t = c.currentTime;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      src.connect(f).connect(g).connect(c.destination);
+      src.start(t);
+      src.stop(t + dur);
+    }
+    const seq = (notes, dur, o) => notes.forEach((f, i) => tone(f, dur, { ...o, delay: i * (o.gap || .1) }));
+
+    const sfx = {
+      // —— 点击类 ——
+      click: () => tone(820, .05, { vol: .032, detune: .1 }),
+      tab: () => { tone(540, .05, { vol: .028 }); tone(810, .07, { delay: .05, vol: .022 }); },
+      scan: () => seq([392, 523, 659], .13, { vol: .035, gap: .1 }),
+      ready: () => seq([523, 659, 784, 1047], .22, { vol: .042, gap: .09 }),
+      // —— 战斗类 ——
+      fight: () => { tone(150, .34, { type: "triangle", to: 430, vol: .05, atk: .02 }); impact(.3, .022, 380); },
+      hit: () => { const n = performance.now(); if (n - lastHit < 70) return; lastHit = n; impact(.07, .03, 1400); tone(160, .09, { type: "sine", to: 92, vol: .04, detune: .12 }); },
+      crit: () => { const n = performance.now(); if (n - lastCrit < 150) return; lastCrit = n; impact(.1, .026, 3000); tone(1180, .12, { type: "triangle", vol: .05 }); tone(1760, .16, { delay: .05, vol: .032 }); },
+      heal: () => { const n = performance.now(); if (n - lastHeal < 130) return; lastHeal = n; tone(660, .18, { vol: .032 }); tone(990, .22, { delay: .08, vol: .026 }); },
+      die: () => tone(320, .28, { type: "triangle", to: 90, vol: .045 }),
+      win: () => seq([523, 659, 784, 1047], .3, { vol: .055, gap: .12 }),
+      lose: () => seq([440, 370, 294, 220], .32, { vol: .045, gap: .15 })
+    };
+    function setSfx(on) {
+      sfxOn = on;
+      localStorage.setItem("dom_chess.sfxOn", String(on));
+      if (on) sfx.click();
+      return on;
+    }
+    return { sfx, setSfx, isSfxOn: () => sfxOn };
+  })();
+
+  // ===== 背景音乐：assets/music/bakcground.mp3（播完停 30 秒再播下一遍） =====
+  const Bgm = (() => {
+    const LS_BGM = "dom_chess.bgmOn";
+    const GAP = 30000;
+    let bgmOn = localStorage.getItem(LS_BGM) !== "false";
+    let failed = false;
+    let gapTimer = 0;
+    const audio = new Audio("assets/music/bakcground.mp3");
+    audio.loop = false;
+    audio.volume = .35;
+    audio.preload = "auto";
+    audio.addEventListener("error", () => { failed = true; });
+    audio.addEventListener("ended", () => {
+      clearTimeout(gapTimer);
+      gapTimer = setTimeout(() => { if (bgmOn) play(); }, GAP);
+    });
+
+    function play() {
+      if (failed) return;
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+    function unlock() { if (bgmOn) play(); }
+    function setBgm(on) {
+      bgmOn = on;
+      localStorage.setItem(LS_BGM, String(on));
+      clearTimeout(gapTimer);
+      gapTimer = 0;
+      if (on) {
+        // 若上一轮已播完，从头开始新一轮
+        if (audio.ended || (audio.duration && audio.currentTime >= audio.duration - .2)) audio.currentTime = 0;
+        play();
+      } else {
+        audio.pause();
+      }
+      return on;
+    }
+    return { unlock, setBgm, isBgmOn: () => bgmOn, isFailed: () => failed };
+  })();
 
   const BOARD_W = 1000, COLS = 6, PAD_Y = 14;
   const CELL_W = BOARD_W / COLS;
@@ -656,6 +787,7 @@
   }
 
   function showDetail(key, u) {
+    Sound.sfx.click();
     const src = u.source;
     const rows = [
       ["职业", `${u.cls.name} · ${u.cls.trait}`],
@@ -950,10 +1082,13 @@
     target.hp -= dmg;
     attacker.damageDone += dmg;
     popText(target, (crit ? "✦" : "") + "-" + dmg, crit ? "crit" : "");
+    Sound.sfx.hit();
+    if (crit) Sound.sfx.crit();
     if (attacker.cls.trait === "减速") target.slowUntil = battleTime + 1.6;
     if (target.hp <= 0) {
       target.hp = 0;
       target.alive = false;
+      Sound.sfx.die();
       addLog(`${target.side === "a" ? "蓝方" : "红方"}${target.cls.name} 被击倒`, target.side === "a" ? "t-b" : "t-a");
     }
   }
@@ -974,6 +1109,7 @@
           const heal = Math.round(u.atk * 1.8);
           ally.hp = Math.min(ally.maxHp, ally.hp + heal);
           popText(ally, "+" + heal, "heal");
+          Sound.sfx.heal();
         }
       }
       const { target, dist } = nearestEnemy(u);
@@ -1018,6 +1154,7 @@
   }
 
   function finish(winner) {
+    Sound.sfx[winner ? "win" : "lose"]();
     phase = "done";
     const overlay = document.createElement("div");
     overlay.className = "result";
@@ -1046,6 +1183,7 @@
   }
 
   function startBattle() {
+    Sound.sfx.fight();
     cancelAnimationFrame(rafId);
     clearTimeout(finishTimer);
     finishTimer = 0;
@@ -1100,6 +1238,7 @@
     try { urlA = normalizeUrl(el.urlA.value); urlB = normalizeUrl(el.urlB.value); }
     catch (e) { setStatus(e.message, true); return; }
     el.analyzeBtn.disabled = true;
+    Sound.sfx.scan();
     try {
       setStatus("正在抓取蓝方 DOM…");
       const a = analyzeHtml(await fetchHtml(urlA), urlA);
@@ -1114,7 +1253,9 @@
       el.setup.classList.add("hidden");
       el.arena.classList.remove("hidden");
       setStatus("抓取完成，已根据标签结构生成双方棋子。");
+      Sound.sfx.ready();
     } catch (e) {
+      Sound.sfx.die();
       setStatus(e.message || String(e), true);
     } finally {
       el.analyzeBtn.disabled = false;
@@ -1122,18 +1263,21 @@
   });
 
   el.demoBtn.addEventListener("click", () => {
+    Sound.sfx.click();
     el.urlA.value = "https://www.baidu.com";
     el.urlB.value = "https://bilibili.com";
     setStatus("已填入示例网址，点击「抓取并生成阵容」开始。");
   });
 
   el.fightBtn.addEventListener("click", startBattle);
-  el.resetBtn.addEventListener("click", resetDeploy);
+  el.resetBtn.addEventListener("click", () => { Sound.sfx.click(); resetDeploy(); });
   el.speedBtn.addEventListener("click", () => {
+    Sound.sfx.click();
     speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
     el.speedBtn.textContent = `${speed}×`;
   });
   el.backBtn.addEventListener("click", () => {
+    Sound.sfx.click();
     cancelAnimationFrame(rafId);
     clearTimeout(finishTimer);
     finishTimer = 0;
@@ -1146,6 +1290,7 @@
   const sideTabs = document.querySelectorAll(".arena-tabs button");
   sideTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
+      Sound.sfx.tab();
       const side = btn.dataset.side;
       el.arena.dataset.side = side;
       sideTabs.forEach((b) => {
@@ -1161,6 +1306,20 @@
   el.algoBack.addEventListener("click", () => el.algoModal.classList.add("hidden"));
   el.algoModal.addEventListener("click", (e) => { if (e.target === el.algoModal) el.algoModal.classList.add("hidden"); });
 
+  // 音频开关与首次交互解锁（浏览器自动播放策略）
+  const sfxBtn = $("sfxBtn"), bgmBtn = $("bgmBtn");
+  function syncAudioBtns() {
+    sfxBtn.textContent = Sound.isSfxOn() ? "🔊" : "🔇";
+    sfxBtn.title = Sound.isSfxOn() ? "关闭音效" : "开启音效";
+    sfxBtn.classList.toggle("off", !Sound.isSfxOn());
+    bgmBtn.classList.toggle("off", !Bgm.isBgmOn());
+    bgmBtn.title = Bgm.isBgmOn() ? "关闭背景音乐" : "开启背景音乐";
+  }
+  sfxBtn.addEventListener("click", () => { Sound.setSfx(!Sound.isSfxOn()); syncAudioBtns(); });
+  bgmBtn.addEventListener("click", () => { Bgm.setBgm(!Bgm.isBgmOn()); syncAudioBtns(); });
+  syncAudioBtns();
+  document.addEventListener("pointerdown", () => Bgm.unlock(), { once: true });
+  document.addEventListener("keydown", () => Bgm.unlock(), { once: true });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (!el.algoModal.classList.contains("hidden")) el.algoModal.classList.add("hidden");
