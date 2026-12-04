@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>将军饮马 · 最短路径动图</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --panel:rgba(20,28,48,.78);
+    --line:rgba(140,170,230,.16);
+    --ink:#eef3ff;
+    --muted:#94a4c6;
+    --a:#5eead4;
+    --b:#fb923c;
+    --accent:#7c9cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 18% -5%, rgba(94,234,212,.10), transparent 60%),
+      radial-gradient(800px 500px at 85% 10%, rgba(124,156,255,.14), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    padding:22px 14px 44px;
+    display:flex; justify-content:center;
+  }
+  .app{width:100%; max-width:920px;}
+  header{text-align:center;margin-bottom:18px;}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:2px;color:var(--a);
+    border:1px solid rgba(94,234,212,.35);border-radius:99px;padding:4px 12px;margin-bottom:10px;
+  }
+  h1{font-size:clamp(20px,4vw,30px);letter-spacing:.5px;}
+  h1 em{font-style:normal;color:var(--a);}
+  .sub{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.7;}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.28);
+  }
+  .stage{overflow:hidden;}
+  .stage-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  }
+  .phase{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;}
+  .phase i{
+    width:8px;height:8px;border-radius:50%;background:var(--a);
+    box-shadow:0 0 12px var(--a);display:block;
+  }
+  .stage-hint{font-size:12px;color:var(--muted);}
+  .canvas-wrap{padding:8px 14px 12px;display:flex;justify-content:center;}
+  #cv{display:block;border-radius:12px;touch-action:none;cursor:default;}
+
+  .controls{margin-top:14px;padding:16px 18px;}
+  .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .row + .row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  button{
+    font-family:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);padding:9px 16px;font-size:13px;
+    transition:.18s;white-space:nowrap;
+  }
+  button:hover{border-color:var(--accent);background:rgba(124,156,255,.12);}
+  button.primary{
+    background:linear-gradient(135deg,#5eead4,#7c9cff);color:#08111f;font-weight:800;border:0;
+    min-width:112px;
+  }
+  button.primary:hover{filter:brightness(1.1);}
+  .field{flex:1;min-width:170px;}
+  .field label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;}
+  .field label b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--a),var(--accent));outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent);
+  }
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .legend i{width:14px;height:3px;border-radius:2px;display:inline-block;}
+
+  .result{margin-top:14px;padding:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center;}
+  .formula{font-size:clamp(17px,3vw,25px);font-weight:800;letter-spacing:.5px;}
+  .formula span{color:var(--a);}
+  .nums{font-size:12px;color:var(--muted);line-height:1.9;font-variant-numeric:tabular-nums;margin-top:8px;}
+  .nums b{color:var(--ink);font-weight:600;}
+  .why{font-size:12px;color:var(--muted);line-height:1.8;border-left:2px solid var(--b);padding-left:12px;}
+  .why strong{color:var(--b);}
+
+  @media(max-width:640px){
+    .result{grid-template-columns:1fr;}
+    .stage-hint{display:none;}
+  }
+</style>
+</head>
+<body data-music-src="../../assets/music/background.mp3">
+<div class="app">
+  <header>
+    <div class="badge">数学可视化 · 最短路径</div>
+    <h1>将军饮马 · 折线为什么能<em>拉直</em>？</h1>
+    <p class="sub">将军从 A 出发，先到河边 l 饮马，再到营地 B。河边的哪个点 P 能让总路程最短？<br>把 A 关于 l 作对称点 A′，折线就变成了一条直线。</p>
+  </header>
+
+  <section class="card stage">
+    <div class="stage-bar">
+      <div class="phase"><i></i><span id="phaseText">拖动 P，比较 PA + PB</span></div>
+      <div class="stage-hint">拖动 A / B 可改变位置 · 空格键播放/暂停 · ← → 微调 P</div>
+    </div>
+    <div class="canvas-wrap"><canvas id="cv"></canvas></div>
+  </section>
+
+  <section class="card controls">
+    <div class="row">
+      <button class="primary" id="playBtn">▶ 自动演示</button>
+      <button id="resetBtn">↺ 复位</button>
+      <div class="field">
+        <label>点 P 的位置 <b id="pVal">0%</b></label>
+        <input type="range" id="progress" min="0" max="1000" value="0" />
+      </div>
+    </div>
+    <div class="row">
+      <button id="mirrorBtn">显示对称点 A′</button>
+      <div class="legend">
+        <span><i style="background:var(--a)"></i>实际路线 PA + PB</span>
+        <span><i style="background:rgba(124,156,255,.8)"></i>对称后的等长路线</span>
+        <span><i style="background:var(--b)"></i>最短路 A′B</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card result">
+    <div>
+      <div class="formula">PA + PB <span>=</span> PA′ + PB <span>≥</span> A′B</div>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="why">
+      <strong>关键在于“对称”：</strong>因为 l 是 AA′ 的垂直平分线，所以 PA = PA′。两点之间线段最短，当 A′、P、B 三点共线时取等号，这个交点就是最优饮马点。
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const progress = $('progress');
+  const playBtn = $('playBtn'), resetBtn = $('resetBtn'), mirrorBtn = $('mirrorBtn');
+  let W = 0, H = 0, dpr = 1;
+  let t = 0;                       // 0 = 河的左端, 1 = 河的右端
+  let showMirror = false, mirrorAlpha = 0;
+  let playing = false, last = 0;
+  let phase = 'idle', phaseTime = 0, targetT = 0;
+  const DUR_SWEEP = 2200, DUR_RETURN = 2600;
+  const HOLD_RIGHT = 350;
+  let A = {u:.22, v:.18}, B = {u:.78, v:.23};
+  let drag = null, dragMirror = false;
+
+  const lerp = (a,b,k) => a + (b-a)*k;
+  const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
+  const dist = (p,q) => Math.hypot(p.x-q.x, p.y-q.y);
+  const lineY = () => H*.5;
+  const left = () => W*.06, right = () => W*.94;
+  const xy = p => ({x:p.u*W, y:p.v*H});
+
+  function geometry(){
+    const a = xy(A), b = xy(B), ly = lineY();
+    const a2 = {x:a.x, y:2*ly - a.y};
+    const p = {x:lerp(left(), right(), t), y:ly};
+    const u = (ly - a2.y) / (b.y - a2.y);
+    const best = {x:a2.x + u*(b.x - a2.x), y:ly};
+    const cur = dist(a,p) + dist(p,b);
+    const min = dist(a2,b);
+    return {a,b,a2,p,best,cur,min, tOpt:clamp((best.x-left())/(right()-left()),0,1)};
+  }
+
+  function resize(){
+    const wrap = cv.parentElement;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, wrap.clientWidth - 28);
+    H = Math.min(430, Math.max(320, W*.5));
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    cv.width = Math.round(W*dpr);
+    cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+
+  function tag(text,x,y,color){
+    ctx.save();
+    ctx.font = '600 12px sans-serif';
+    const w = ctx.measureText(text).width + 14;
+    ctx.fillStyle = 'rgba(11,16,32,.86)';
+    ctx.strokeStyle = 'rgba(140,170,230,.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x-w/2, y-11, w, 22, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function dot(p,color,label,labelDx,labelDy){
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.shadowColor = color; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#eef3ff'; ctx.font = '700 14px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, p.x+(labelDx||0), p.y+(labelDy||-18));
+    ctx.restore();
+  }
+
+  function draw(){
+    const g = geometry(), ly = lineY();
+    const ma = showMirror ? mirrorAlpha : 0;
+    ctx.clearRect(0,0,W,H);
+
+    ctx.fillStyle = 'rgba(150,180,240,.07)';
+    for(let x=18; x<W; x+=26) for(let y=18; y<H; y+=26){
+      ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
+    }
+
+    // 河岸 l
+    ctx.save();
+    ctx.strokeStyle = 'rgba(124,156,255,.65)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(18,ly); ctx.lineTo(W-18,ly); ctx.stroke();
+    ctx.fillStyle = '#9db4ff'; ctx.font = 'italic 600 14px serif';
+    ctx.fillText('l（河岸）', W-100, ly-12);
+    ctx.restore();
+
+    if(ma > .01){
+      // 对称辅助线 AA′
+      ctx.save();
+      ctx.globalAlpha = ma;
+      ctx.setLineDash([4,5]); ctx.strokeStyle = 'rgba(94,234,212,.4)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(g.a.x, g.a.y); ctx.lineTo(g.a2.x, g.a2.y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(238,243,255,.7)';
+      const s = 7;
+      ctx.beginPath();
+      ctx.moveTo(g.a.x, ly-s); ctx.lineTo(g.a.x+s, ly-s); ctx.lineTo(g.a.x+s, ly);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 对称后的等长路线 A′→P→B
+    if(ma > .01){
+      ctx.save();
+      ctx.globalAlpha = ma;
+      ctx.setLineDash([6,6]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(124,156,255,.82)';
+      ctx.beginPath(); ctx.moveTo(g.a2.x,g.a2.y); ctx.lineTo(g.p.x,g.p.y); ctx.lineTo(g.b.x,g.b.y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // 真正的最短路线 A′→B
+    if(ma > .01){
+      ctx.save();
+      ctx.globalAlpha = .85 * ma;
+      ctx.strokeStyle = 'rgba(251,146,60,.9)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(g.a2.x,g.a2.y); ctx.lineTo(g.b.x,g.b.y); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 当前路线 A→P→B
+    ctx.save();
+    ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(94,234,212,.95)';
+    ctx.beginPath(); ctx.moveTo(g.a.x,g.a.y); ctx.lineTo(g.p.x,g.p.y); ctx.lineTo(g.b.x,g.b.y); ctx.stroke();
+    ctx.restore();
+
+    // 最优点标记
+    if(ma > .01){
+      ctx.save();
+      ctx.globalAlpha = ma;
+      ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(g.best.x, ly-8); ctx.lineTo(g.best.x+6, ly); ctx.lineTo(g.best.x, ly+8); ctx.lineTo(g.best.x-6, ly); ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('P′', g.best.x, ly+26);
+      ctx.restore();
+    }
+
+    dot(g.a, '#5eead4', 'A', -14, -14);
+    dot(g.b, '#fb923c', 'B', 14, -14);
+    if(ma > .01){
+      ctx.save();
+      ctx.globalAlpha = ma;
+      ctx.strokeStyle = '#5eead4'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(g.a2.x,g.a2.y,5,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#5eead4'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('A′', g.a2.x, g.a2.y+22);
+      ctx.restore();
+    }
+    const near = Math.abs(t-g.tOpt) < .012;
+    dot(g.p, near ? '#fbbf24' : '#ffffff', near ? 'P · 最短！' : 'P', 0, -18);
+
+    tag('PA = '+dist(g.a,g.p).toFixed(1), (g.a.x+g.p.x)/2, (g.a.y+g.p.y)/2-12, '#5eead4');
+    tag('PB = '+dist(g.p,g.b).toFixed(1), (g.p.x+g.b.x)/2, (g.p.y+g.b.y)/2-12, '#fb923c');
+  }
+
+  function update(){
+    const g = geometry();
+    $('pVal').textContent = Math.round(t*100) + '%';
+    progress.value = Math.round(t*1000);
+    $('nums').innerHTML =
+      '当前 PA + PB ≈ <b>' + g.cur.toFixed(1) + '</b><br>' +
+      '最短 PA′ + PB = A′B ≈ <b>' + g.min.toFixed(1) + '</b>　·　多走 <b>' + Math.max(0,g.cur-g.min).toFixed(1) + '</b>' +
+      (mirrorAlpha > .5 ? '<br>让 A′、P′、B 三点共线，折线就被拉直了' : '<br>点击“显示对称点 A′”查看推导');
+    $('phaseText').textContent = Math.abs(t-g.tOpt) < .012 ? '最短点：A′、P′、B 三点共线'
+                              : mirrorAlpha > .5 ? '拖动 P，比较 PA + PB 与 A′B'
+                              : '拖动 P，观察路程如何变化';
+    draw();
+  }
+
+  function setT(v,fromUser){
+    t = clamp(v,0,1);
+    update();
+    if(fromUser && playing) stop();
+  }
+
+  function stop(){ playing = false; phase = 'idle'; playBtn.textContent = '▶ 自动演示'; }
+
+  function tick(now){
+    if(!playing){ last = now; requestAnimationFrame(tick); return; }
+    const dt = Math.min(50, now - last || 16); last = now;
+    phaseTime += dt;
+
+    if(phase === 'sweep'){
+      t = clamp(phaseTime/DUR_SWEEP, 0, 1);
+      if(phaseTime >= DUR_SWEEP){
+        t = 1; targetT = geometry().tOpt;
+        phase = 'holdRight'; phaseTime = 0;
+      }
+    }else if(phase === 'holdRight'){
+      if(phaseTime >= HOLD_RIGHT){
+        phase = 'return'; phaseTime = 0;
+        showMirror = true; mirrorBtn.textContent = '隐藏对称点 A′';
+      }
+    }else if(phase === 'return'){
+      const k = clamp(phaseTime/DUR_RETURN, 0, 1);
+      const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k+2,2)/2;
+      t = lerp(1, targetT, e);
+      mirrorAlpha = clamp(k/.6, 0, 1);
+      if(k >= 1){ t = targetT; mirrorAlpha = 1; stop(); }
+    }
+
+    update();
+    requestAnimationFrame(tick);
+  }
+
+  function pointerPos(e){
+    const r = cv.getBoundingClientRect();
+    return {x:e.clientX-r.left, y:e.clientY-r.top};
+  }
+
+  cv.addEventListener('pointerdown', e=>{
+    const p = pointerPos(e), g = geometry();
+    if(dist(p,g.a) < 20){ drag = 'A'; dragMirror = false; stop(); }
+    else if(showMirror && mirrorAlpha > .3 && dist(p,g.a2) < 20){ drag = 'A'; dragMirror = true; stop(); }
+    else if(dist(p,g.b) < 20){ drag = 'B'; dragMirror = false; stop(); }
+    else if(Math.abs(p.y-lineY()) < 16){ drag = 'P'; setT((p.x-left())/(right()-left()), true); }
+    if(drag){ cv.setPointerCapture(e.pointerId); e.preventDefault(); }
+  });
+
+  cv.addEventListener('pointermove', e=>{
+    const p = pointerPos(e);
+    if(!drag){
+      const g = geometry();
+      const hot = dist(p,g.a)<20 || dist(p,g.b)<20 || (showMirror && mirrorAlpha>.3 && dist(p,g.a2)<20) || Math.abs(p.y-lineY())<16;
+      cv.style.cursor = hot ? 'grab' : 'default';
+      return;
+    }
+    if(drag === 'A'){
+      const y = dragMirror ? H - p.y : p.y;
+      A.u = clamp(p.x/W,.04,.96); A.v = clamp(y/H,.07,.45);
+    }
+    if(drag === 'B'){ B.u = clamp(p.x/W,.04,.96); B.v = clamp(p.y/H,.07,.45); }
+    if(drag === 'P') setT((p.x-left())/(right()-left()), true);
+    cv.style.cursor = 'grabbing';
+    update();
+  });
+
+  const endDrag = ()=>{ drag = null; cv.style.cursor = 'default'; };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  playBtn.addEventListener('click', ()=>{
+    if(playing){ stop(); return; }
+    t = 0; showMirror = false; mirrorAlpha = 0;
+    mirrorBtn.textContent = '显示对称点 A′';
+    phase = 'sweep'; phaseTime = 0;
+    playing = true; playBtn.textContent = '⏸ 暂停动画'; last = performance.now();
+    update();
+  });
+  resetBtn.addEventListener('click', ()=>{
+    stop(); A = {u:.22,v:.18}; B = {u:.78,v:.23};
+    showMirror = false; mirrorAlpha = 0;
+    mirrorBtn.textContent = '显示对称点 A′'; setT(0);
+  });
+  mirrorBtn.addEventListener('click', ()=>{
+    stop();
+    showMirror = !showMirror;
+    mirrorAlpha = showMirror ? 1 : 0;
+    mirrorBtn.textContent = showMirror ? '隐藏对称点 A′' : '显示对称点 A′';
+    update();
+  });
+  progress.addEventListener('input', e => setT(+e.target.value/1000, true));
+  document.addEventListener('keydown', e=>{
+    if(e.target.tagName === 'INPUT') return;
+    if(e.code === 'Space'){ e.preventDefault(); playBtn.click(); }
+    if(e.code === 'ArrowRight') setT(t+.01, true);
+    if(e.code === 'ArrowLeft') setT(t-.01, true);
+  });
+  window.addEventListener('resize', resize);
+
+  update(); resize();
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="../../js/welcome-music.js"></script>
+</body>
+</html>
