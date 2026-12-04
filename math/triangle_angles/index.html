@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>三角形内角和 · 拼角动图</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:rgba(20,28,48,.78); --line:rgba(140,170,230,.16);
+    --ink:#eef3ff; --muted:#94a4c6; --a:#5eead4; --b:#fb923c; --accent:#7c9cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 18% -5%, rgba(94,234,212,.10), transparent 60%),
+      radial-gradient(800px 500px at 85% 10%, rgba(124,156,255,.14), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    padding:22px 14px 44px; display:flex; justify-content:center;
+  }
+  .app{width:100%; max-width:920px;}
+  .nav-back{
+    position:fixed; top:14px; left:14px; z-index:20;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; color:var(--ink); text-decoration:none; font-size:13px; cursor:pointer;
+    transition:border-color .15s, transform .12s;
+  }
+  .nav-back:hover{border-color:var(--accent); transform:translateY(-1px);}
+  header{text-align:center;margin-bottom:18px;}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:2px;color:var(--a);
+    border:1px solid rgba(94,234,212,.35);border-radius:99px;padding:4px 12px;margin-bottom:10px;
+  }
+  h1{font-size:clamp(20px,4vw,30px);letter-spacing:.5px;}
+  h1 em{font-style:normal;color:var(--a);}
+  .sub{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.7;}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.28);
+  }
+  .stage{overflow:hidden;}
+  .stage-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  }
+  .phase{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;}
+  .phase i{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);display:block;flex:none;}
+  .stage-hint{font-size:12px;color:var(--muted);}
+  .canvas-wrap{padding:8px 14px 12px;display:flex;justify-content:center;}
+  #cv{display:block;border-radius:12px;touch-action:none;}
+  .controls{margin-top:14px;padding:16px 18px;}
+  .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  button{
+    font-family:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);padding:9px 16px;font-size:13px;
+    transition:.18s;white-space:nowrap;
+  }
+  button:hover{border-color:var(--accent);background:rgba(124,156,255,.12);}
+  button.primary{
+    background:linear-gradient(135deg,#5eead4,#7c9cff);color:#08111f;font-weight:800;border:0;min-width:112px;
+  }
+  button.primary:hover{filter:brightness(1.1);}
+  .field{flex:1;min-width:170px;}
+  .field label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;}
+  .field label b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--a),var(--accent));outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent);}
+  .result{margin-top:14px;padding:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center;}
+  .formula{font-size:clamp(18px,3vw,26px);font-weight:800;letter-spacing:.5px;}
+  .formula span{color:var(--a);}
+  .nums{font-size:12px;color:var(--muted);line-height:1.9;font-variant-numeric:tabular-nums;margin-top:8px;}
+  .nums b{color:var(--ink);font-weight:600;}
+  .why{font-size:12px;color:var(--muted);line-height:1.8;border-left:2px solid var(--b);padding-left:12px;}
+  .why strong{color:var(--b);}
+  @media(max-width:640px){.result{grid-template-columns:1fr;}.stage-hint{display:none;}}
+</style>
+</head>
+<body data-music-src="../../assets/music/background.mp3">
+<a href="../" class="nav-back">← 返回</a>
+<div class="app">
+  <header>
+    <div class="badge">数学可视化 · 剪拼法证明</div>
+    <h1>三角形内角和 · 三个角<em>拼成平角</em></h1>
+    <p class="sub">把三角形的三个角“剪下来”，移到同一点，它们恰好拼成一条直线。<br>拖动 A、B、C 改变形状，再播放动画看看。</p>
+  </header>
+
+  <section class="card stage">
+    <div class="stage-bar">
+      <div class="phase"><i></i><span id="phaseText">拖动顶点改变三角形，三个角始终拼成 180°</span></div>
+      <div class="stage-hint">拖动 A / B / C · 空格键播放/暂停 · ← → 微调进度</div>
+    </div>
+    <div class="canvas-wrap"><canvas id="cv"></canvas></div>
+  </section>
+
+  <section class="card controls">
+    <div class="row">
+      <button class="primary" id="playBtn">▶ 自动演示</button>
+      <button id="resetBtn">↺ 复位</button>
+      <div class="field">
+        <label>拼合进度 <b id="pVal">0%</b></label>
+        <input type="range" id="progress" min="0" max="1000" value="0" />
+      </div>
+    </div>
+  </section>
+
+  <section class="card result">
+    <div>
+      <div class="formula">∠A <span>+</span> ∠B <span>+</span> ∠C <span>=</span> 180°</div>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="why">
+      <strong>为什么总是 180°：</strong>过顶点作一条平行线，内错角相等，三个角就排成了一条直线。无论三角形怎么拉伸，拼出来的都是同一个平角。
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const progress = $('progress'), playBtn = $('playBtn'), resetBtn = $('resetBtn');
+  let W = 0, H = 0, dpr = 1;
+  let t = 0, playing = false, last = 0, drag = null;
+  const P = [{u:.28,v:.26},{u:.74,v:.28},{u:.5,v:.74}];
+  const names = ['A','B','C'];
+  const fills = ['rgba(94,234,212,.55)','rgba(124,156,255,.55)','rgba(251,146,60,.55)'];
+  const lines = ['#5eead4','#7c9cff','#fb923c'];
+
+  const lerp = (a,b,k) => a + (b-a)*k;
+  const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2;
+  const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+  const xy = p => ({x:p.u*W, y:p.v*H});
+  function angleLerp(a,b,k){
+    while(b-a > Math.PI) b -= 2*Math.PI;
+    while(b-a < -Math.PI) b += 2*Math.PI;
+    return lerp(a,b,k);
+  }
+
+  function angleAt(i, pts){
+    const p = pts[i], q = pts[(i+1)%3], r = pts[(i+2)%3];
+    const d1 = Math.atan2(q.y-p.y, q.x-p.x);
+    const d2 = Math.atan2(r.y-p.y, r.x-p.x);
+    let diff = d2-d1;
+    while(diff > Math.PI) diff -= 2*Math.PI;
+    while(diff < -Math.PI) diff += 2*Math.PI;
+    return {start: diff >= 0 ? d1 : d2, th: Math.abs(diff)};
+  }
+
+  function resize(){
+    const wrap = cv.parentElement;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, wrap.clientWidth - 28);
+    H = Math.min(420, Math.max(320, W*.5));
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+
+  function draw(){
+    const pts = P.map(xy), k = ease(t);
+    const angs = [0,1,2].map(i=>angleAt(i,pts));
+    const O = {x:W/2, y:H*.60};
+    const R0 = 44, R1 = Math.min(94, H*.24), R = lerp(R0,R1,k);
+    ctx.clearRect(0,0,W,H);
+
+    ctx.fillStyle = 'rgba(150,180,240,.07)';
+    for(let x=18; x<W; x+=26) for(let y=18; y<H; y+=26){
+      ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
+    }
+
+    // 原三角形随进度淡出
+    ctx.save();
+    ctx.globalAlpha = 1-k;
+    ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+    ctx.lineTo(pts[1].x,pts[1].y); ctx.lineTo(pts[2].x,pts[2].y); ctx.closePath();
+    ctx.fillStyle = 'rgba(124,156,255,.07)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(210,225,255,.7)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.restore();
+
+    // 拼成平角的基线
+    ctx.save();
+    ctx.globalAlpha = k;
+    ctx.strokeStyle = 'rgba(238,243,255,.8)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(O.x-R-46,O.y); ctx.lineTo(O.x+R+46,O.y); ctx.stroke();
+    ctx.fillStyle = '#94a4c6'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('平角 180°', O.x, O.y-14);
+    ctx.restore();
+
+    // 三个角块：中心与朝向从原顶点平滑移动到共点
+    let acc = Math.PI;
+    const finals = [];
+    for(let i=0;i<3;i++){
+      finals.push({start: acc-angs[i].th});
+      acc -= angs[i].th;
+    }
+    for(let i=0;i<3;i++){
+      const a = angs[i];
+      const cx = lerp(pts[i].x, O.x, k);
+      const cy = lerp(pts[i].y, O.y, k);
+      const start = angleLerp(a.start, finals[i].start, k);
+      const end = start + a.th;
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R,start,end); ctx.closePath();
+      ctx.fillStyle = fills[i]; ctx.fill();
+      ctx.strokeStyle = lines[i]; ctx.lineWidth = 1.5; ctx.stroke();
+      const mid = start + a.th/2;
+      ctx.fillStyle = '#fff'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(Math.round(a.th*180/Math.PI)+'°', cx+R*.62*Math.cos(mid), cy+R*.62*Math.sin(mid));
+      ctx.restore();
+    }
+
+    if(k < .4){
+      ctx.save(); ctx.globalAlpha = 1-k/.4;
+      pts.forEach((p,i)=>{
+        ctx.fillStyle = lines[i];
+        ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#eef3ff'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'center';
+        const dx = i === 1 ? 14 : i === 2 ? 0 : -14;
+        const dy = i === 2 ? 26 : -14;
+        ctx.fillText(names[i], p.x + dx, p.y + dy);
+      });
+      ctx.restore();
+    }
+  }
+
+  function update(){
+    const pts = P.map(xy);
+    const degs = [0,1,2].map(i=>Math.round(angleAt(i,pts).th*180/Math.PI));
+    const sum = degs.reduce((a,b)=>a+b,0);
+    $('pVal').textContent = Math.round(t*100)+'%';
+    progress.value = Math.round(t*1000);
+    $('phaseText').textContent = t > .98 ? '拼合完成：三个角正好组成一个平角'
+      : t < .02 ? '拖动顶点改变三角形，三个角始终拼成 180°'
+      : '三个角正在移向同一点';
+    $('nums').innerHTML =
+      '∠A ≈ <b>'+degs[0]+'°</b>　∠B ≈ <b>'+degs[1]+'°</b>　∠C ≈ <b>'+degs[2]+'°</b><br>' +
+      '三角之和 ≈ <b>'+sum+'°</b>　·　拖动顶点改变形状' +
+      (t > .98 ? '<br>拼角完成，正好是一个平角' : '');
+    draw();
+  }
+
+  function stop(){ playing = false; playBtn.textContent = '▶ 自动演示'; }
+  function setT(v, fromUser){ t = clamp(v,0,1); update(); if(fromUser && playing) stop(); }
+  function tick(now){
+    if(!playing){ last = now; requestAnimationFrame(tick); return; }
+    const dt = Math.min(50, now-last||16); last = now;
+    t = Math.min(1, t + dt/2600);
+    update();
+    if(t >= 1) stop();
+    requestAnimationFrame(tick);
+  }
+
+  function pos(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+  cv.addEventListener('pointerdown', e=>{
+    const p = pos(e), pts = P.map(xy);
+    for(let i=0;i<3;i++){
+      if(Math.hypot(p.x-pts[i].x,p.y-pts[i].y) < 22){ drag = i; cv.setPointerCapture(e.pointerId); stop(); break; }
+    }
+  });
+  cv.addEventListener('pointermove', e=>{
+    const p = pos(e);
+    if(drag === null){
+      const pts = P.map(xy);
+      const hot = pts.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<22);
+      cv.style.cursor = hot ? 'grab' : 'default';
+      return;
+    }
+    P[drag].u = clamp(p.x/W,.08,.92); P[drag].v = clamp(p.y/H,.10,.88);
+    cv.style.cursor = 'grabbing'; update();
+  });
+  const endDrag = ()=>{ drag = null; cv.style.cursor = 'default'; };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  playBtn.addEventListener('click', ()=>{
+    if(playing){ stop(); return; }
+    if(t>=1){ t=0; update(); }
+    playing = true; playBtn.textContent = '⏸ 暂停动画'; last = performance.now();
+  });
+  resetBtn.addEventListener('click', ()=>{
+    stop(); P[0]={u:.28,v:.26}; P[1]={u:.74,v:.28}; P[2]={u:.5,v:.74}; setT(0);
+  });
+  progress.addEventListener('input', e=>setT(+e.target.value/1000,true));
+  document.addEventListener('keydown', e=>{
+    if(e.target.tagName === 'INPUT') return;
+    if(e.code === 'Space'){ e.preventDefault(); playBtn.click(); }
+    if(e.code === 'ArrowRight') setT(t+.02,true);
+    if(e.code === 'ArrowLeft') setT(t-.02,true);
+  });
+  window.addEventListener('resize', resize);
+
+  resize(); update();
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="../../js/welcome-music.js"></script>
+</body>
+</html>
