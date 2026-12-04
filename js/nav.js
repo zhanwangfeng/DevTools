@@ -3,6 +3,7 @@
   var navLinks = [
     { key: "vsplugin", href: "https://marketplace.visualstudio.com/publishers/zhanwangfeng", text: "VSCode 插件", target: "_blank", rel: "noopener" },
     { key: "games", href: "/games/", text: "开源游戏" },
+    { key: "math", href: "/math/", text: "数学动图" },
     { key: "apps", href: "/apps/", text: "开源项目" },
     { key: "tools", href: "/index.html", text: "工具箱" },
   ];

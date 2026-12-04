@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数学动图 - codejson.cn</title>
+  <link rel="stylesheet" href="../css/style.css?v=1.2" />
+  <link rel="stylesheet" href="../css/themes/light.css?v=1.2" />
+  <link rel="stylesheet" href="../css/themes/dark.css?v=1.2" />
+  <link rel="stylesheet" href="../css/themes/ocean.css?v=1.2" />
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?97abb4f3251f4cef59d6f3b8d246473c";
+    var s = document.getElementsByTagName("script")[0]; 
+    s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2924816368457956"
+    crossorigin="anonymous">
+  </script>
+  <style>
+    /* Google 广告位 */
+    .ad-container{margin-top:24px; width:100%; display:flex; justify-content:center; z-index:10; position:relative; min-height:90px;}
+    .ad-container ins{display:block; width:728px; max-width:100%; min-height:90px;}
+    .ad-sidebar{position:fixed; top:50%; transform:translateY(-50%); width:160px; height:600px; z-index:5;}
+    .ad-sidebar.ad-left{ left:calc((100vw - 960px) / 2 - 170px); }
+    .ad-sidebar.ad-right{ right:calc((100vw - 960px) / 2 - 170px); }
+    @media (max-width: 1280px){ .ad-sidebar{ display:none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="/" class="logo">
+        <span class="logo-code">Code</span>
+        <span class="logo-json">Json</span>
+        <span class="logo-domain">.cn</span>
+      </a>
+      <div class="nav-links" id="navLinks" data-active="math"></div>
+      <div class="theme-switcher">
+        <button type="button" class="theme-btn" data-theme="light">浅色</button>
+        <button type="button" class="theme-btn" data-theme="dark">深色</button>
+        <button type="button" class="theme-btn" data-theme="ocean">海洋</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>数学 <span class="accent">动图</span></h1>
+      <p>把抽象公式做成可以动手操作的动图，看得见，也拖得动</p>
+    </div>
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="关键字搜索">
+    </div>
+    <div class="section-title">全部专题</div>
+    <div class="tool-grid" id="mathGrid"></div>
+  </main>
+
+  <div class="ad-container">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="1214720725"
+         data-ad-format="horizontal"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__left">
+        <p class="footer__copyright">© 2025 codejson.cn 版权所有 | <span class="footer__icp">沪ICP备2025145317号-1</span></p>
+      </div>
+      <div class="footer__right">
+        <ul class="footer__links">
+          <li class="footer__item"><a href="../about/" class="footer__link">关于我们</a></li>
+          <li class="footer__item"><a href="../about/privacy/" class="footer__link">隐私政策</a></li>
+          <li class="footer__item"><a href="../about/terms/" class="footer__link">使用条款</a></li>
+          <li class="footer__item"><a href="../about/contact/" class="footer__link">联系我们</a></li>
+          <li class="footer__item"><a href="../about/copyright/" class="footer__link">版权声明</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/theme.js?v=1.2"></script>
+  <script src="../js/nav.js?v=1.2" defer></script>
+  <script>
+    var topics = [
+      { href: "circle_area/", name: "圆面积推导", desc: "互动动图：拖动进度把圆切成扇形并交错拼成矩形，直观看见 πr² 的由来" }
+    ];
+
+    var searchInput = document.getElementById("searchInput");
+    // 手机端不自动激活搜索框，避免打开页面时弹起键盘
+    if (window.matchMedia("(min-width: 768px)").matches) searchInput.focus();
+
+    function renderTopics(filter) {
+      var grid = document.getElementById("mathGrid");
+      grid.innerHTML = "";
+      var q = (filter || "").toLowerCase();
+      topics.forEach(function (topic) {
+        if (q && topic.name.toLowerCase().indexOf(q) < 0) return;
+        var card = document.createElement("a");
+        card.className = "tool-card";
+        card.href = topic.href;
+        card.innerHTML = "<h3>" + topic.name + "</h3><p>" + topic.desc + "</p>";
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", function () {
+      renderTopics(this.value);
+    });
+
+    renderTopics();
+  </script>
+  <div class="ad-sidebar ad-left">
+    <ins class="adsbygoogle"
+         style="display:block;width:160px;height:600px"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="1762299452"
+         data-ad-format="vertical"
+         data-full-width-responsive="false"></ins>
+  </div>
+  <div class="ad-sidebar ad-right">
+    <ins class="adsbygoogle"
+         style="display:block;width:160px;height:600px"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="7345798624"
+         data-ad-format="vertical"
+         data-full-width-responsive="false"></ins>
+  </div>
+
+  <script>
+  try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  </script>
+</body>
+</html>
