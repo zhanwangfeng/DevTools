@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>均分 8 升水 · 三壶倒水动图</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --panel:rgba(20,28,48,.78);
+    --line:rgba(140,170,230,.16);
+    --ink:#eef3ff;
+    --muted:#94a4c6;
+    --a:#5eead4;
+    --b:#fb923c;
+    --accent:#7c9cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 18% -5%, rgba(94,234,212,.10), transparent 60%),
+      radial-gradient(800px 500px at 85% 10%, rgba(124,156,255,.14), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    padding:22px 14px 44px;
+    display:flex; justify-content:center;
+  }
+  .app{width:100%; max-width:920px;}
+  /* 左上角返回按钮 */
+  .nav-back{
+    position:fixed; top:14px; left:14px; z-index:20;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; color:var(--ink); text-decoration:none; font-size:13px; cursor:pointer;
+    transition:border-color .15s, transform .12s;
+  }
+  .nav-back:hover{border-color:var(--accent); transform:translateY(-1px);}
+  header{text-align:center;margin-bottom:18px;}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:2px;color:var(--a);
+    border:1px solid rgba(94,234,212,.35);border-radius:99px;padding:4px 12px;margin-bottom:10px;
+  }
+  h1{font-size:clamp(20px,4vw,30px);letter-spacing:.5px;}
+  h1 em{font-style:normal;color:var(--a);}
+  .sub{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.7;}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.28);
+  }
+  .stage{overflow:hidden;}
+  .stage-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  }
+  .phase{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;}
+  .phase i{
+    width:8px;height:8px;border-radius:50%;background:var(--a);
+    box-shadow:0 0 12px var(--a);display:block;flex:none;
+  }
+  .stage-hint{font-size:12px;color:var(--muted);}
+  .canvas-wrap{padding:8px 14px 12px;display:flex;justify-content:center;}
+  #cv{display:block;border-radius:12px;}
+
+  .controls{margin-top:14px;padding:16px 18px;}
+  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .row + .row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  button{
+    font-family:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);padding:9px 16px;font-size:13px;
+    transition:.18s;white-space:nowrap;
+  }
+  button:hover{border-color:var(--accent);background:rgba(124,156,255,.12);}
+  button.primary{
+    background:linear-gradient(135deg,#5eead4,#7c9cff);color:#08111f;font-weight:800;border:0;
+    min-width:112px;
+  }
+  button.primary:hover{filter:brightness(1.1);}
+  .field{flex:1;min-width:170px;}
+  .field label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;}
+  .field label b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--a),var(--accent));outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent);
+  }
+
+  .result{margin-top:14px;padding:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center;}
+  .formula{font-size:clamp(18px,3vw,26px);font-weight:800;letter-spacing:.5px;}
+  .formula span{color:var(--a);}
+  .nums{font-size:12px;color:var(--muted);line-height:1.9;font-variant-numeric:tabular-nums;margin-top:8px;}
+  .nums b{color:var(--ink);font-weight:600;}
+  .why{font-size:12px;color:var(--muted);line-height:1.8;border-left:2px solid var(--b);padding-left:12px;}
+  .why strong{color:var(--b);}
+
+  @media(max-width:640px){
+    .result{grid-template-columns:1fr;}
+    .stage-hint{display:none;}
+  }
+</style>
+</head>
+<body data-music-src="../../assets/music/background.mp3">
+<a href="../" class="nav-back">← 返回</a>
+<div class="app">
+  <header>
+    <div class="badge">数学可视化 · 经典问题</div>
+    <h1>8 / 5 / 3 升水壶 · 怎样<em>均分</em> 8 升水？</h1>
+    <p class="sub">只有三个没有刻度的水壶，装满 8 升水。通过“倒满”或“倒空”把水平均分成两份 4 升。<br>点击自动演示，看看七步倒水是怎么做到的。</p>
+  </header>
+
+  <section class="card stage">
+    <div class="stage-bar">
+      <div class="phase"><i></i><span id="phaseText">初始状态：8 升满壶，5 升和 3 升为空</span></div>
+      <div class="stage-hint">空格键播放/暂停 · ← → 单步切换</div>
+    </div>
+    <div class="canvas-wrap"><canvas id="cv"></canvas></div>
+  </section>
+
+  <section class="card controls">
+    <div class="row">
+      <button class="primary" id="playBtn">▶ 自动演示</button>
+      <button id="prevBtn">← 上一步</button>
+      <button id="nextBtn">下一步 →</button>
+      <button id="resetBtn">↺ 复位</button>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>倒水进度 <b id="pVal">0 / 7</b></label>
+        <input type="range" id="progress" min="0" max="7" step="1" value="0" />
+      </div>
+    </div>
+  </section>
+
+  <section class="card result">
+    <div>
+      <div class="formula">初始 <span>(8, 0, 0)</span> → 目标 <span>(4, 4, 0)</span></div>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="why">
+      <strong>关键在“借” 1 升：</strong>先让 3 升壶里留下 2 升，再用 5 升壶把它补满，5 升壶里就恰好剩下 4 升；最后把这 3 升倒回 8 升壶，两份 4 升就分好了。
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const progress = $('progress');
+  const playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), resetBtn = $('resetBtn');
+  let W = 0, H = 0, dpr = 1;
+  let stateIdx = 0;              // 0..7，对应 states 数组
+  let anim = null;               // {step, p} 正在进行的倒水
+  let playing = false, hold = 0, last = 0;
+  const POUR_MS = 1400, HOLD_MS = 420;
+
+  const caps = [8,5,3];
+  const states = [
+    [8,0,0],[3,5,0],[3,2,3],[6,2,0],[6,0,2],[1,5,2],[1,4,3],[4,4,0]
+  ];
+  const pours = [
+    {from:0,to:1,text:'8 升壶 → 5 升壶：把 5 升壶倒满'},
+    {from:1,to:2,text:'5 升壶 → 3 升壶：把 3 升壶倒满'},
+    {from:2,to:0,text:'3 升壶 → 8 升壶：把 3 升全部倒回'},
+    {from:1,to:2,text:'5 升壶 → 3 升壶：倒空 5 升壶'},
+    {from:0,to:1,text:'8 升壶 → 5 升壶：再次倒满'},
+    {from:1,to:2,text:'5 升壶 → 3 升壶：3 升壶只差 1 升，5 升壶留下 4 升'},
+    {from:2,to:0,text:'3 升壶 → 8 升壶：两壶各 4 升，均分完成'}
+  ];
+  const labels = [
+    '初始状态：8 升满壶，5 升和 3 升为空',
+    '第 1 步：8 → 5，五升壶满，八升壶剩 3 升',
+    '第 2 步：5 → 3，三升壶满，五升壶剩 2 升',
+    '第 3 步：3 → 8，三升壶倒空，八升壶有 6 升',
+    '第 4 步：5 → 3，五升壶倒空，三升壶有 2 升',
+    '第 5 步：8 → 5，五升壶再次装满，八升壶剩 1 升',
+    '第 6 步：5 → 3，三升壶只差 1 升，五升壶留下 4 升',
+    '第 7 步：3 → 8，八升壶与五升壶各 4 升'
+  ];
+
+  const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
+  const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2;
+
+  function resize(){
+    const wrap = cv.parentElement;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, wrap.clientWidth - 28);
+    H = Math.min(400, Math.max(310, W*.46));
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    cv.width = Math.round(W*dpr);
+    cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+
+  function volumes(){
+    if(!anim) return states[stateIdx].slice();
+    const a = states[anim.step], b = states[anim.step+1], k = ease(anim.p);
+    return a.map((v,i)=>v + (b[i]-v)*k);
+  }
+
+  function layout(){
+    const scale = Math.min(1, (W-40)/404);
+    const w = 92*scale;
+    const gap = 64*scale;
+    const hMax = Math.min(H*.64, 260*scale + 20);
+    const top = Math.max(76, H*.2);
+    const bottom = top + hMax;
+    let x = (W - (w*3 + gap*2))/2;
+    return caps.map((cap,i)=>{
+      const h = hMax * cap / 8;
+      const j = {x, y:bottom - h, w, h, cx:x+w/2, idx:i};
+      x += w + gap;
+      return j;
+    });
+  }
+
+  function drawJug(j, vol, highlight){
+    const pad = 8;
+    const innerH = j.h - pad*2;
+    const waterH = innerH * vol / caps[j.idx];
+    const waterY = j.y + pad + innerH - waterH;
+    ctx.save();
+    ctx.lineWidth = highlight ? 2.5 : 1.5;
+    ctx.strokeStyle = highlight === 'from' ? 'rgba(251,146,60,.95)'
+                    : highlight === 'to' ? 'rgba(94,234,212,.95)'
+                    : 'rgba(200,215,245,.55)';
+    ctx.fillStyle = 'rgba(255,255,255,.025)';
+    ctx.beginPath(); ctx.roundRect(j.x, j.y, j.w, j.h, [6,6,12,12]); ctx.fill(); ctx.stroke();
+
+    if(waterH > .5){
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(j.x+pad, j.y+pad, j.w-pad*2, innerH, [3,3,9,9]); ctx.clip();
+      const grad = ctx.createLinearGradient(0, waterY, 0, j.y+j.h-pad);
+      grad.addColorStop(0,'rgba(94,234,212,.92)');
+      grad.addColorStop(1,'rgba(124,156,255,.78)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(j.x+pad, waterY, j.w-pad*2, waterH);
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(j.x+pad, waterY); ctx.lineTo(j.x+j.w-pad, waterY); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.fillStyle = '#eef3ff'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(caps[j.idx] + ' 升壶', j.cx, j.y - 20);
+    ctx.fillStyle = highlight ? '#fff' : '#a9b9da';
+    ctx.font = '700 16px sans-serif';
+    ctx.fillText(vol.toFixed(anim ? 1 : 0) + ' L', j.cx, j.y + j.h + 24);
+    ctx.restore();
+  }
+
+  function draw(){
+    const vs = volumes(), js = layout();
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = 'rgba(150,180,240,.07)';
+    for(let x=18; x<W; x+=26) for(let y=18; y<H; y+=26){
+      ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
+    }
+    js.forEach((j,i)=>{
+      const hi = anim && anim.step < pours.length
+        ? (i === pours[anim.step].from ? 'from' : i === pours[anim.step].to ? 'to' : null)
+        : null;
+      drawJug(j, vs[i], hi);
+    });
+
+    if(anim && anim.step < pours.length){
+      const pour = pours[anim.step];
+      const s = js[pour.from], t = js[pour.to];
+      const right = t.cx > s.cx;
+      const sx = s.cx + (right ? s.w/2 - 4 : -s.w/2 + 4), sy = s.y + 4;
+      const tx = t.cx + (right ? -t.w/2 + 6 : t.w/2 - 6), ty = t.y + 4;
+      const mx = (sx+tx)/2, my = Math.max(14, Math.min(sy,ty) - 34);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(94,234,212,.95)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(94,234,212,.6)'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(mx,my,tx,ty); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#5eead4';
+      ctx.beginPath(); ctx.arc(tx,ty,4,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function update(){
+    const vs = volumes();
+    progress.value = stateIdx;
+    $('pVal').textContent = stateIdx + ' / 7';
+    $('phaseText').textContent = anim ? pours[anim.step].text : labels[stateIdx];
+    $('nums').innerHTML =
+      '当前水量（8L / 5L / 3L）：<b>' + vs.map(v=>Math.round(v)).join(' , ') + '</b><br>' +
+      (stateIdx === 7 && !anim ? '已完成：8 升壶与 5 升壶各 <b>4 升</b>' : '目标：让两个壶里各留下 <b>4 升</b>');
+    draw();
+  }
+
+  function stop(){ playing = false; playBtn.textContent = '▶ 自动演示'; }
+
+  function startPour(){
+    if(stateIdx >= 7) return;
+    anim = {step:stateIdx, p:0};
+    hold = 0;
+    update();
+  }
+
+  function setState(i, fromUser){
+    if(fromUser) stop();
+    anim = null; hold = 0;
+    stateIdx = clamp(i,0,7);
+    update();
+  }
+
+  function tick(now){
+    const dt = Math.min(50, now - last || 16); last = now;
+    if(anim){
+      anim.p += dt / POUR_MS;
+      if(anim.p >= 1){
+        stateIdx = anim.step + 1;
+        anim = null;
+        if(stateIdx >= 7) stop();
+      }
+      update();
+    }else if(playing){
+      if(hold > 0) hold -= dt;
+      else if(stateIdx < 7) startPour();
+      else stop();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', ()=>{
+    if(playing){ stop(); return; }
+    if(stateIdx >= 7) setState(0);
+    playing = true; playBtn.textContent = '⏸ 暂停动画'; last = performance.now();
+  });
+  prevBtn.addEventListener('click', ()=>setState(stateIdx-1, true));
+  nextBtn.addEventListener('click', ()=>{
+    stop();
+    if(anim){ stateIdx = anim.step + 1; anim = null; update(); }
+    else startPour();
+  });
+  resetBtn.addEventListener('click', ()=>{ stop(); setState(0); });
+  progress.addEventListener('input', e => setState(+e.target.value, true));
+  document.addEventListener('keydown', e=>{
+    if(e.target.tagName === 'INPUT') return;
+    if(e.code === 'Space'){ e.preventDefault(); playBtn.click(); }
+    if(e.code === 'ArrowRight'){ e.preventDefault(); nextBtn.click(); }
+    if(e.code === 'ArrowLeft'){ e.preventDefault(); prevBtn.click(); }
+  });
+  window.addEventListener('resize', resize);
+
+  update(); resize();
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="../../js/welcome-music.js"></script>
+</body>
+</html>
