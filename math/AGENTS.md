@@ -73,6 +73,23 @@ math/
 - 音乐播完后随机等待 20–40 秒再播下一次；手动暂停会取消待播计时。
 - 右下角 `♪` 按钮仅作为声音开关， aria-label / title 用「开启声音」「关闭声音」。
 
+其他目录（如 `games/`）复用同一脚本时，用 `body` 上的 data 属性覆盖文案，默认值保持上表的数学专题文案：
+
+| 属性 | 作用 | 默认值 |
+| --- | --- | --- |
+| `data-music-src` | 音频路径，缺省则脚本不执行 | — |
+| `data-music-badge` | 弹窗顶部小标签 | `WELCOME` |
+| `data-music-title` | 弹窗标题 | `欢迎来到数学动图` |
+| `data-music-desc` | 弹窗说明，支持 `<br>` | 数学专题文案 |
+| `data-music-enter` | 主按钮文案 | `开始探索` |
+| `data-music-toggle` | `off` 时不插入右下角 `♪` 按钮 | `on` |
+| `data-music-volume` | 音量 0–1 | `0.5` |
+| `data-music-storage-key` | localStorage key，用于持久化音乐开关偏好；缺省则不落盘 | — |
+
+- 页面自带声音开关时设 `data-music-toggle="off"`，改用脚本暴露的 `window.welcomeMusic`（`play` / `setEnabled` / `isEnabled` / `isPlaying`）把音乐并入自己的 UI。
+- `setEnabled(on)` 会立即播放/暂停并把偏好写入 `data-music-storage-key` 对应的 key（值 `'true'` / `'false'`）。
+- 音乐状态变化会派发 `document` 上的 `wm-music-change` 事件（`event.detail.playing` 为是否在播放，`event.detail.enabled` 为用户开关偏好），供页面同步按钮图标；脚本初始化时也会派发一次，便于页面读取初始状态。
+
 ## 6. 目录页规范
 
 - 专题入口统一写在 `math/index.html` 的 `topics` 数组中：

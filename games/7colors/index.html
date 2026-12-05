@@ -38,6 +38,7 @@
   .seg button.on{background:var(--brand); color:#fff;}
   .btn{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:7px 14px; font-size:13px; cursor:pointer;}
   .btn:hover{border-color:var(--brand);}
+  .btn.off{opacity:.5;}
   .status{flex:1; min-width:160px; font-size:13px; color:var(--muted);}
   .status b{color:var(--ink);}
 
@@ -64,7 +65,33 @@
   @keyframes prevBlink{0%,100%{filter:brightness(.68);}50%{filter:brightness(1.08);}}
   @keyframes pop{0%{transform:scale(.55);}60%{transform:scale(1.12);}100%{transform:scale(1);}}
 
-  .palette{width:100%; max-width:520px; display:flex; gap:8px; justify-content:center; margin-top:18px; flex-wrap:wrap;}
+  .palette-wrap{position:relative; width:100%; max-width:520px; margin-top:18px;}
+  .palette{width:100%; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  /* 结算遮罩：盖在色板按钮之上，占位与色板完全一致，不改变页面布局 */
+  .palette-mask{
+    position:absolute; inset:0; z-index:5; display:none;
+    align-items:center; justify-content:center; gap:12px; padding:0 10px;
+    background:rgba(23,28,43,.92); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    border:1px solid var(--line); border-radius:12px;
+  }
+  .palette-mask.show{display:flex;}
+  .pm-res{font-size:13px; font-weight:800; white-space:nowrap;}
+  .pm-score{font-size:13px; color:var(--muted); white-space:nowrap;}
+  .pm-score b{color:var(--ink);}
+  .pm-diff{font-size:12px; color:var(--muted); white-space:nowrap;}
+  .pm-report{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:8px; height:22px; padding:0 10px; font-size:12px; font-weight:600;
+    cursor:pointer; font-family:inherit; white-space:nowrap; transition:border-color .12s;
+  }
+  .pm-report:hover{border-color:var(--brand);}
+  .pm-again{
+    border:0; background:var(--brand); color:#fff; border-radius:8px;
+    height:22px; padding:0 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;
+    white-space:nowrap; transition:filter .12s;
+  }
+  .pm-again:hover{filter:brightness(1.12);}
+  @media(max-width:420px){ .pm-diff{display:none;} .pm-res,.pm-score{font-size:12px;} }
   .palette button{
     width:62px; height:31px; border-radius:10px; border:2px solid rgba(255,255,255,.15); cursor:pointer;
     color:#fff; font-weight:800; position:relative;
@@ -107,12 +134,38 @@
   .share-modal{max-width:320px;}
   #shareImg{width:100%; display:block; border-radius:12px; margin:8px 0; background:var(--card);}
 
+  /* 战报图预览 */
+  #reportOverlay{z-index:40;}
+  .report-card{position:relative; width:min(520px,100%); max-width:520px; padding-top:56px;}
+  .report-close{
+    position:absolute; top:12px; left:12px; width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); border-radius:50%; background:var(--card);
+    color:var(--ink); font-size:18px; line-height:1; cursor:pointer;
+  }
+  .report-close:hover{border-color:var(--brand);}
+  .report-preview{
+    border:1px solid var(--line); border-radius:12px; overflow:auto;
+    background:#0b1020; max-height:58vh;
+  }
+  .report-preview img{
+    display:block; width:100%; height:auto;
+    -webkit-touch-callout:default; -webkit-user-select:auto;
+    user-select:auto; pointer-events:auto; touch-action:auto;
+  }
+  .report-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+  .report-actions .btn{flex:1 1 0; min-width:110px; padding:10px;}
+  .report-hint{margin:12px 0 0; font-size:12px; line-height:1.6; color:#ffcf6b;}
+  .report-hint.hidden{display:none;}
+  @media(max-width:640px){ .report-actions{flex-direction:column;} .report-actions .btn{width:100%;} }
+
   /* 左上角返回按钮 */
   .nav-back{
     position:fixed; top:14px; left:14px; z-index:20;
-    display:inline-flex; align-items:center; gap:6px;
-    padding:7px 14px; background:var(--card); border:1px solid var(--line);
-    border-radius:10px; color:var(--ink); text-decoration:none; font-size:13px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:36px; padding:0;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:50%; color:var(--ink); text-decoration:none; font-size:18px; line-height:1; cursor:pointer;
     transition:border-color .15s, transform .12s;
   }
   .nav-back:hover{border-color:var(--brand); transform:translateY(-1px);}
@@ -126,8 +179,15 @@
   @media (max-width: 1280px){ .ad-sidebar{ display:none; } }
 </style>
 </head>
-<body>
-  <a href="../" class="nav-back">← 返回</a>
+<body data-music-src="../../assets/music/background.mp3"
+      data-music-badge="GAME"
+      data-music-title="欢迎来到 7Colors"
+      data-music-desc="把地图染成你的颜色，吞并相邻同色格。<br>点击下方按钮开始对战。"
+      data-music-enter="开始对战"
+      data-music-toggle="off"
+      data-music-storage-key="7colors.bgmOn"
+      data-music-volume="0.35">
+  <a href="../" class="nav-back" aria-label="返回" title="返回">←</a>
   <h1>7Colors <span class="dots" id="heroDots"></span></h1>
   <p class="sub">把地图染成你的颜色，吞并相邻同色格。地图全部被占据时，占地多者胜。</p>
 
@@ -138,14 +198,24 @@
       <button data-d="hard">困难</button>
     </div>
     <button class="btn" id="restart">重开一局</button>
-    <button class="btn" id="soundBtn" title="音效开关">🔊</button>
+    <button class="btn" id="soundBtn" title="音效开关" aria-label="音效开关">🔊</button>
+    <button class="btn" id="musicBtn" title="背景音乐开关" aria-label="背景音乐开关">🎵</button>
     <button class="btn" id="debugBtn" title="调试：随机胜负结算" hidden>调试结算</button>
     <div class="status" id="status">轮到你了</div>
   </div>
 
   <div class="board-wrap"><div id="board"></div><canvas id="links"></canvas></div>
 
-  <div class="palette" id="palette"></div>
+  <div class="palette-wrap">
+    <div class="palette" id="palette"></div>
+    <div class="palette-mask" id="paletteMask">
+      <span class="pm-res" id="pmRes"></span>
+      <span class="pm-score" id="pmScore"></span>
+      <span class="pm-diff" id="pmDiff"></span>
+      <button class="pm-report" id="pmReport">战报</button>
+      <button class="pm-again" id="pmAgain">再来一局</button>
+    </div>
+  </div>
   <p class="hint">
     <b>无缝连片的高亮格 = 与基地连通的领地</b>，<b>带间隙的独立小格 = 中立</b>（未连通，可随时被吞并）。<b>标「你 / AI」的格 = 基地</b>。扩散动画从基地向外辐射。<br>
     灰显按钮 = 与某方基地同色（禁用）；半透明按钮 = 该色已无可吞并格。快捷键 <kbd>1</kbd>–<kbd>7</kbd> 选色，<kbd>R</kbd> 重开。
@@ -176,15 +246,6 @@
          data-full-width-responsive="true"></ins>
   </div>
 
-  <div class="overlay" id="overlay"><div class="modal">
-    <h2 id="result">—</h2>
-    <p class="big" id="resultDetail"></p>
-    <div class="modal-actions">
-      <button class="btn" id="again">再来一局</button>
-      <button class="btn share" id="shareBtn">邀请朋友</button>
-    </div>
-  </div></div>
-
   <div class="overlay" id="shareOverlay"><div class="modal share-modal">
     <h2>邀请朋友</h2>
     <img id="shareImg" alt="战绩海报" />
@@ -193,6 +254,19 @@
       <button class="btn" id="shareSave">保存图片</button>
       <button class="btn share" id="shareCopy">复制文案</button>
     </div>
+  </div></div>
+
+  <div class="overlay" id="reportOverlay"><div class="modal report-card">
+    <button class="report-close" id="reportClose" aria-label="关闭">×</button>
+    <h2>本局战报</h2>
+    <div class="report-preview"><img id="reportImg" alt="7Colors 战报图预览" /></div>
+    <div class="report-actions">
+      <button class="btn share" id="reportDownload">下载战报图</button>
+      <button class="btn" id="reportShare">系统分享</button>
+      <button class="btn" id="reportCopy">复制图片</button>
+      <button class="btn" id="reportAgain">再来一局</button>
+    </div>
+    <p class="report-hint hidden" id="reportHint"></p>
   </div></div>
 
 <script>
@@ -223,6 +297,7 @@ const neighbors4 = i => {
 // 状态
 let grid, playerRegion, aiRegion, playerColor, aiColor;
 let turn, locked, over, winner, difficulty='normal';
+let gameStartTime=0, moveHistory=[], reportData=null, gamesPlayed=0;
 
 document.getElementById('heroDots').innerHTML = COLORS.map(c=>`<i style="background:${c.hex}"></i>`).join('');
 
@@ -308,7 +383,9 @@ function init(){
   playerRegion=new Set([pBase]); aiRegion=new Set([aBase]);
   floodInit(playerRegion); floodInit(aiRegion);
   turn='player'; locked=false; over=false; winner=null;
-  document.getElementById('overlay').classList.remove('show');
+  gameStartTime=Date.now(); moveHistory=[]; reportData=null; gamesPlayed++;
+  document.getElementById('reportOverlay').classList.remove('show');
+  hidePaletteMask();
   for(let i=0;i<SIZE*SIZE;i++) if(grid[i]>=0) paintCell(i);
   markAll();
   setupLinks();
@@ -435,19 +512,70 @@ function clearPreview(){
   previewList=[];
 }
 
+function recordMove(side, colorId){
+  moveHistory.push({ side, color: COLORS[colorId].name, hex: COLORS[colorId].hex, t:(Date.now()-gameStartTime)/1000 });
+  if(moveHistory.length > 12) moveHistory.shift();
+}
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function snapshotReport(score){
+  const p=score ? score.p : playerRegion.size, a=score ? score.a : aiRegion.size;
+  reportData = {
+    dateKey: todayKey(), round: gamesPlayed,
+    winner: winner===1 ? 'p' : (winner===2 ? 'a' : 'd'),
+    p, a, neutral: TOTAL-p-a,
+    difficulty: {easy:'简单', normal:'普通', hard:'困难'}[difficulty] || '普通',
+    time: (Date.now()-gameStartTime)/1000,
+    moves: moveHistory.slice(),
+    grid: grid.slice(), playerColor, aiColor, pBase, aBase
+  };
+}
+
+// ============ 结算遮罩（盖在色板按钮上，不改变页面布局） ============
+function hidePaletteMask(){
+  const m=document.getElementById('paletteMask');
+  if(m) m.classList.remove('show');
+}
+function showPaletteMask(){
+  const p=playerRegion.size, a=aiRegion.size;
+  const res = winner===1 ? '你赢了' : (winner===2 ? 'AI 赢了' : '平局');
+  const color = winner===1 ? '#8ecbff' : (winner===2 ? '#ffaaaa' : '#d7deee');
+  const resEl=document.getElementById('pmRes');
+  resEl.textContent = res;
+  resEl.style.color = color;
+  document.getElementById('pmScore').innerHTML = `你 <b>${p}</b> · AI <b>${a}</b>`;
+  document.getElementById('pmDiff').textContent = {easy:'简单',normal:'普通',hard:'困难'}[difficulty] || '普通';
+  document.getElementById('paletteMask').classList.add('show');
+}
+document.getElementById('pmAgain').onclick = ()=>{ hidePaletteMask(); init(); };
+document.getElementById('pmReport').onclick = ()=>{ openReportPreview(); };
+
 function endGame(){
   over=true; locked=true;
   const p=playerRegion.size, a=aiRegion.size;
   winner = p>a?1 : (a>p?2 : 0);
-  document.getElementById('result').textContent = winner===1?'你赢了！' : winner===2?'机器人赢了' : '平局';
-  document.getElementById('resultDetail').textContent = `你的领地 ${p} 格 · 机器人 ${a} 格`;
-  document.getElementById('overlay').classList.add('show');
+  snapshotReport();
   if(winner===1) sndWin(); else if(winner===2) sndLose(); else sndDraw();
+  showPaletteMask();
+  openReportPreview();
 }
 
 // ============ 音效（Web Audio 合成，无需音频文件） ============
+// 音效与背景音乐是两个相互独立的开关，各自持久化到 localStorage
+const LS_SFX = '7colors.sfxOn';
+const LS_BGM = '7colors.bgmOn';
 let audioCtx = null;
-let soundOn = true;
+let sfxOn = readFlag(LS_SFX, true);
+let bgmOn = readFlag(LS_BGM, true);
+function readFlag(key, fallback){
+  try{ const v = localStorage.getItem(key); return v===null ? fallback : v!=='false'; }
+  catch(e){ return fallback; }
+}
+function writeFlag(key, val){
+  try{ localStorage.setItem(key, val ? 'true' : 'false'); }catch(e){}
+}
 function ensureAudio(){
   if(!audioCtx){
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -456,7 +584,7 @@ function ensureAudio(){
   if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
 function tone(freq, dur, type, when, vol){
-  if(!soundOn || !audioCtx) return;
+  if(!sfxOn || !audioCtx) return;
   const t0 = audioCtx.currentTime + (when || 0);
   const osc = audioCtx.createOscillator();
   const g = audioCtx.createGain();
@@ -508,12 +636,14 @@ function onPlayerPick(c){
   locked=true; turn='ai';
   document.getElementById('status').textContent='你走完，AI 思考中…';
   animateMove(1, c, ()=>{
+    recordMove('你', c);
     diffColors();
     if(checkEnd()){ endGame(); return; }
     setTimeout(()=>{
       const ac=aiChoose();
       sndMove(2);
       animateMove(2, ac, ()=>{
+        recordMove('AI', ac);
         diffColors();
         if(checkEnd()){ endGame(); return; }
         turn='player'; locked=false; diffColors();
@@ -529,12 +659,37 @@ document.getElementById('diff').addEventListener('click', e=>{
   [...document.querySelectorAll('#diff button')].forEach(x=>x.classList.toggle('on', x===b));
 });
 document.getElementById('restart').onclick=init;
-document.getElementById('again').onclick=init;
-document.getElementById('soundBtn').addEventListener('click', ()=>{
-  soundOn = !soundOn;
-  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-  if(soundOn) ensureAudio();
+
+// ---- 音效开关 / 背景音乐开关（两个独立开关，各自持久化）----
+const soundBtn = document.getElementById('soundBtn');
+const musicBtn = document.getElementById('musicBtn');
+function syncAudioBtns(){
+  soundBtn.textContent = sfxOn ? '🔊' : '🔇';
+  soundBtn.title = sfxOn ? '关闭音效' : '开启音效';
+  soundBtn.classList.toggle('off', !sfxOn);
+  musicBtn.classList.toggle('off', !bgmOn);
+  musicBtn.title = bgmOn ? '关闭背景音乐' : '开启背景音乐';
+}
+soundBtn.addEventListener('click', ()=>{
+  sfxOn = !sfxOn;
+  writeFlag(LS_SFX, sfxOn);
+  if(sfxOn) ensureAudio();
+  syncAudioBtns();
 });
+musicBtn.addEventListener('click', ()=>{
+  bgmOn = !bgmOn;
+  // 背景音乐由 welcome-music.js 负责播放与落盘（data-music-storage-key="7colors.bgmOn"）
+  if(window.welcomeMusic) window.welcomeMusic.setEnabled(bgmOn);
+  else writeFlag(LS_BGM, bgmOn);
+  syncAudioBtns();
+});
+// 背景音乐脚本（welcome-music.js）状态变化时同步按钮
+// 脚本在页面末尾加载，加载后会广播一次初始状态（其读到的持久化偏好为准）
+document.addEventListener('wm-music-change', e=>{
+  bgmOn = !!e.detail.enabled;
+  syncAudioBtns();
+});
+syncAudioBtns();
 window.addEventListener('keydown', e=>{
   if(e.key>='1'&&e.key<='7'){ onPlayerPick(+e.key-1); }
   else if(e.key==='r'||e.key==='R'){ init(); }
@@ -549,13 +704,13 @@ function debugEnd(){
   if(winner===1){ p=110+((Math.random()*60)|0); a=TOTAL-p; }
   else if(winner===2){ a=110+((Math.random()*60)|0); p=TOTAL-a; }
   else { p=TOTAL/2|0; a=TOTAL-p; }
-  document.getElementById('result').textContent = winner===1?'你赢了！' : winner===2?'机器人赢了' : '平局';
-  document.getElementById('resultDetail').textContent = `你的领地 ${p} 格 · 机器人 ${a} 格`;
-  document.getElementById('overlay').classList.add('show');
+  snapshotReport({p,a});
   if(winner===1) sndWin(); else if(winner===2) sndLose(); else sndDraw();
+  showPaletteMask();
+  openReportPreview();
 }
 document.getElementById('debugBtn').onclick = debugEnd;
-if(new URLSearchParams(location.search).get('debug') === '1'){
+if(location.protocol !== 'https:' && location.protocol !== 'http:'){
   document.getElementById('debugBtn').hidden = false;
 }
 window.addEventListener('resize', ()=>{ setupLinks(); drawLinks(); });
@@ -621,7 +776,258 @@ function showShareFallback(url, text){
   };
   ov.onclick = (e)=>{ if(e.target === ov){ ov.classList.remove('show'); } };
 }
-document.getElementById('shareBtn').onclick = shareResult;
+// ============ 战报图：把本局数据画成 PNG，可保存 / 系统分享 / 复制 ============
+const REPORT_W = 900;
+let reportDataUrl = '', reportFileName = '', reportSavedName = '';
+const $r = id => document.getElementById(id);
+
+// 二维码模块矩阵（版本 3，29×29），内容：https://codejson.cn/games/7colors/
+// 矢量方块绘制，避免加载外部图片把 canvas 标记为跨源
+const REPORT_QR_MODULES = [
+  '11111110010111110111101111111',
+  '10000010010011111000101000001',
+  '10111010100101010000001011101',
+  '10111010100110110100001011101',
+  '10111010111000011011101011101',
+  '10000010100100000000101000001',
+  '11111110101010101010101111111',
+  '00000000100000101001100000000',
+  '10111110010100000100001111100',
+  '10100101101101110001111110001',
+  '01101011001101111110111110000',
+  '01000100101101001001111111010',
+  '10001011000110100111000001100',
+  '01001000010010000111001110001',
+  '00010110100100011100010011100',
+  '11111101111000100001101110010',
+  '00110011010110011111000001100',
+  '10111101001101101001111110101',
+  '10101010111111110100101100100',
+  '10100001110101000001001100010',
+  '11110110100000111100111110111',
+  '00000000110110001010100011111',
+  '11111110011010011111101011100',
+  '10000010100000101001100010011',
+  '10111010100100000100111110110',
+  '10111010101011101110100001111',
+  '10111010100100110101111111110',
+  '10000010010000011000101101010',
+  '11111110100110100100011010100'
+];
+const REPORT_QR_QUIET = 2;
+function drawReportQr(g, x, y, size){
+  const n = REPORT_QR_MODULES.length, total = n + REPORT_QR_QUIET*2, cell = size/total;
+  g.fillStyle = '#fff'; g.fillRect(x,y,size,size);
+  g.fillStyle = '#0b1020';
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++){
+    if(REPORT_QR_MODULES[r].charAt(c)!=='1') continue;
+    g.fillRect(x+(c+REPORT_QR_QUIET)*cell, y+(r+REPORT_QR_QUIET)*cell, cell+.6, cell+.6);
+  }
+}
+function reportRoundRect(g,x,y,w,h,r){
+  if(g.roundRect){ g.beginPath(); g.roundRect(x,y,w,h,r); return; }
+  const rr=Math.min(r,w/2,h/2);
+  g.beginPath(); g.moveTo(x+rr,y); g.arcTo(x+w,y,x+w,y+h,rr); g.arcTo(x+w,y+h,x,y+h,rr);
+  g.arcTo(x,y+h,x,y,rr); g.arcTo(x,y,x+w,y,rr); g.closePath();
+}
+function reportFitText(g,text,maxWidth){
+  const s=String(text==null?'':text);
+  if(g.measureText(s).width<=maxWidth) return s;
+  let out=s; while(out.length>1 && g.measureText(out+'…').width>maxWidth) out=out.slice(0,-1);
+  return out+'…';
+}
+function drawReportBoard(g,d,x,y,cell,F){
+  const gap=2;
+  for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+    if(!valid(r,c)) continue;
+    const i=idx(r,c), val=d.grid[i];
+    const px=x+c*(cell+gap), py=y+r*(cell+gap);
+    g.fillStyle = val>=0 ? COLORS[val].hex : 'rgba(255,255,255,.05)';
+    reportRoundRect(g,px,py,cell,cell,3); g.fill();
+    if(i===d.pBase || i===d.aBase){
+      g.fillStyle='#fff'; g.font=`800 9px ${F}`; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText(i===d.pBase?'你':'AI', px+cell/2, py+cell/2+1);
+      g.textAlign='left'; g.textBaseline='alphabetic';
+    }
+  }
+}
+function buildReportCanvas(){
+  const d=reportData;
+  const F='-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+  const c=document.createElement('canvas'); c.width=REPORT_W; c.height=3000;
+  const g=c.getContext('2d');
+
+  g.fillStyle='#ffcf6b'; g.font=`600 15px ${F}`;
+  g.fillText('7COLORS · 战报', 32, 44);
+  g.textAlign='right'; g.fillStyle='rgba(232,237,247,.5)'; g.font=`400 15px ${F}`;
+  g.fillText(`${d.dateKey} · 第 ${d.round} 局 · ${d.difficulty}难度`, REPORT_W-32, 44);
+  g.textAlign='left';
+
+  const winColor = d.winner==='p' ? '#8ecbff' : d.winner==='a' ? '#ffaaaa' : '#d7deee';
+  const winLabel = d.winner==='p' ? '你 获胜' : d.winner==='a' ? '机器人 获胜' : '平局';
+  // 结算卡片：主标题在卡片内垂直居中（图标在上、比分说明在下），互不压线
+  const winBoxY=64, winBoxH=128;
+  reportRoundRect(g,32,winBoxY,REPORT_W-64,winBoxH,18); g.fillStyle='rgba(255,255,255,.045)'; g.fill();
+  g.strokeStyle=winColor+'66'; g.lineWidth=2;
+  reportRoundRect(g,32,winBoxY,REPORT_W-64,winBoxH,18); g.stroke();
+  g.textAlign='center'; g.fillStyle='rgba(232,237,247,.85)'; g.font=`28px ${F}`;
+  g.fillText(d.winner==='d'?'🤝':'🏆', REPORT_W/2, winBoxY+36);
+  g.fillStyle=winColor; g.font=`800 38px ${F}`; g.fillText(winLabel, REPORT_W/2, winBoxY+80);
+  g.fillStyle='rgba(232,237,247,.55)'; g.font=`400 14px ${F}`;
+  g.fillText(`你的领地 ${d.p} 格  ·  机器人 ${d.a} 格`, REPORT_W/2, winBoxY+112);
+  g.textAlign='left';
+
+  const barX=32, barW=REPORT_W-64, barY=230, barH=26;
+  const total=Math.max(1,d.p+d.a), wP=barW*d.p/total;
+  reportRoundRect(g,barX,barY,barW,barH,15); g.save(); g.clip();
+  let grad=g.createLinearGradient(barX,0,barX+wP,0);
+  grad.addColorStop(0,'#1d5fa8'); grad.addColorStop(1,COLORS[d.playerColor].hex);
+  g.fillStyle=grad; g.fillRect(barX,barY,wP,barH);
+  grad=g.createLinearGradient(barX+wP,0,barX+barW,0);
+  grad.addColorStop(0,COLORS[d.aiColor].hex); grad.addColorStop(1,'#ff6b6b');
+  g.fillStyle=grad; g.fillRect(barX+wP,barY,barW-wP,barH);
+  g.restore(); g.strokeStyle='rgba(255,255,255,.14)'; g.lineWidth=1;
+  reportRoundRect(g,barX,barY,barW,barH,15); g.stroke();
+  g.fillStyle='#8ecbff'; g.font=`700 20px ${F}`; g.fillText(`你 ${d.p}`, barX, barY-12);
+  g.textAlign='right'; g.fillStyle='#ffaaaa'; g.fillText(`AI ${d.a}`, barX+barW, barY-12); g.textAlign='left';
+
+  const cards=[
+    {label:'你的领地', value:String(d.p), sub:'你占格数', color:'#8ecbff'},
+    {label:'AI 领地', value:String(d.a), sub:'机器人占格数', color:'#ffaaaa'},
+    {label:'中立格', value:String(d.neutral), sub:`棋盘共 ${TOTAL} 格`, color:'#ffcf6b'},
+    {label:'对战用时', value:d.time.toFixed(1)+'s', sub:`${d.moves.length} 步走子`, color:'#4aa8ff'}
+  ];
+
+  // 左侧终局棋盘
+  reportRoundRect(g,32,266,520,500,16); g.fillStyle='rgba(255,255,255,.035)'; g.fill();
+  g.strokeStyle='rgba(255,255,255,.1)'; g.lineWidth=1;
+  reportRoundRect(g,32,266,520,500,16); g.stroke();
+  g.fillStyle='#ffcf6b'; g.font=`600 15px ${F}`; g.fillText('终局棋盘',52,294);
+  drawReportBoard(g,d,32+(520-(SIZE*16+(SIZE-1)*2))/2,318,16,F);
+
+  // 右侧关键数据 + 二维码
+  reportRoundRect(g,568,266,300,500,16); g.fillStyle='rgba(255,255,255,.035)'; g.fill();
+  g.strokeStyle='rgba(255,255,255,.1)'; g.lineWidth=1;
+  reportRoundRect(g,568,266,300,500,16); g.stroke();
+  g.fillStyle='#ffcf6b'; g.font=`600 15px ${F}`; g.fillText('对战数据',588,294);
+  cards.forEach((card,i)=>{
+    const x=588, y=318+i*70;
+    reportRoundRect(g,x,y,264,62,12); g.fillStyle='rgba(255,255,255,.045)'; g.fill();
+    g.strokeStyle=card.color+'44'; g.lineWidth=1;
+    reportRoundRect(g,x,y,264,62,12); g.stroke();
+    g.fillStyle='rgba(232,237,247,.5)'; g.font=`400 12px ${F}`; g.fillText(card.label,x+16,y+26);
+    g.fillStyle=card.color; g.font=`700 20px ${F}`; g.textAlign='right';
+    g.fillText(reportFitText(g,card.value,120),x+248,y+46);
+    g.textAlign='left';
+  });
+
+  const qrSize=120, qrX=568+(300-120)/2, qrY=598;
+  reportRoundRect(g,qrX-8,qrY-8,qrSize+16,qrSize+16,12);
+  g.fillStyle='rgba(255,255,255,.06)'; g.fill();
+  g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1;
+  reportRoundRect(g,qrX-8,qrY-8,qrSize+16,qrSize+16,12); g.stroke();
+  drawReportQr(g,qrX,qrY,qrSize);
+  g.textAlign='center'; g.fillStyle='rgba(255,207,107,.92)'; g.font=`600 13px ${F}`;
+  g.fillText('扫码打开游戏',qrX+qrSize/2,qrY+qrSize+16);
+  g.fillStyle='rgba(232,237,247,.42)'; g.font=`400 12px ${F}`;
+  g.fillText('codejson.cn',qrX+qrSize/2,qrY+qrSize+33);
+
+  const finalH=Math.ceil(766+24);
+  const out=document.createElement('canvas'); out.width=REPORT_W; out.height=finalH;
+  const og=out.getContext('2d');
+  const bg=og.createLinearGradient(0,0,0,finalH);
+  bg.addColorStop(0,'#131b30'); bg.addColorStop(.45,'#0b1120'); bg.addColorStop(1,'#0f1320');
+  og.fillStyle=bg; og.fillRect(0,0,REPORT_W,finalH);
+  const glowA=og.createRadialGradient(140,40,10,140,40,460);
+  glowA.addColorStop(0,'rgba(74,111,227,.24)'); glowA.addColorStop(1,'rgba(74,111,227,0)');
+  og.fillStyle=glowA; og.fillRect(0,0,REPORT_W,620);
+  const glowB=og.createRadialGradient(REPORT_W-140,40,10,REPORT_W-140,40,460);
+  glowB.addColorStop(0,'rgba(255,90,90,.20)'); glowB.addColorStop(1,'rgba(255,90,90,0)');
+  og.fillStyle=glowB; og.fillRect(0,0,REPORT_W,620);
+  og.drawImage(c,0,0,REPORT_W,finalH,0,0,REPORT_W,finalH);
+  return out;
+}
+function reportHash(s){
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  return h>>>0;
+}
+function dataUrlToBlob(url){
+  const parts=url.split(','), binary=atob(parts[1]), bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes],{type:'image/png'});
+}
+function openReportPreview(){
+  if(!reportData){ toast('还没有战报，先玩一局再生成'); return; }
+  try{ reportDataUrl=buildReportCanvas().toDataURL('image/png'); }
+  catch(e){ toast('战报生成失败'); console.error(e); return; }
+  $r('reportImg').src=reportDataUrl;
+  const fp=reportHash(reportDataUrl).toString(16).padStart(8,'0').slice(0,6);
+  reportFileName=`7colors战报-${reportData.dateKey}-${fp}.png`;
+  reportSavedName='';
+  $r('reportOverlay').classList.add('show');
+  $r('reportHint').classList.add('hidden'); $r('reportHint').textContent='';
+}
+function closeReportPreview(){ $r('reportOverlay').classList.remove('show'); }
+function ensureReportSaved(){
+  if(!reportDataUrl||!reportFileName) return false;
+  if(reportSavedName===reportFileName){ toast('战报图已保存'); return false; }
+  try{
+    const a=document.createElement('a'); a.download=reportFileName; a.href=reportDataUrl;
+    document.body.appendChild(a); a.click(); a.remove();
+  }catch(e){ toast('保存失败'); return false; }
+  reportSavedName=reportFileName; toast('战报图已保存'); return true;
+}
+function shareReportImage(){
+  if(!reportDataUrl) return;
+  const title='7Colors 战报';
+  const d=reportData;
+  const text=d ? `我在 7Colors 对战中${d.winner==='p'?'获胜':d.winner==='a'?'惜败':'战平'}！比分 ${d.p}:${d.a}（${d.difficulty}难度），快来挑战我：https://codejson.cn/games/7colors/`
+               : '7Colors 染色对战战报';
+  if(!navigator.share){
+    $r('reportHint').textContent='当前浏览器不支持系统分享：可长按上方图片分享。';
+    $r('reportHint').classList.remove('hidden'); return;
+  }
+  const textPayload={title,text,url:'https://codejson.cn/games/7colors/'};
+  let file=null;
+  try{ file=new File([dataUrlToBlob(reportDataUrl)],reportFileName,{type:'image/png'}); }catch(e){ file=null; }
+  let payload=textPayload;
+  if(file){
+    try{ if(!navigator.canShare||navigator.canShare({files:[file]})) payload={title,text,files:[file]}; }
+    catch(e){}
+  }
+  const fallback=()=>{
+    $r('reportHint').textContent='系统分享未打开：可长按上方图片分享，或点浏览器右上角菜单分享。';
+    $r('reportHint').classList.remove('hidden');
+  };
+  const onFail=err=>{
+    if(err&&err.name==='AbortError') return;
+    if(payload.files){
+      const retry=navigator.share(textPayload);
+      if(retry&&retry.catch) retry.catch(e2=>{ if(e2&&e2.name!=='AbortError') fallback(); });
+      return;
+    }
+    fallback();
+  };
+  try{ const result=navigator.share(payload); if(result&&result.catch) result.catch(onFail); }
+  catch(e){ onFail(e); }
+}
+function copyReportImage(){
+  if(!reportDataUrl||!navigator.clipboard||!window.ClipboardItem){ toast('暂不支持复制'); return; }
+  try{
+    const item=new ClipboardItem({'image/png':dataUrlToBlob(reportDataUrl)});
+    const result=navigator.clipboard.write([item]);
+    if(result&&result.then) result.then(()=>toast('战报图已复制')).catch(err=>{
+      toast(err&&err.name==='NotAllowedError'?'浏览器未授权剪贴板，请改用下载':'复制失败');
+    });
+  }catch(e){ toast('复制失败'); }
+}
+$r('reportClose').onclick=closeReportPreview;
+$r('reportDownload').onclick=ensureReportSaved;
+$r('reportShare').onclick=shareReportImage;
+$r('reportCopy').onclick=copyReportImage;
+$r('reportAgain').onclick=()=>{ closeReportPreview(); init(); };
+$r('reportOverlay').onclick=e=>{ if(e.target===$r('reportOverlay')) closeReportPreview(); };
 
 init();
 
@@ -630,5 +1036,6 @@ try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
 try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
 try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
 </script>
+<script src="../../js/welcome-music.js"></script>
 </body>
 </html>

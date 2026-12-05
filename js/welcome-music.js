@@ -3,6 +3,29 @@
   var src = body.getAttribute('data-music-src');
   if (!src) return;
 
+  // 弹窗文案可由 body 上的 data 属性覆盖，默认保持数学专题页的文案
+  var cfg = {
+    badge: body.getAttribute('data-music-badge') || 'WELCOME',
+    title: body.getAttribute('data-music-title') || '欢迎来到数学动图',
+    desc: body.getAttribute('data-music-desc') || '把抽象公式做成看得见、拖得动的动画。<br>点击下方按钮开始探索。',
+    enter: body.getAttribute('data-music-enter') || '开始探索',
+    showToggle: body.getAttribute('data-music-toggle') !== 'off',
+    volume: parseFloat(body.getAttribute('data-music-volume') || '0.5'),
+    storageKey: body.getAttribute('data-music-storage-key') || ''
+  };
+
+  // 背景音乐开关（与页面自己的音效开关相互独立）
+  // enabled：用户偏好，落盘后下次进入页面沿用
+  // wantPlay：当前是否在播放
+  var enabled = true;
+  if (cfg.storageKey) {
+    try { enabled = localStorage.getItem(cfg.storageKey) !== 'false'; } catch (e) {}
+  }
+  function persistEnabled() {
+    if (!cfg.storageKey) return;
+    try { localStorage.setItem(cfg.storageKey, enabled ? 'true' : 'false'); } catch (e) {}
+  }
+
   var style = document.createElement('style');
   style.textContent = [
     '.wm-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,9,20,.78);backdrop-filter:blur(8px);transition:opacity .3s ease;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}',
@@ -21,7 +44,7 @@
 
   var audio = new Audio(src);
   audio.loop = false;
-  audio.volume = 0.5;
+  audio.volume = isNaN(cfg.volume) ? 0.5 : cfg.volume;
   audio.preload = 'auto';
   var wantPlay = false, nextTimer = null;
 
@@ -32,10 +55,10 @@
   overlay.setAttribute('aria-label', '欢迎');
   overlay.innerHTML =
     '<div class="wm-dialog">' +
-      '<span class="wm-badge">WELCOME</span>' +
-      '<h2>欢迎来到数学动图</h2>' +
-      '<p>把抽象公式做成看得见、拖得动的动画。<br>点击下方按钮开始探索。</p>' +
-      '<button class="wm-enter" type="button">开始探索</button>' +
+      '<span class="wm-badge">' + cfg.badge + '</span>' +
+      '<h2>' + cfg.title + '</h2>' +
+      '<p>' + cfg.desc + '</p>' +
+      '<button class="wm-enter" type="button">' + cfg.enter + '</button>' +
     '</div>';
   body.appendChild(overlay);
 
@@ -43,13 +66,14 @@
   toggle.type = 'button';
   toggle.className = 'wm-toggle';
   toggle.textContent = '♪';
-  body.appendChild(toggle);
+  if (cfg.showToggle) body.appendChild(toggle);
 
   function updateToggle() {
-    var muted = !wantPlay;
+    var muted = !enabled;
     toggle.classList.toggle('wm-muted', muted);
     toggle.setAttribute('aria-label', muted ? '开启声音' : '关闭声音');
     toggle.title = muted ? '开启声音' : '关闭声音';
+    document.dispatchEvent(new CustomEvent('wm-music-change', { detail: { playing: wantPlay, enabled: enabled } }));
   }
 
   function clearNext() {
@@ -63,17 +87,28 @@
     updateToggle();
   }
 
+  // enabled=false 时不播放；用户偏好变化即落盘
+  function setEnabled(on) {
+    enabled = !!on;
+    persistEnabled();
+    if (enabled) {
+      wantPlay = true;
+      clearNext();
+      startPlayback();
+    } else {
+      wantPlay = false;
+      clearNext();
+      audio.pause();
+      updateToggle();
+    }
+    return enabled;
+  }
+
   function play() {
+    if (!enabled) return;
     wantPlay = true;
     clearNext();
     startPlayback();
-  }
-
-  function pause() {
-    wantPlay = false;
-    clearNext();
-    audio.pause();
-    updateToggle();
   }
 
   audio.addEventListener('ended', function () {
@@ -95,7 +130,17 @@
   });
 
   toggle.addEventListener('click', function () {
-    if (wantPlay) pause();
-    else play();
+    setEnabled(!enabled);
   });
+
+  // 对外暴露控制接口，便于页面把音乐开关并入自己的 UI
+  window.welcomeMusic = {
+    play: play,
+    setEnabled: setEnabled,
+    isEnabled: function () { return enabled; },
+    isPlaying: function () { return wantPlay; }
+  };
+
+  // 初始状态广播：供后加载的页面脚本同步自己的按钮
+  document.dispatchEvent(new CustomEvent('wm-music-change', { detail: { playing: wantPlay, enabled: enabled } }));
 })();
