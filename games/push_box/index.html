@@ -526,6 +526,40 @@ body{
   .push-box-game .mine-wrap{ padding:8px; }
   .push-box-game .mine-con{ padding:6px; }
 }
+/* ========== 分享弹窗 ========== */
+.share-overlay{
+  position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,0.85);
+  display:none; align-items:flex-start; justify-content:center;
+  padding:20px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.share-overlay.show{ display:flex; }
+.share-modal{
+  max-width:380px; width:100%; text-align:center;
+}
+.share-modal h2{
+  color:#7cf; font-size:18px; margin-bottom:12px;
+  text-shadow:0 0 10px rgba(100,200,255,0.4);
+}
+.share-preview{
+  background:rgba(0,0,0,0.3);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  padding:8px;
+  margin-bottom:10px;
+}
+.share-preview img{
+  width:100%; display:block; border-radius:8px;
+}
+.share-hint{
+  color:#9ab; font-size:12px; margin-bottom:14px; opacity:0.7;
+}
+.share-hint.hidden{ display:none; }
+.share-actions{
+  display:flex; gap:10px; justify-content:center;
+}
 </style>
 </head>
 <body>
@@ -558,6 +592,7 @@ body{
               <span class="game-tag-btn" id="btnUndo">↩</span>
               <span class="game-tag-btn" id="btnSkin">素材:原始</span>
               <span class="game-tag-btn weather-btn" id="btnWeather">☂ 雨天</span>
+              <span class="game-tag-btn" id="btnShare">🖼 分享</span>
             </div>
             <div class="game-tag-right">
               <span class="panel-label">用时</span>
@@ -582,6 +617,21 @@ body{
         </div>
       </div>
     </div>
+    <!-- 分享弹窗 -->
+    <div class="share-overlay" id="shareOverlay">
+      <div class="share-modal">
+        <h2>关卡战报</h2>
+        <div class="share-preview"><img id="shareImg" alt="推箱子战报图" /></div>
+        <div class="share-actions">
+          <button class="game-tag-btn" id="shareDownload">下载战报图</button>
+          <button class="game-tag-btn" id="shareSys">系统分享</button>
+          <button class="game-tag-btn" id="shareCopy">复制图片</button>
+          <button class="game-tag-btn" id="shareClose">关闭</button>
+        </div>
+        <p class="share-hint hidden" id="shareHint"></p>
+      </div>
+    </div>
+
     <!-- 固定位置广告 -->
     <div style="margin-top:20px;width:100%;max-width:100%;">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2924816368457956" data-ad-slot="1214720725" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -1184,6 +1234,25 @@ body{
         var on = Sound.setSfx(!Sound.isSfxOn());
         this.textContent = on ? '🔊' : '🔇';
       };
+      document.getElementById('btnShare').onclick = () => {
+        Sound.click();
+        Share.open();
+      };
+      document.getElementById('shareClose').onclick = () => {
+        document.getElementById('shareOverlay').classList.remove('show');
+      };
+      document.getElementById('shareDownload').onclick = () => {
+        Share.download();
+      };
+      document.getElementById('shareSys').onclick = () => {
+        Share.share();
+      };
+      document.getElementById('shareCopy').onclick = () => {
+        Share.copy();
+      };
+      document.getElementById('shareOverlay').addEventListener('click', (e) => {
+        if(e.target.id === 'shareOverlay') Share.close();
+      });
     },
 
     setDisabled(val){
@@ -2174,7 +2243,439 @@ body{
 
   game.init();
 
-  // 初始化音效按钮状态
+  // ========== 分享战报图 ==========
+  // 二维码模块矩阵（version 3，29×29），内容：https://codejson.cn/games/push_box/
+  const PUSHBOX_QR_MODULES = [
+    '11111110000110100111001111111',
+    '10000010101001000111101000001',
+    '10111010000000010000101011101',
+    '10111010010101000011001011101',
+    '10111010100011001011001011101',
+    '10000010011100111111101000001',
+    '11111110101010101010101111111',
+    '00000000000110001110100000000',
+    '10101010011100011100100010010',
+    '01101101110001000110111001001',
+    '11100010100110101110000110111',
+    '01101100001011110110111000010',
+    '00000010111100110111111001011',
+    '10101001100110101000001001001',
+    '10001011101101000100101011011',
+    '01111101001010001110101001010',
+    '10000110000100011101111001011',
+    '00111101000011001110111001101',
+    '10111011000000101010010100011',
+    '01100101000011100100001011010',
+    '10010011101110101100111110000',
+    '00000000100100101111100010111',
+    '11111110000011000001101011011',
+    '10000010000110001110100011001',
+    '10111010111110010100111110001',
+    '10111010010110011111100110111',
+    '10111010101011001111000111001',
+    '10000010001001110111101010010',
+    '11111110101100011100100010011'
+  ];
+  const PUSHBOX_QR_QUIET = 2;
+
+  const Share = (function(){
+    var REPORT_W = 900;
+    var REPORT_PAD = 40;
+    var reportDataUrl = '';
+    var imgCache = {};
+
+    function loadImg(src){
+      if(imgCache[src]) return imgCache[src];
+      var img = new Image(); img.src = src;
+      imgCache[src] = img; return img;
+    }
+    function waitImg(img){
+      return new Promise(function(resolve){
+        if(!img){ resolve(); return; }
+        if(img.complete){ resolve(); return; }
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    }
+
+    function roundRect(g,x,y,w,h,r){
+      if(g.roundRect){ g.beginPath(); g.roundRect(x,y,w,h,r); return; }
+      var rr=Math.min(r,w/2,h/2);
+      g.beginPath(); g.moveTo(x+rr,y); g.arcTo(x+w,y,x+w,y+h,rr);
+      g.arcTo(x+w,y+h,x,y+h,rr); g.arcTo(x,y+h,x,y,rr);
+      g.arcTo(x,y,x+w,y,rr); g.closePath();
+    }
+
+    async function buildReportCanvas(){
+      var curLevel = game.curLevel;
+      var line = game.line;
+      var col = game.column;
+      var cells = game.cells;
+      var skin = game.skins[game.skinIndex];
+      var weather = Weather.current();
+      var F = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+      // 预加载当前皮肤的6张图片
+      var imgs = {
+        ground: loadImg(skin.dir + '/push_box_ground.png'),
+        wall: loadImg(skin.dir + '/push_box_wall.png'),
+        target: loadImg(skin.dir + '/push_box_target.png'),
+        box: loadImg(skin.dir + '/push_box_box.png'),
+        box_ok: loadImg(skin.dir + '/push_box_box_ok.png'),
+        man: loadImg(skin.dir + '/push_box_man.png'),
+      };
+      await Promise.all([waitImg(imgs.ground), waitImg(imgs.wall), waitImg(imgs.target), waitImg(imgs.box), waitImg(imgs.box_ok), waitImg(imgs.man)]);
+
+      // 完整渲染，和游戏画面保持一致
+      var mapH = line;
+      var mapW = col;
+
+      // 单格大小
+      var cellSize = Math.floor((REPORT_W - REPORT_PAD * 2 - 40) / Math.max(mapW, mapH));
+      var boardSize = cellSize;
+
+      var boardW = mapW * boardSize;
+      var boardH = mapH * boardSize;
+      var contentW = REPORT_W - REPORT_PAD * 2;
+      // 先估算总高度，后面会精确修正
+      var finalH = REPORT_PAD * 2 + 80 + 30 + boardH + 30 + 120 + 30 + 40;
+
+      var c = document.createElement('canvas');
+      c.width = REPORT_W; c.height = finalH + 200;
+      var g = c.getContext('2d');
+
+      // 背景渐变
+      var bg = g.createLinearGradient(0,0,0,finalH);
+      bg.addColorStop(0,'#131b30'); bg.addColorStop(.5,'#0b1120'); bg.addColorStop(1,'#0f1320');
+      g.fillStyle = bg; g.fillRect(0,0,REPORT_W,finalH);
+
+      // 光晕
+      var glow = g.createRadialGradient(REPORT_W/2, 20, 10, REPORT_W/2, 20, REPORT_W);
+      glow.addColorStop(0,'rgba(74,111,227,.18)'); glow.addColorStop(1,'rgba(74,111,227,0)');
+      g.fillStyle = glow; g.fillRect(0,0,REPORT_W,finalH);
+
+      // 标题
+      g.fillStyle = '#ffcf6b'; g.font = '600 18px ' + F;
+      g.fillText('推箱子 · 关卡战报', REPORT_PAD, 36);
+      g.textAlign = 'right'; g.fillStyle = 'rgba(232,237,247,.5)'; g.font = '400 14px ' + F;
+      var today = new Date();
+      var dateStr = today.getFullYear() + '.' + (today.getMonth()+1) + '.' + today.getDate();
+      g.fillText(dateStr + '  ·  ' + weather.icon + ' ' + weather.name, REPORT_W - REPORT_PAD, 36);
+      g.textAlign = 'left';
+
+      // 关卡号大标题
+      g.fillStyle = '#7cf'; g.font = '800 48px ' + F; g.textAlign = 'center';
+      g.fillText('第 ' + curLevel + ' 关', REPORT_W / 2, REPORT_PAD + 60);
+      g.textAlign = 'left';
+
+      // 地图卡片
+      var boardX = (REPORT_W - boardW) / 2;
+      var boardY = REPORT_PAD + 100;
+      roundRect(g, boardX - 12, boardY - 12, boardW + 24, boardH + 24, 16);
+      g.fillStyle = 'rgba(255,255,255,.035)'; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1;
+      roundRect(g, boardX - 12, boardY - 12, boardW + 24, boardH + 24, 16); g.stroke();
+
+      // 天气色调滤镜
+      var weatherKey = weather.key;
+      if(weatherKey === 'rain'){
+        g.filter = 'brightness(0.78) saturate(0.75) hue-rotate(180deg) contrast(1.05)';
+      } else if(weatherKey === 'snow'){
+        g.filter = 'brightness(1.12) saturate(0.7) hue-rotate(200deg) contrast(0.95)';
+      } else if(weatherKey === 'fog'){
+        g.filter = 'brightness(0.85) saturate(0.5) contrast(0.85)';
+      } else if(weatherKey === 'clear'){
+        g.filter = 'brightness(1.08) saturate(1.05)';
+      }
+
+      // 绘制格子
+      var gap = 1;
+      for(var l = 0; l < line; l++){
+        for(var c2 = 0; c2 < col; c2++){
+          var t = cells[l][c2].type;
+          var px = boardX + c2 * (boardSize + gap);
+          var py = boardY + l * (boardSize + gap);
+          drawCell(g, t, px, py, boardSize, imgs);
+        }
+      }
+      g.filter = 'none';
+
+      // 天气粒子叠加
+      drawWeatherOverlay(g, weatherKey, boardX, boardY, boardW, boardH);
+
+      // 底部区域：左状态卡片 + 右二维码
+      var bottomY = boardY + boardH + 30;
+      var bottomH = 180;
+      var bottomW = contentW;
+
+      // 状态卡片（左侧）
+      var statAreaW = bottomW - 160 - 20; // 给二维码腾出位置
+      var statCardW = (statAreaW - 10) / 2;
+      var cards = [
+        {label:'剩余箱子', value: String(game.leftBox), color:'#ffcf6b', icon:'📦'},
+        {label:'用时', value: formatTime(game.runTime), color:'#8ecbff', icon:'⏱'}
+      ];
+      cards.forEach(function(card, i){
+        var sx = REPORT_PAD + i * (statCardW + 10);
+        roundRect(g, sx, bottomY, statCardW, 80, 12);
+        g.fillStyle = 'rgba(255,255,255,.045)'; g.fill();
+        g.strokeStyle = card.color + '44'; g.lineWidth = 1;
+        roundRect(g, sx, bottomY, statCardW, 80, 12); g.stroke();
+        g.fillStyle = 'rgba(232,237,247,.5)'; g.font = '400 13px ' + F;
+        g.fillText(card.icon + ' ' + card.label, sx + 16, bottomY + 26);
+        g.fillStyle = card.color; g.font = '700 28px ' + F;
+        g.fillText(card.value, sx + 16, bottomY + 60);
+      });
+
+      // 二维码卡片（右侧）
+      var qrSize = 130;
+      var qrX = REPORT_W - REPORT_PAD - qrSize;
+      var qrY = bottomY - 10;
+      var qrCardX = qrX - 10;
+      var qrCardY = qrY - 10;
+      var qrCardSize = qrSize + 20;
+      roundRect(g, qrCardX, qrCardY, qrCardSize, qrCardSize + 32, 14);
+      g.fillStyle = 'rgba(255,255,255,.045)'; g.fill();
+      g.strokeStyle = 'rgba(255,207,107,.28)'; g.lineWidth = 1;
+      roundRect(g, qrCardX, qrCardY, qrCardSize, qrCardSize + 32, 14); g.stroke();
+      drawQr(g, qrX, qrY, qrSize);
+      // 扫码文字
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(255,207,107,.92)'; g.font = '600 12px ' + F;
+      g.fillText('扫码打开游戏', qrX + qrSize/2, qrCardY + qrCardSize + 16);
+      g.textAlign = 'left';
+
+      // 底部信息
+      var infoY = bottomY + 120;
+      g.fillStyle = 'rgba(232,237,247,.4)'; g.font = '400 12px ' + F;
+      g.textAlign = 'center';
+      g.fillText('推箱子 - 90关挑战 · 素材:' + skin.name, REPORT_W / 2, infoY);
+      g.fillStyle = 'rgba(124,204,255,.6)'; g.font = '600 13px ' + F;
+      g.fillText('codejson.cn', REPORT_W / 2, infoY + 20);
+      g.textAlign = 'left';
+
+      finalH = infoY + 40;
+      // 重新构建正确高度
+      var out = document.createElement('canvas');
+      out.width = REPORT_W; out.height = finalH;
+      var og = out.getContext('2d');
+      og.drawImage(c, 0, 0, REPORT_W, finalH, 0, 0, REPORT_W, finalH);
+      return out;
+    }
+
+    function drawCell(g, type, x, y, size, imgs){
+      // type: 1:wall 2:man 3:box 4:target 5:ground 6:man_tar 7:box_tar
+      if(type === 1){
+        drawImgSafe(g, imgs.wall, x, y, size);
+      } else {
+        drawImgSafe(g, imgs.ground, x, y, size);
+      }
+      if(type === 4 || type === 6 || type === 7){
+        drawImgSafe(g, imgs.target, x, y, size);
+      }
+      if(type === 7){
+        drawImgSafe(g, imgs.box_ok, x, y, size);
+      } else if(type === 3){
+        drawImgSafe(g, imgs.box, x, y, size);
+      }
+      if(type === 2 || type === 6){
+        drawImgSafe(g, imgs.man, x, y, size);
+      }
+    }
+
+    function drawImgSafe(g, img, x, y, size){
+      if(img && img.complete && img.naturalWidth > 0){
+        g.drawImage(img, x, y, size, size);
+      }
+    }
+
+    function drawWeatherOverlay(g, key, x, y, w, h){
+      if(!key || key === 'clear') return;
+      g.save();
+      g.beginPath(); g.rect(x, y, w, h); g.clip();
+      if(key === 'rain'){
+        g.fillStyle = 'rgba(40,60,100,0.22)';
+        g.fillRect(x, y, w, h);
+        g.strokeStyle = 'rgba(140,180,230,0.6)';
+        g.lineWidth = 1.4;
+        var dropCount = Math.floor(w * h / 1500);
+        for(var i = 0; i < dropCount; i++){
+          var dx = x + Math.random() * w;
+          var dy = y + Math.random() * h;
+          var dl = 12 + Math.random() * 22;
+          var wind = -10 + Math.random() * (-35);
+          g.beginPath();
+          g.moveTo(dx, dy);
+          g.lineTo(dx + wind * 0.4, dy + dl);
+          g.globalAlpha = 0.35 + Math.random() * 0.5;
+          g.stroke();
+        }
+        // 地面水痕光点
+        g.fillStyle = 'rgba(180,220,255,0.35)';
+        for(var i2 = 0; i2 < Math.floor(w * h / 8000); i2++){
+          g.beginPath();
+          g.arc(x + Math.random() * w, y + Math.random() * h, 1 + Math.random() * 1.5, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.globalAlpha = 1;
+      } else if(key === 'snow'){
+        g.fillStyle = 'rgba(200,215,235,0.18)';
+        g.fillRect(x, y, w, h);
+        var flakeCount = Math.floor(w * h / 3500);
+        for(var j = 0; j < flakeCount; j++){
+          var fx = x + Math.random() * w;
+          var fy = y + Math.random() * h;
+          var fr = 1.5 + Math.random() * 3.5;
+          g.beginPath(); g.arc(fx, fy, fr, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(255,255,255,' + (0.55 + Math.random() * 0.4) + ')';
+          g.fill();
+        }
+      } else if(key === 'fog'){
+        g.fillStyle = 'rgba(190,195,205,0.4)';
+        g.fillRect(x, y, w, h);
+        for(var k = 0; k < 6; k++){
+          var cx2 = x + Math.random() * w;
+          var cy2 = y + Math.random() * h;
+          var r2 = Math.max(w, h) * (0.3 + Math.random() * 0.3);
+          var grd = g.createRadialGradient(cx2, cy2, 0, cx2, cy2, r2);
+          grd.addColorStop(0, 'rgba(240,242,248,0.5)');
+          grd.addColorStop(1, 'rgba(240,242,248,0)');
+          g.fillStyle = grd;
+          g.beginPath(); g.arc(cx2, cy2, r2, 0, Math.PI * 2); g.fill();
+        }
+      }
+      g.restore();
+    }
+
+    function drawQr(g, x, y, size){
+      var n = PUSHBOX_QR_MODULES.length;
+      var total = n + PUSHBOX_QR_QUIET * 2;
+      var cell = size / total;
+      g.fillStyle = '#ffffff';
+      roundRect(g, x, y, size, size, 6); g.fill();
+      g.fillStyle = '#0b1020';
+      for(var r = 0; r < n; r++){
+        for(var c = 0; c < n; c++){
+          if(PUSHBOX_QR_MODULES[r].charAt(c) !== '1') continue;
+          var px = x + (c + PUSHBOX_QR_QUIET) * cell;
+          var py = y + (r + PUSHBOX_QR_QUIET) * cell;
+          g.fillRect(px, py, cell + 0.6, cell + 0.6);
+        }
+      }
+    }
+
+    function formatTime(sec){
+      sec = sec || 0;
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m > 0 ? m + '分' : '') + s + '秒';
+    }
+
+    function dataUrlToBlob(url){
+      var parts = url.split(',');
+      var binary = atob(parts[1]);
+      var bytes = new Uint8Array(binary.length);
+      for(var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: 'image/png' });
+    }
+
+    function close(){
+      document.getElementById('shareOverlay').classList.remove('show');
+    }
+
+    async function open(){
+      try{
+        var canvas = await buildReportCanvas();
+        reportDataUrl = canvas.toDataURL('image/png');
+      }catch(e){
+        alert('战报生成失败: ' + e.message);
+        return;
+      }
+      document.getElementById('shareImg').src = reportDataUrl;
+      document.getElementById('shareHint').classList.add('hidden');
+      document.getElementById('shareHint').textContent = '';
+      document.getElementById('shareOverlay').classList.add('show');
+    }
+
+    function download(){
+      if(!reportDataUrl){ open(); return; }
+      var a = document.createElement('a');
+      var d = new Date();
+      var fname = '推箱子-第' + game.curLevel + '关-' +
+        d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '.png';
+      a.download = fname; a.href = reportDataUrl;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function share(){
+      if(!reportDataUrl){ open(); return; }
+      var title = '推箱子 · 第 ' + game.curLevel + ' 关战报';
+      var text = '我在推箱子第 ' + game.curLevel + ' 关，剩余 ' + game.leftBox + ' 个箱子，用时 ' + formatTime(game.runTime) + '，快来挑战：https://codejson.cn/games/push_box/';
+      var url = 'https://codejson.cn/games/push_box/';
+      if(!navigator.share){
+        document.getElementById('shareHint').textContent = '当前浏览器不支持系统分享：可长按上方图片分享。';
+        document.getElementById('shareHint').classList.remove('hidden'); return;
+      }
+      var textPayload = { title: title, text: text, url: url };
+      var file = null;
+      try{
+        file = new File([dataUrlToBlob(reportDataUrl)], '推箱子战报.png', { type: 'image/png' });
+      }catch(e){ file = null; }
+      var payload = textPayload;
+      if(file){
+        try{
+          if(!navigator.canShare || navigator.canShare({ files: [file] })) payload = { title: title, text: text, url: url, files: [file] };
+        }catch(e){}
+      }
+      var fallback = function(){
+        document.getElementById('shareHint').textContent = '系统分享未打开：可长按上方图片分享。';
+        document.getElementById('shareHint').classList.remove('hidden');
+      };
+      var onFail = function(err){
+        if(err && err.name === 'AbortError') return;
+        if(payload.files){
+          var retry = navigator.share(textPayload);
+          if(retry && retry.catch) retry.catch(function(e2){ if(e2 && e2.name !== 'AbortError') fallback(); });
+          return;
+        }
+        fallback();
+      };
+      try{
+        var result = navigator.share(payload);
+        if(result && result.catch) result.catch(onFail);
+      }catch(e){ onFail(e); }
+    }
+
+    function copy(){
+      if(!reportDataUrl){ open(); return; }
+      if(!navigator.clipboard || !window.ClipboardItem){
+        document.getElementById('shareHint').textContent = '暂不支持复制，请改用下载或长按图片。';
+        document.getElementById('shareHint').classList.remove('hidden'); return;
+      }
+      try{
+        var item = new ClipboardItem({ 'image/png': dataUrlToBlob(reportDataUrl) });
+        var result = navigator.clipboard.write([item]);
+        if(result && result.then){
+          result.then(function(){
+            document.getElementById('shareHint').textContent = '战报图已复制到剪贴板';
+            document.getElementById('shareHint').classList.remove('hidden');
+          }).catch(function(err){
+            document.getElementById('shareHint').textContent = err && err.name === 'NotAllowedError' ? '浏览器未授权剪贴板，请改用下载' : '复制失败';
+            document.getElementById('shareHint').classList.remove('hidden');
+          });
+        }
+      }catch(e){
+        document.getElementById('shareHint').textContent = '复制失败，请改用下载';
+        document.getElementById('shareHint').classList.remove('hidden');
+      }
+    }
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+    return { open: open, download: download, share: share, copy: copy, close: close };
+  })();
+
+  // 固定位置广告
   document.getElementById('btnSfx').textContent = Sound.isSfxOn() ? '🔊' : '🔇';
 
   // 首次用户交互解锁音频
