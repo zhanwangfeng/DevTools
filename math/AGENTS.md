@@ -67,7 +67,7 @@ math/
 ## 5. 欢迎弹窗与背景音乐
 
 - **只在专题页接入**；目录页 `math/index.html` 不接音乐、不显示弹窗。
-- 专题页 `body` 上加：`data-music-src="../../assets/music/background.mp3"`。
+- 专题页 `body` 上加：`data-music-src="../../assets/music/random_bg/"`（背景音乐目录，脚本从中随机播放 mp3）。
 - 页面末尾引入：`<script src="../../js/welcome-music.js"></script>`。
 - 弹窗文案不写“播放背景音乐”等目的说明，按钮用「开始探索」；用户点击后才开始播放。
 - 音乐播完后随机等待 20–40 秒再播下一次；手动暂停会取消待播计时。
@@ -77,7 +77,7 @@ math/
 
 | 属性 | 作用 | 默认值 |
 | --- | --- | --- |
-| `data-music-src` | 音频路径，缺省则脚本不执行 | — |
+| `data-music-src` | 背景音乐目录（相对页面），脚本拼接 `trackNames` 中的 mp3 随机播放；缺省则脚本不执行 | — |
 | `data-music-badge` | 弹窗顶部小标签 | `WELCOME` |
 | `data-music-title` | 弹窗标题 | `欢迎来到数学动图` |
 | `data-music-desc` | 弹窗说明，支持 `<br>` | 数学专题文案 |

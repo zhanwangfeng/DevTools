@@ -1,13 +1,12 @@
 (function () {
   var body = document.body;
-  // data-music-src 仍作为启用标记；实际曲目从 assets/music/random_bg 随机选择
-  if (!body.hasAttribute('data-music-src')) return;
+  var musicDir = body.getAttribute('data-music-src');
+  if (!musicDir) return;
 
+  // 静态页面无法列目录，曲目文件名在此维护；路径由 data-music-src 指定
   var trackNames = ['1.mp3', '2.mp3'];
-  var scriptEl = document.currentScript;
-  var musicBase = scriptEl && scriptEl.src
-    ? new URL('../assets/music/random_bg/', scriptEl.src)
-    : new URL('../../assets/music/random_bg/', location.href);
+  if (musicDir.charAt(musicDir.length - 1) !== '/') musicDir += '/';
+  var musicBase = new URL(musicDir, location.href);
   var tracks = trackNames.map(function (name) { return new URL(name, musicBase).href; });
   var lastTrack = -1;
 
