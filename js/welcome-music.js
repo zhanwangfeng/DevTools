@@ -1,7 +1,15 @@
 (function () {
   var body = document.body;
-  var src = body.getAttribute('data-music-src');
-  if (!src) return;
+  // data-music-src 仍作为启用标记；实际曲目从 assets/music/random_bg 随机选择
+  if (!body.hasAttribute('data-music-src')) return;
+
+  var trackNames = ['1.mp3', '2.mp3'];
+  var scriptEl = document.currentScript;
+  var musicBase = scriptEl && scriptEl.src
+    ? new URL('../assets/music/random_bg/', scriptEl.src)
+    : new URL('../../assets/music/random_bg/', location.href);
+  var tracks = trackNames.map(function (name) { return new URL(name, musicBase).href; });
+  var lastTrack = -1;
 
   // 弹窗文案可由 body 上的 data 属性覆盖，默认保持数学专题页的文案
   var cfg = {
@@ -42,7 +50,7 @@
   ].join('');
   document.head.appendChild(style);
 
-  var audio = new Audio(src);
+  var audio = new Audio();
   audio.loop = false;
   audio.volume = isNaN(cfg.volume) ? 0.5 : cfg.volume;
   audio.preload = 'auto';
@@ -80,8 +88,21 @@
     if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
   }
 
+  function pickTrack() {
+    if (tracks.length === 1) { lastTrack = 0; return tracks[0]; }
+    var index;
+    if (lastTrack < 0) {
+      index = Math.floor(Math.random() * tracks.length);
+    } else {
+      index = Math.floor(Math.random() * (tracks.length - 1));
+      if (index >= lastTrack) index += 1;
+    }
+    lastTrack = index;
+    return tracks[index];
+  }
+
   function startPlayback() {
-    if (audio.ended) audio.currentTime = 0;
+    audio.src = pickTrack();
     var p = audio.play();
     if (p && p.catch) p.catch(function () { wantPlay = false; updateToggle(); });
     updateToggle();
