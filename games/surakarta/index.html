@@ -33,9 +33,14 @@
   h1{font-size:20px; margin:0; font-weight:600; letter-spacing:.5px}
   .sub{margin:0; font-size:13px; color:var(--muted); text-align:center}
   .stage{
+    position:relative;
     background:linear-gradient(180deg,#1c2434,#151b26);
     border:1px solid #263042; border-radius:18px; padding:16px;
     box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .stage > #shareBtn{
+    position:absolute; top:12px; right:12px; z-index:2;
+    padding:6px 12px; font-size:12px;
   }
   svg{display:block; width:min(76vmin,620px); height:auto; overflow:visible}
   .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center}
@@ -136,7 +141,10 @@
 <h1>苏拉卡尔塔（Surakarta）</h1>
 <p class="sub">5×5 格 = 6×6 交点 · 四角同心双弧（半径 1 格 / 2 格）· 每方 12 子</p>
 
-<div class="stage"><svg id="board"></svg></div>
+<div class="stage">
+  <button id="shareBtn" class="primary">分享</button>
+  <svg id="board"></svg>
+</div>
 
 <div id="status"></div>
 
@@ -155,7 +163,6 @@
     </select>
   </label>
   <button id="restart">重新开始</button>
-  <button id="shareBtn" class="primary">分享</button>
   <button id="debugBtn" hidden>调试结算</button>
 </div>
 
@@ -169,7 +176,8 @@
   普通走子：每回合选一枚己方棋子，向<b>八方向</b>走一格到空点。<br />
   吃子：只能<b>沿弧线箭头方向</b>绕行（不可逆向）；滑行路径上若<b>先碰到己方棋子</b>则不能吃子，若<b>先碰到对方棋子</b>则吃掉该子（只吃第一个碰到的对方棋子）。<br />
   胜负：一方棋子被吃光则另一方获胜；若双方均无法再吃子，则剩余棋子多者获胜。<br />
-  人机模式：AI 固定执橙方、你执蓝方，并自动行棋（状态栏显示“思考中”）；每局起始方随机决定。
+  人机模式：AI 固定执橙方、你执蓝方，并自动行棋；每局起始方随机决定。<br />
+  快捷键：<b>Ctrl+A</b>（Mac 可用 ⌘A）开启/关闭双 AI 自动对战，双方均由 AI 行棋。
 </p>
 
 <div class="ad-container">
@@ -353,6 +361,7 @@ const TRANS = [];
 
 let board, turn, selected, targets, gameOver, winner, aiThinking=false;
 let gameStartTime=0, moveHistory=[], reportData=null, gamesPlayed=0;
+let aiActionToken=0;                                  // 作废重开/切换模式前的 AI 待执行动作
 
 function initBoard(){
   board = [];
@@ -366,6 +375,7 @@ function initBoard(){
   selected = null; targets = {};
   gameOver = false; winner = 0;
   gameStartTime = Date.now(); moveHistory = []; reportData = null; gamesPlayed++;
+  aiActionToken++;
   document.getElementById('reportOverlay').classList.remove('show');
 }
 
@@ -505,8 +515,9 @@ function afterMove(){
   }
   if (gameOver){ playSound('win'); snapshotReport(); }
   render();
-  // 人机模式：轮到 AI 时自动行动
-  if (!gameOver && mode === 'ai' && turn === aiPlayer){
+  if (gameOver) openReportPreview();                   // 对局结束自动生成战报
+  // 人机模式/双 AI 模式：轮到 AI 时自动行动
+  if (!gameOver && isAITurn()){
     setTimeout(triggerAI, 360);
   }
 }
@@ -588,16 +599,16 @@ function minimax(p, depth, alpha, beta, ai){
   }
 }
 
-// 根节点选最优走法（同分随机，避免呆板）
-function aiChooseMove(){
-  const moves = allMoves(aiPlayer);
+// 根节点选最优走法（同分随机，避免呆板）；player 可为任意一方，供双 AI 模式复用
+function aiChooseMove(player){
+  const moves = allMoves(player);
   if (!moves.length) return null;
   moves.sort((a,b)=> b.cap - a.cap);
   let alpha = -Infinity, bestVal = -Infinity; const best = [];
-  const opp = aiPlayer === 1 ? 2 : 1;
+  const opp = player === 1 ? 2 : 1;
   for (const mv of moves){
-    const st = applySim(mv, aiPlayer);
-    const v = minimax(opp, aiDepth - 1, alpha, Infinity, aiPlayer);
+    const st = applySim(mv, player);
+    const v = minimax(opp, aiDepth - 1, alpha, Infinity, player);
     undoSim(st);
     if (v > bestVal + 1e-9){ bestVal = v; best.length = 0; best.push(mv); }
     else if (Math.abs(v - bestVal) <= 1e-9){ best.push(mv); }
@@ -607,15 +618,24 @@ function aiChooseMove(){
 }
 
 function triggerAI(){
-  if (gameOver || anim || mode !== 'ai' || turn !== aiPlayer) return;
-  aiThinking = true; updateStatus();                  // 先显示“思考中”，下一帧再计算（避免卡顿无反馈）
+  if (gameOver || anim || !isAITurn()) return;
+  const player = turn;
+  const token = ++aiActionToken;
+  aiThinking = true;                                  // 下一帧再计算，避免阻塞点击反馈
   setTimeout(() => {
-    if (gameOver || anim || mode !== 'ai'){ aiThinking = false; updateStatus(); return; }
-    const mv = aiChooseMove();
+    if (token !== aiActionToken || gameOver || anim || !isAITurn() || turn !== player){
+      aiThinking = false; return;
+    }
+    const mv = aiChooseMove(player);
     aiThinking = false;
-    if (!mv){ updateStatus(); return; }
-    startMoveAnim(mv.from, mv.to, mv.type, mv.path, aiPlayer);
-    updateStatus();
+    if (!mv) return;
+    selectPiece(mv.from.i, mv.from.j);                // 模拟人工：先选中棋子，显示可选落点
+    setTimeout(() => {
+      if (token !== aiActionToken || gameOver || anim || !isAITurn() || turn !== player) return;
+      if (!selected || selected.i !== mv.from.i || selected.j !== mv.from.j ||
+          !targets[key(mv.to.i, mv.to.j)]) return;
+      doMove(mv.to.i, mv.to.j);                       // 0.5 秒后按选中的落点走棋
+    }, 500);
   }, 60);
 }
 
@@ -681,17 +701,15 @@ function render(){
 
 function updateStatus(){
   const s = document.getElementById('status');
-  if (aiThinking){
-    s.innerHTML = '<b>' + (aiPlayer===1 ? '橙方' : '蓝方') + '（AI）</b> 思考中…';
-    return;
-  }
   if (gameOver){
     const name = winner===1 ? '橙方' : '蓝方';
     s.innerHTML = '游戏结束：<b>'+name+'</b> 获胜 · 点击「分享」生成战报';
   } else {
     let name = turn===1 ? '橙方' : '蓝方';
-    if (mode === 'ai') name += (turn === aiPlayer ? '（AI）' : '（你）');
-    s.innerHTML = '当前回合：<b>'+name+'</b> &nbsp;·&nbsp; 橙 '+count(1)+' &nbsp;·&nbsp; 蓝 '+count(2);
+    if (autoAI) name += '（AI）';
+    else if (mode === 'ai') name += (turn === aiPlayer ? '（AI）' : '（你）');
+    s.innerHTML = '当前回合：<b>'+name+'</b> &nbsp;·&nbsp; 橙 '+count(1)+' &nbsp;·&nbsp; 蓝 '+count(2) +
+                  (autoAI ? ' &nbsp;·&nbsp; 双 AI 自动对战' : '');
   }
 }
 
@@ -911,9 +929,10 @@ function snapshotReport(score, ongoing){
   const turnLabel = turn === 1 ? '橙方' : '蓝方';
   reportData = {
     dateKey: todayKey(), round: gamesPlayed,
-    mode: mode, modeLabel: modeLabel(mode), difficulty: difficultyLabel(aiDepth),
+    mode: autoAI ? 'auto' : mode, modeLabel: autoAI ? '双AI' : modeLabel(mode),
+    autoAI: autoAI, difficulty: difficultyLabel(aiDepth),
     ongoing: inProgress, turnLabel: inProgress
-      ? turnLabel + (mode === 'ai' ? (turn === aiPlayer ? '（AI）' : '（你）') : '')
+      ? turnLabel + (autoAI ? '（AI）' : (mode === 'ai' ? (turn === aiPlayer ? '（AI）' : '（你）') : ''))
       : '',
     winner: winner, blue: blue, orange: orange, empty: N * N - blue - orange,
     time: (Date.now() - gameStartTime) / 1000,
@@ -998,8 +1017,8 @@ function buildReportCanvas(){
     : (d.winner === 0 ? '#d7deee' : (d.winner === 2 ? C.ccw : C.cw));
   const winLabel = d.ongoing ? '对局中'
     : (d.winner === 0 ? '平局'
-      : (d.mode === 'ai' ? (d.winner === 2 ? '你 获胜' : 'AI 获胜')
-                         : (d.winner === 1 ? '橙方 获胜' : '蓝方 获胜')));
+      : ((d.mode === 'ai' && !d.autoAI) ? (d.winner === 2 ? '你 获胜' : 'AI 获胜')
+                                         : (d.winner === 1 ? '橙方 获胜' : '蓝方 获胜')));
   const winIcon = d.ongoing ? '⏳' : (d.winner === 0 ? '🤝' : '🏆');
   reportRoundRect(g, 32, 66, REPORT_W - 64, 128, 18); g.fillStyle = 'rgba(255,255,255,.045)'; g.fill();
   g.strokeStyle = winColor + '66'; g.lineWidth = 2;
@@ -1041,8 +1060,10 @@ function buildReportCanvas(){
   reportRoundRect(g, 568, 272, 300, 500, 16); g.stroke();
   g.fillStyle = '#ffcf6b'; g.font = '600 15px ' + F; g.fillText('对战数据', 588, 300);
   const cards = [
-    { label:'蓝方棋子', value:String(d.blue), sub:d.mode === 'ai' ? '你的人马' : '蓝方人马', color:C.ccw },
-    { label:'橙方棋子', value:String(d.orange), sub:d.mode === 'ai' ? 'AI 的人马' : '橙方人马', color:C.cw },
+    { label:'蓝方棋子', value:String(d.blue),
+      sub:d.autoAI ? '蓝方 AI' : (d.mode === 'ai' ? '你的人马' : '蓝方人马'), color:C.ccw },
+    { label:'橙方棋子', value:String(d.orange),
+      sub:d.autoAI ? '橙方 AI' : (d.mode === 'ai' ? 'AI 的人马' : '橙方人马'), color:C.cw },
     { label:'空交点', value:String(d.empty), sub:'棋盘共 36 点', color:'#ffcf6b' },
     { label:'对战用时', value:d.time.toFixed(1) + 's', sub:d.moves.length + ' 步走子', color:'#4aa8ff' }
   ];
@@ -1087,12 +1108,16 @@ function reportText(d){
            d.modeLabel + '·' + d.difficulty + '），快来挑战我：' + GAME_URL;
   }
   const result = d.winner === 0 ? '战平'
-    : (d.mode === 'ai' ? (d.winner === 2 ? '获胜' : '惜败')
-                       : (d.winner === 1 ? '橙方获胜' : '蓝方获胜'));
+    : ((d.mode === 'ai' && !d.autoAI) ? (d.winner === 2 ? '获胜' : '惜败')
+                                      : (d.winner === 1 ? '橙方获胜' : '蓝方获胜'));
   return '我在苏拉卡尔塔对战中' + result + '！蓝方 ' + d.blue + ':' + d.orange + ' 橙方（' +
          d.modeLabel + '·' + d.difficulty + '），快来挑战我：' + GAME_URL;
 }
 function openReportPreview(){
+  autoAI = false; aiThinking = false;                 // 分享时关闭 Ctrl+A 的双 AI 效果
+  selected = null; targets = {};
+  syncMode();
+  if (anim) updateStatus(); else render();
   if(!gameOver) snapshotReport(null, true);
   else if(!reportData) snapshotReport();
   if(!reportData){ toast('战报生成失败'); return; }
@@ -1195,7 +1220,7 @@ $r('reportAgain').onclick = () => { closeReportPreview(); $r('restart').click();
 /* ---- 交互 ---- */
 function onClick(evt){
   if (gameOver || anim) return;                        // 动画进行中禁止操作
-  if (mode === 'ai' && turn !== humanPlayer) return;   // 人机模式下非己方回合忽略点击
+  if (autoAI || (mode === 'ai' && turn !== humanPlayer)) return;  // 双 AI 或人机模式下非己方回合忽略点击
   const pt = svg.createSVGPoint();
   pt.x = evt.clientX; pt.y = evt.clientY;
   const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -1220,30 +1245,46 @@ svg.addEventListener('click', onClick);
 
 /* ---- 模式 / 难度 控件 ---- */
 let mode = 'pvp', humanPlayer = 2, aiPlayer = 1, aiDepth = 3;
+let autoAI = false;                                    // Ctrl+A：双方均由 AI 自动行棋
 const modeSel = document.getElementById('mode');
 const diffSel = document.getElementById('diff');
 
+function isAITurn(){ return autoAI || (mode === 'ai' && turn === aiPlayer); }
 function syncMode(){
   mode = modeSel.value;
-  // AI 固定执橙方(=1)，人类执蓝方(=2)
+  // 人机模式下 AI 固定执橙方(=1)，人类执蓝方(=2)；双 AI 模式双方均由 AI 执子
   aiPlayer = 1; humanPlayer = 2;
   aiDepth = parseInt(diffSel.value, 10);
-  diffSel.disabled = (mode !== 'ai');
+  modeSel.disabled = autoAI;
+  diffSel.disabled = !autoAI && mode !== 'ai';
+}
+function toggleAutoAI(){
+  autoAI = !autoAI;
+  aiActionToken++;
+  aiThinking = false; selected = null; targets = {};
+  syncMode(); render();
+  toast(autoAI ? '已开启双 AI 自动对战（再按 Ctrl+A 关闭）' : '已关闭双 AI 自动对战');
+  if (!gameOver && !anim && isAITurn()) setTimeout(triggerAI, 300);
 }
 modeSel.addEventListener('change', syncMode);
 diffSel.addEventListener('change', syncMode);
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'a') return;
+  e.preventDefault();                                  // 阻止浏览器全选
+  toggleAutoAI();
+});
 
 document.getElementById('restart').onclick = () => {
   anim = null; selected = null; targets = {}; aiThinking = false;
   initBoard(); syncMode(); render();
-  if (mode === 'ai' && turn === aiPlayer) setTimeout(triggerAI, 400);
+  if (isAITurn()) setTimeout(triggerAI, 400);
 };
 
 syncMode();
 initBoard();
 initGroups();
 render();
-if (mode === 'ai' && turn === aiPlayer) setTimeout(triggerAI, 400);
+if (isAITurn()) setTimeout(triggerAI, 400);
 
 // Google 广告
 try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
