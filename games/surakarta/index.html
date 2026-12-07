@@ -60,6 +60,56 @@
   }
   #status b{color:#fff}
   .note{max-width:640px; font-size:13px; line-height:1.75; color:var(--muted); text-align:center}
+  button.primary{background:var(--ccw); border-color:var(--ccw); color:#07151c; font-weight:600}
+  button.primary:hover{background:#58c9e8}
+  [hidden]{display:none !important}
+
+  /* 轻提示 */
+  #toast{
+    position:fixed; left:50%; bottom:36px; transform:translateX(-50%) translateY(10px);
+    background:#232c3d; border:1px solid #2f3a4e; color:var(--text);
+    padding:9px 16px; border-radius:10px; font-size:13px; max-width:86vw;
+    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* 战报预览浮层 */
+  .overlay{
+    position:fixed; inset:0; z-index:40; display:none;
+    align-items:center; justify-content:center; padding:16px;
+    background:rgba(6,9,14,.76);
+  }
+  .overlay.show{display:flex}
+  .modal{
+    position:relative; width:min(520px,100%); max-height:92vh; overflow:auto;
+    background:#151c28; border:1px solid #2f3a4e; border-radius:16px;
+    padding:22px; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.55);
+  }
+  .modal h2{margin:0 0 12px; font-size:20px}
+  .report-close{
+    position:absolute; top:10px; left:10px; width:34px; height:34px; padding:0;
+    display:flex; align-items:center; justify-content:center; border-radius:50%;
+    font-size:20px; line-height:1;
+  }
+  .report-preview{
+    border:1px solid #2f3a4e; border-radius:12px; overflow:auto;
+    background:#0b1020; max-height:62vh;
+  }
+  .report-preview img{
+    display:block; width:100%; height:auto;
+    -webkit-touch-callout:default; -webkit-user-select:auto;
+    user-select:auto; pointer-events:auto; touch-action:auto;
+  }
+  .report-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+  .report-actions button{flex:1 1 0; min-width:110px}
+  .report-hint{
+    margin:12px 0 0; font-size:12px; line-height:1.6; color:#ffcf6b; text-align:center;
+  }
+  .report-hint.hidden{display:none}
+  @media(max-width:640px){
+    .report-actions{flex-direction:column}
+    .report-actions button{width:100%}
+  }
 
   /* 左上角返回按钮 */
   .nav-back{
@@ -105,6 +155,8 @@
     </select>
   </label>
   <button id="restart">重新开始</button>
+  <button id="shareBtn" class="primary">分享</button>
+  <button id="debugBtn" hidden>调试结算</button>
 </div>
 
 <div class="legend">
@@ -144,6 +196,19 @@
        data-ad-format="vertical"
        data-full-width-responsive="false"></ins>
 </div>
+
+<div class="overlay" id="reportOverlay"><div class="modal">
+  <button class="report-close" id="reportClose" aria-label="关闭">×</button>
+  <h2 id="reportTitle">本局战报</h2>
+  <div class="report-preview"><img id="reportImg" alt="苏拉卡尔塔战报图预览" /></div>
+  <div class="report-actions">
+    <button id="reportDownload">下载战报图</button>
+    <button id="reportShare">系统分享</button>
+    <button id="reportCopy">复制图片</button>
+    <button id="reportAgain">再来一局</button>
+  </div>
+  <p class="report-hint hidden" id="reportHint"></p>
+</div></div>
 
 <script>
 const NS = 'http://www.w3.org/2000/svg';
@@ -287,6 +352,7 @@ const TRANS = [];
 })();
 
 let board, turn, selected, targets, gameOver, winner, aiThinking=false;
+let gameStartTime=0, moveHistory=[], reportData=null, gamesPlayed=0;
 
 function initBoard(){
   board = [];
@@ -299,6 +365,8 @@ function initBoard(){
   turn = Math.random() < 0.5 ? 1 : 2;                // 开局随机起始方
   selected = null; targets = {};
   gameOver = false; winner = 0;
+  gameStartTime = Date.now(); moveHistory = []; reportData = null; gamesPlayed++;
+  document.getElementById('reportOverlay').classList.remove('show');
 }
 
 /* ---- 走子 / 吃子生成 ---- */
@@ -435,7 +503,7 @@ function afterMove(){
       gameOver = true; winner = turn===1 ? 2 : 1;   // 无子可动者负
     }
   }
-  if (gameOver) playSound('win');
+  if (gameOver){ playSound('win'); snapshotReport(); }
   render();
   // 人机模式：轮到 AI 时自动行动
   if (!gameOver && mode === 'ai' && turn === aiPlayer){
@@ -619,7 +687,7 @@ function updateStatus(){
   }
   if (gameOver){
     const name = winner===1 ? '橙方' : '蓝方';
-    s.innerHTML = '游戏结束：<b>'+name+'</b> 获胜';
+    s.innerHTML = '游戏结束：<b>'+name+'</b> 获胜 · 点击「分享」生成战报';
   } else {
     let name = turn===1 ? '橙方' : '蓝方';
     if (mode === 'ai') name += (turn === aiPlayer ? '（AI）' : '（你）');
@@ -718,6 +786,7 @@ function finishMove(){
   const { from, to, player } = anim;
   board[from.i][from.j] = 0;
   board[to.i][to.j] = player;                          // 落点原为对方子则被吃掉（只吃第一枚）
+  recordMove(player, anim.type, from, to);
   anim = null;
   afterMove();
 }
@@ -773,6 +842,355 @@ function playSound(kind, opts){
     }
   } catch(e){ /* 音频不可用时忽略 */ }
 }
+
+/* ---- 战报 / 分享 ---- */
+const REPORT_W = 900;
+const GAME_URL = 'https://codejson.cn/games/surakarta/';
+// 二维码矩阵（版本 3，29×29），内容：https://codejson.cn/games/surakarta/
+const REPORT_QR_MODULES = [
+  '11111110100001010111101111111',
+  '10000010100011001110001000001',
+  '10111010000000010011001011101',
+  '10111010101000100100001011101',
+  '10111010011010110101001011101',
+  '10000010011001000011101000001',
+  '11111110101010101010101111111',
+  '00000000101110000111000000000',
+  '10110111001101001111001001011',
+  '11111101010111101001111110001',
+  '11100110110101000000001000110',
+  '10010100101110000010100100001',
+  '11110111101010111111000001100',
+  '10110101001110111001111000111',
+  '01111110010001001111001000111',
+  '00010001110100100001101110010',
+  '01011111111000101011110111010',
+  '00010000110110110010100101110',
+  '10110010011011111110101100100',
+  '00011101101011100111111010100',
+  '01010010010111101111111111100',
+  '00000000100010001000100011111',
+  '11111110111000101111101011010',
+  '10000010100111111010100011001',
+  '10111010011010000100111110100',
+  '10111010110001011110010111001',
+  '10111010110110100100100100101',
+  '10000010010011110010101101010',
+  '11111110111000000010101100010'
+];
+const REPORT_QR_QUIET = 2;
+let reportDataUrl = '', reportFileName = '', reportSavedName = '', toastTimer = null;
+const $r = id => document.getElementById(id);
+
+function toast(msg){
+  let t = $r('toast');
+  if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function cloneBoard(){ return board.map(row => row.slice()); }
+function recordMove(player, type, from, to){
+  moveHistory.push({
+    side: player === 1 ? '橙方' : '蓝方',
+    type: type === 'capture' ? '吃子' : '走子',
+    detail: '(' + from.i + ',' + from.j + ')→(' + to.i + ',' + to.j + ')',
+    t: (Date.now() - gameStartTime) / 1000
+  });
+  if(moveHistory.length > 10) moveHistory.shift();
+}
+function modeLabel(m){ return m === 'ai' ? '人机' : '双人'; }
+function difficultyLabel(d){ return {'2':'简单','3':'普通','4':'困难'}[String(d)] || '普通'; }
+function snapshotReport(score, ongoing){
+  const blue = score ? score.blue : count(2);
+  const orange = score ? score.orange : count(1);
+  const inProgress = ongoing === undefined ? !gameOver : ongoing;
+  const turnLabel = turn === 1 ? '橙方' : '蓝方';
+  reportData = {
+    dateKey: todayKey(), round: gamesPlayed,
+    mode: mode, modeLabel: modeLabel(mode), difficulty: difficultyLabel(aiDepth),
+    ongoing: inProgress, turnLabel: inProgress
+      ? turnLabel + (mode === 'ai' ? (turn === aiPlayer ? '（AI）' : '（你）') : '')
+      : '',
+    winner: winner, blue: blue, orange: orange, empty: N * N - blue - orange,
+    time: (Date.now() - gameStartTime) / 1000,
+    moves: moveHistory.slice(), board: cloneBoard()
+  };
+}
+
+function drawReportQr(g, x, y, size){
+  const n = REPORT_QR_MODULES.length, total = n + REPORT_QR_QUIET * 2, cell = size / total;
+  g.fillStyle = '#fff'; g.fillRect(x, y, size, size);
+  g.fillStyle = '#0b1020';
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++){
+    if(REPORT_QR_MODULES[r].charAt(c) !== '1') continue;
+    g.fillRect(x + (c + REPORT_QR_QUIET) * cell, y + (r + REPORT_QR_QUIET) * cell, cell + .6, cell + .6);
+  }
+}
+function reportRoundRect(g, x, y, w, h, r){
+  if(g.roundRect){ g.beginPath(); g.roundRect(x, y, w, h, r); return; }
+  const rr = Math.min(r, w / 2, h / 2);
+  g.beginPath(); g.moveTo(x + rr, y); g.arcTo(x + w, y, x + w, y + h, rr);
+  g.arcTo(x + w, y + h, x, y + h, rr); g.arcTo(x, y + h, x, y, rr);
+  g.arcTo(x, y, x + w, y, rr); g.closePath();
+}
+function reportFitText(g, text, maxWidth){
+  const s = String(text == null ? '' : text);
+  if(g.measureText(s).width <= maxWidth) return s;
+  let out = s;
+  while(out.length > 1 && g.measureText(out + '…').width > maxWidth) out = out.slice(0, -1);
+  return out + '…';
+}
+function reportBoard(g, d, x, y, cell){
+  const pad = 2 * cell + 20, span = SIZE * cell, total = span + pad * 2;
+  reportRoundRect(g, x, y, total, total, 10); g.fillStyle = '#f4ead7'; g.fill();
+  g.strokeStyle = '#6f6350'; g.lineWidth = 2;
+  reportRoundRect(g, x, y, total, total, 10); g.stroke();
+
+  g.strokeStyle = '#a29479'; g.lineWidth = 1.4;
+  for(let i=0;i<=SIZE;i++){
+    const p = x + pad + i * cell;
+    g.beginPath(); g.moveTo(p, y + pad); g.lineTo(p, y + pad + span); g.stroke();
+    g.beginPath(); g.moveTo(x + pad, p); g.lineTo(x + pad + span, p); g.stroke();
+  }
+  CORNERS.forEach(c => {
+    const cx = x + pad + c.fx * span, cy = y + pad + c.fy * span;
+    [{ r:1, dir:1 }, { r:2, dir:-1 }].forEach(a => {
+      const start = (c.phi + (a.dir === 1 ? 90 : 360)) * Math.PI / 180;
+      const end = (c.phi + (a.dir === 1 ? 360 : 90)) * Math.PI / 180;
+      g.beginPath(); g.arc(cx, cy, a.r * cell, start, end, a.dir === -1); g.stroke();
+    });
+  });
+  for(let i=0;i<N;i++) for(let j=0;j<N;j++){
+    const v = d.board[i][j];
+    const px = x + pad + i * cell, py = y + pad + j * cell;
+    g.beginPath(); g.arc(px, py, cell * .34, 0, Math.PI * 2);
+    g.fillStyle = v === 1 ? C.cw : (v === 2 ? C.ccw : '#b6a98d');
+    g.fill(); g.strokeStyle = '#0b0e14'; g.lineWidth = 1.6; g.stroke();
+  }
+}
+function buildReportCanvas(){
+  const d = reportData;
+  const F = '"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif';
+  const canvas = document.createElement('canvas'); canvas.width = REPORT_W; canvas.height = 820;
+  const g = canvas.getContext('2d');
+
+  const bg = g.createLinearGradient(0, 0, 0, 820);
+  bg.addColorStop(0, '#1a2436'); bg.addColorStop(.5, '#0d1119'); bg.addColorStop(1, '#090c12');
+  g.fillStyle = bg; g.fillRect(0, 0, REPORT_W, 820);
+  const glow = g.createRadialGradient(140, 40, 10, 140, 40, 440);
+  glow.addColorStop(0, 'rgba(63,182,216,.24)'); glow.addColorStop(1, 'rgba(63,182,216,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, REPORT_W, 620);
+  const glow2 = g.createRadialGradient(REPORT_W - 140, 40, 10, REPORT_W - 140, 40, 440);
+  glow2.addColorStop(0, 'rgba(240,145,60,.18)'); glow2.addColorStop(1, 'rgba(240,145,60,0)');
+  g.fillStyle = glow2; g.fillRect(0, 0, REPORT_W, 620);
+
+  g.fillStyle = '#ffcf6b'; g.font = '600 15px ' + F;
+  g.fillText('SURAKARTA · 战报', 32, 46);
+  g.textAlign = 'right'; g.fillStyle = 'rgba(233,231,227,.5)'; g.font = '400 14px ' + F;
+  g.fillText(d.dateKey + ' · 第 ' + d.round + ' 局 · ' + d.modeLabel + ' · ' + d.difficulty + '难度', REPORT_W - 32, 46);
+  g.textAlign = 'left';
+
+  const winColor = d.ongoing ? '#ffcf6b'
+    : (d.winner === 0 ? '#d7deee' : (d.winner === 2 ? C.ccw : C.cw));
+  const winLabel = d.ongoing ? '对局中'
+    : (d.winner === 0 ? '平局'
+      : (d.mode === 'ai' ? (d.winner === 2 ? '你 获胜' : 'AI 获胜')
+                         : (d.winner === 1 ? '橙方 获胜' : '蓝方 获胜')));
+  const winIcon = d.ongoing ? '⏳' : (d.winner === 0 ? '🤝' : '🏆');
+  reportRoundRect(g, 32, 66, REPORT_W - 64, 128, 18); g.fillStyle = 'rgba(255,255,255,.045)'; g.fill();
+  g.strokeStyle = winColor + '66'; g.lineWidth = 2;
+  reportRoundRect(g, 32, 66, REPORT_W - 64, 128, 18); g.stroke();
+  g.textAlign = 'center'; g.fillStyle = 'rgba(233,231,227,.85)'; g.font = '28px ' + F;
+  g.fillText(winIcon, REPORT_W / 2, 102);
+  g.fillStyle = winColor; g.font = '800 38px ' + F;
+  g.fillText(winLabel, REPORT_W / 2, 146);
+  g.fillStyle = 'rgba(233,231,227,.55)'; g.font = '400 14px ' + F;
+  g.fillText(d.ongoing
+    ? '当前回合：' + d.turnLabel + ' · 蓝方 ' + d.blue + ' 子 · 橙方 ' + d.orange + ' 子'
+    : '蓝方 ' + d.blue + ' 子  ·  橙方 ' + d.orange + ' 子', REPORT_W / 2, 176);
+  g.textAlign = 'left';
+
+  const barX = 32, barW = REPORT_W - 64, barY = 230, barH = 26;
+  const total = Math.max(1, d.blue + d.orange), wBlue = barW * d.blue / total;
+  reportRoundRect(g, barX, barY, barW, barH, 15); g.save(); g.clip();
+  let grad = g.createLinearGradient(barX, 0, barX + wBlue, 0);
+  grad.addColorStop(0, '#1d5fa8'); grad.addColorStop(1, C.ccw);
+  g.fillStyle = grad; g.fillRect(barX, barY, wBlue, barH);
+  grad = g.createLinearGradient(barX + wBlue, 0, barX + barW, 0);
+  grad.addColorStop(0, C.cw); grad.addColorStop(1, '#ff6b6b');
+  g.fillStyle = grad; g.fillRect(barX + wBlue, barY, barW - wBlue, barH);
+  g.restore(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1;
+  reportRoundRect(g, barX, barY, barW, barH, 15); g.stroke();
+  g.fillStyle = C.ccw; g.font = '700 20px ' + F; g.fillText('蓝方 ' + d.blue, barX, barY - 12);
+  g.textAlign = 'right'; g.fillStyle = C.cw; g.fillText('橙方 ' + d.orange, barX + barW, barY - 12);
+  g.textAlign = 'left';
+
+  reportRoundRect(g, 32, 272, 520, 500, 16); g.fillStyle = 'rgba(255,255,255,.035)'; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1;
+  reportRoundRect(g, 32, 272, 520, 500, 16); g.stroke();
+  g.fillStyle = '#ffcf6b'; g.font = '600 15px ' + F; g.fillText('终局棋盘', 52, 300);
+  const cell = 40, pad = 2 * cell + 20, boardTotal = SIZE * cell + pad * 2;
+  reportBoard(g, d, 32 + (520 - boardTotal) / 2, 316, cell);
+
+  reportRoundRect(g, 568, 272, 300, 500, 16); g.fillStyle = 'rgba(255,255,255,.035)'; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1;
+  reportRoundRect(g, 568, 272, 300, 500, 16); g.stroke();
+  g.fillStyle = '#ffcf6b'; g.font = '600 15px ' + F; g.fillText('对战数据', 588, 300);
+  const cards = [
+    { label:'蓝方棋子', value:String(d.blue), sub:d.mode === 'ai' ? '你的人马' : '蓝方人马', color:C.ccw },
+    { label:'橙方棋子', value:String(d.orange), sub:d.mode === 'ai' ? 'AI 的人马' : '橙方人马', color:C.cw },
+    { label:'空交点', value:String(d.empty), sub:'棋盘共 36 点', color:'#ffcf6b' },
+    { label:'对战用时', value:d.time.toFixed(1) + 's', sub:d.moves.length + ' 步走子', color:'#4aa8ff' }
+  ];
+  cards.forEach((card, i) => {
+    const x = 588, y = 318 + i * 68;
+    reportRoundRect(g, x, y, 264, 60, 12); g.fillStyle = 'rgba(255,255,255,.045)'; g.fill();
+    g.strokeStyle = card.color + '44'; g.lineWidth = 1;
+    reportRoundRect(g, x, y, 264, 60, 12); g.stroke();
+    g.fillStyle = 'rgba(233,231,227,.5)'; g.font = '400 12px ' + F; g.fillText(card.label, x + 16, y + 24);
+    g.fillStyle = card.color; g.font = '700 20px ' + F; g.textAlign = 'right';
+    g.fillText(reportFitText(g, card.value, 130), x + 248, y + 44);
+    g.textAlign = 'left';
+  });
+
+  const qrSize = 112, qrX = 568 + (300 - qrSize) / 2, qrY = 598;
+  reportRoundRect(g, qrX - 8, qrY - 8, qrSize + 16, qrSize + 16, 12);
+  g.fillStyle = 'rgba(255,255,255,.06)'; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1;
+  reportRoundRect(g, qrX - 8, qrY - 8, qrSize + 16, qrSize + 16, 12); g.stroke();
+  drawReportQr(g, qrX, qrY, qrSize);
+  g.textAlign = 'center'; g.fillStyle = 'rgba(255,207,107,.92)'; g.font = '600 13px ' + F;
+  g.fillText('扫码打开游戏', qrX + qrSize / 2, qrY + qrSize + 16);
+  g.fillStyle = 'rgba(233,231,227,.42)'; g.font = '400 12px ' + F;
+  g.fillText('codejson.cn', qrX + qrSize / 2, qrY + qrSize + 33);
+  g.textAlign = 'left';
+  return canvas;
+}
+function reportHash(s){
+  let h = 2166136261;
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function dataUrlToBlob(url){
+  const parts = url.split(','), binary = atob(parts[1]), bytes = new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type:'image/png' });
+}
+function reportText(d){
+  if(!d) return '苏拉卡尔塔对战';
+  if(d.ongoing){
+    return '我在苏拉卡尔塔对局中：蓝方 ' + d.blue + ':' + d.orange + ' 橙方（' +
+           d.modeLabel + '·' + d.difficulty + '），快来挑战我：' + GAME_URL;
+  }
+  const result = d.winner === 0 ? '战平'
+    : (d.mode === 'ai' ? (d.winner === 2 ? '获胜' : '惜败')
+                       : (d.winner === 1 ? '橙方获胜' : '蓝方获胜'));
+  return '我在苏拉卡尔塔对战中' + result + '！蓝方 ' + d.blue + ':' + d.orange + ' 橙方（' +
+         d.modeLabel + '·' + d.difficulty + '），快来挑战我：' + GAME_URL;
+}
+function openReportPreview(){
+  if(!gameOver) snapshotReport(null, true);
+  else if(!reportData) snapshotReport();
+  if(!reportData){ toast('战报生成失败'); return; }
+  try{ reportDataUrl = buildReportCanvas().toDataURL('image/png'); }
+  catch(e){ toast('战报生成失败'); console.error(e); return; }
+  $r('reportTitle').textContent = reportData.ongoing ? '对局中' : '本局战报';
+  $r('reportImg').src = reportDataUrl;
+  const fp = reportHash(reportDataUrl).toString(16).padStart(8, '0').slice(0, 6);
+  reportFileName = 'surakarta战报-' + reportData.dateKey + '-' + fp + '.png';
+  reportSavedName = '';
+  $r('reportHint').classList.add('hidden'); $r('reportHint').textContent = '';
+  $r('reportOverlay').classList.add('show');
+}
+function closeReportPreview(){ $r('reportOverlay').classList.remove('show'); }
+function ensureReportSaved(){
+  if(!reportDataUrl || !reportFileName) return false;
+  if(reportSavedName === reportFileName){ toast('战报图已保存'); return false; }
+  try{
+    const a = document.createElement('a'); a.download = reportFileName; a.href = reportDataUrl;
+    document.body.appendChild(a); a.click(); a.remove();
+  }catch(e){ toast('保存失败'); return false; }
+  reportSavedName = reportFileName; toast('战报图已保存'); return true;
+}
+function shareReportImage(){
+  if(!reportDataUrl) return;
+  const title = '苏拉卡尔塔战报';
+  const text = reportText(reportData);
+  if(!navigator.share){
+    $r('reportHint').textContent = '当前浏览器不支持系统分享：可长按上方图片分享。';
+    $r('reportHint').classList.remove('hidden'); return;
+  }
+  const textPayload = { title, text, url:GAME_URL };
+  let file = null;
+  try{ file = new File([dataUrlToBlob(reportDataUrl)], reportFileName, { type:'image/png' }); }catch(e){ file = null; }
+  let payload = textPayload;
+  if(file){
+    try{ if(!navigator.canShare || navigator.canShare({ files:[file] })) payload = { title, text, files:[file] }; }
+    catch(e){}
+  }
+  const fallback = () => {
+    $r('reportHint').textContent = '系统分享未打开：可长按上方图片分享，或点浏览器右上角菜单分享。';
+    $r('reportHint').classList.remove('hidden');
+  };
+  const onFail = err => {
+    if(err && err.name === 'AbortError') return;
+    if(payload.files){
+      const retry = navigator.share(textPayload);
+      if(retry && retry.catch) retry.catch(e2 => { if(!e2 || e2.name !== 'AbortError') fallback(); });
+      return;
+    }
+    fallback();
+  };
+  try{ const result = navigator.share(payload); if(result && result.catch) result.catch(onFail); }
+  catch(e){ onFail(e); }
+}
+function copyReportImage(){
+  if(!reportDataUrl || !navigator.clipboard || !window.ClipboardItem){ toast('暂不支持复制'); return; }
+  try{
+    const item = new ClipboardItem({ 'image/png':dataUrlToBlob(reportDataUrl) });
+    const result = navigator.clipboard.write([item]);
+    if(result && result.then) result.then(() => toast('战报图已复制')).catch(err => {
+      toast(err && err.name === 'NotAllowedError' ? '浏览器未授权剪贴板，请改用下载' : '复制失败');
+    });
+  }catch(e){ toast('复制失败'); }
+}
+function debugEnd(){
+  anim = null; selected = null; targets = {}; aiThinking = false;
+  gameOver = true;
+  const r = Math.random();
+  winner = r < .45 ? 1 : (r < .9 ? 2 : 0);
+  let orange = 8 + ((Math.random() * 7) | 0), blue = 8 + ((Math.random() * 7) | 0);
+  if(winner === 1 && orange <= blue) orange = blue + 1 + ((Math.random() * 3) | 0);
+  if(winner === 2 && blue <= orange) blue = orange + 1 + ((Math.random() * 3) | 0);
+  if(winner === 0) blue = orange;
+
+  const positions = [];
+  for(let i=0;i<N;i++) for(let j=0;j<N;j++) positions.push([i,j]);
+  for(let i=positions.length-1;i>0;i--){
+    const j = (Math.random() * (i + 1)) | 0, tmp = positions[i];
+    positions[i] = positions[j]; positions[j] = tmp;
+  }
+  board = Array.from({ length:N }, () => Array(N).fill(0));
+  positions.slice(0, orange).forEach(p => { board[p[0]][p[1]] = 1; });
+  positions.slice(orange, orange + blue).forEach(p => { board[p[0]][p[1]] = 2; });
+  moveHistory.push({ side:'调试', type:'随机结算', detail:'—', t:(Date.now()-gameStartTime)/1000 });
+  snapshotReport({ blue, orange });
+  render();
+  openReportPreview();
+}
+
+$r('shareBtn').onclick = openReportPreview;
+$r('debugBtn').onclick = debugEnd;
+if(location.protocol !== 'https:' && location.protocol !== 'http:') $r('debugBtn').hidden = false;
+$r('reportClose').onclick = closeReportPreview;
+$r('reportDownload').onclick = ensureReportSaved;
+$r('reportShare').onclick = shareReportImage;
+$r('reportCopy').onclick = copyReportImage;
+$r('reportAgain').onclick = () => { closeReportPreview(); $r('restart').click(); };
 
 /* ---- 交互 ---- */
 function onClick(evt){
