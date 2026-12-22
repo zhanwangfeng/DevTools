@@ -1,0 +1,3473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>木鱼福缘</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: #05060f;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--scene-bg, url("assets/背景图/敲木鱼场景-完整.png")) center / cover no-repeat;
+      opacity: 0.42;
+      filter: blur(3px) saturate(1.35) hue-rotate(-8deg);
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    body[data-scene="merit"]::before { --scene-bg: url("assets/背景图/敲木鱼场景-完整.png"); }
+    body[data-scene="draw"]::before { --scene-bg: url("assets/背景图/抽卡场景-完整.png"); }
+    body[data-scene="collection"]::before { --scene-bg: url("assets/背景图/图鉴场景-完整.png"); }
+    body[data-scene="profile"]::before { --scene-bg: url("assets/背景图/我的场景-完整.png"); }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(100% 80% at 50% 40%, rgba(120, 100, 230, 0.16), transparent 65%),
+        radial-gradient(90% 70% at 50% 100%, rgba(255, 170, 120, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .app {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      /* v2 等比缩放版：设计宽度 533，外框按 9:16 规则；宽屏留黑边，高屏拉长铺满 */
+      width: 533px;
+      height: var(--app-h, 948px);
+      transform: translate(-50%, -50%) scale(var(--app-scale, 1));
+      transform-origin: center center;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      touch-action: manipulation;
+      background: radial-gradient(120% 80% at 50% 0%, #1a2050 0%, #0b0e20 55%, #070917 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .app-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 20px 12px;
+    }
+
+    .app-kicker {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: #8e94b8;
+    }
+
+    .app-title {
+      margin: 3px 0 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .header-coins {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffd166;
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-coins svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .head-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .head-stat svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .head-stat.merit-stat {
+      display: none;
+      color: #ffd166;
+    }
+
+    .info-trigger {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .info-trigger::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 50;
+      width: max-content;
+      max-width: 230px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(10, 14, 32, 0.97);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      color: #d3d8ef;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0;
+      white-space: pre-line;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s;
+      pointer-events: none;
+    }
+
+    .info-trigger:hover::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fish-stage.hud-fish {
+      display: none;
+      width: 38px;
+      pointer-events: none;
+      cursor: default;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    .app[data-tab="merit"] .head-stat.merit-stat,
+    .app[data-tab="draw"] .head-stat.merit-stat,
+    .app[data-tab="collection"] .head-stat.merit-stat,
+    .app[data-tab="profile"] .head-stat.merit-stat {
+      display: flex;
+    }
+
+    .app[data-tab="draw"] .hud-fish,
+    .app[data-tab="collection"] .hud-fish,
+    .app[data-tab="profile"] .hud-fish {
+      display: block;
+    }
+
+    .tab-content {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .tab-panel {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 20px 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* ---------- 功德 ---------- */
+
+    .merit-panel {
+      background-image:
+        linear-gradient(180deg, rgba(4, 6, 16, 0.3) 0%, rgba(4, 6, 16, 0.08) 38%, rgba(4, 6, 16, 0.78) 100%),
+        url("assets/背景图/敲木鱼场景.png");
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
+    }
+
+    .merit-hero {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 220px;
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    .merit-hero::before {
+      content: "";
+      position: absolute;
+      width: min(100%, 340px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120, 170, 255, 0.16), transparent 66%);
+      pointer-events: none;
+    }
+
+    .fish-stage {
+      position: relative;
+      width: min(100%, 300px);
+      aspect-ratio: 1.1 / 1;
+      cursor: pointer;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+      transition: filter 0.2s;
+      touch-action: manipulation;
+    }
+
+    .fish-stage:active {
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+    }
+
+    .wooden-fish {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 88%;
+      aspect-ratio: 1 / 1;
+      transform: translateX(-50%);
+      transform-origin: 50% 100%;
+      z-index: 1;
+    }
+
+    .wooden-hammer {
+      position: absolute;
+      top: -2%;
+      left: 40%;
+      width: 54%;
+      aspect-ratio: 1 / 1;
+      transform: rotate(16deg);
+      transform-origin: 80% 85%;
+      z-index: 3;
+    }
+
+    .fish-hit-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      width: 72%;
+      aspect-ratio: 1 / 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(238, 215, 161, 0.72), rgba(238, 215, 161, 0.18) 42%, transparent 68%);
+      z-index: 2;
+    }
+
+    .spr {
+      background-repeat: no-repeat;
+    }
+
+    .spr-muyu {
+      background-image: url("assets/木鱼.png");
+      background-size: 100% auto;
+      background-position: center bottom;
+    }
+
+    .spr-hammer {
+      background-image: url("assets/木槌.png");
+      background-size: auto 100%;
+      background-position: center;
+    }
+
+    .fish-stage.hit .wooden-hammer {
+      animation: hammerStrike 0.32s ease-out;
+    }
+
+    .fish-stage.hit .wooden-fish {
+      animation: fishHit 0.32s ease-out;
+    }
+
+    .fish-stage.hit .fish-hit-glow {
+      animation: glowHit 0.45s ease-out;
+    }
+
+    @keyframes hammerStrike {
+      0% { transform: rotate(16deg); }
+      38% { transform: rotate(-22deg); }
+      100% { transform: rotate(16deg); }
+    }
+
+    @keyframes fishHit {
+      0% { transform: translateX(-50%) scale(1); }
+      38% { transform: translateX(-50%) scale(0.96, 0.93); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes glowHit {
+      0% { opacity: 0; }
+      35% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .merit-value-block {
+      text-align: center;
+      margin-top: -4px;
+    }
+
+    .merit-value {
+      font-size: clamp(52px, 18vw, 78px);
+      font-weight: 600;
+      line-height: 1;
+      color: #ffd166;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 24px rgba(255, 209, 102, 0.28);
+    }
+
+    .merit-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: #dfe3f5;
+    }
+
+    .merit-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: #c8cde8;
+    }
+
+    .merit-mini {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    .merit-mini-item {
+      flex: 1;
+      padding: 12px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+
+    .merit-mini-item b {
+      display: block;
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .merit-mini-item span {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #d3d8ef;
+    }
+
+    /* ---------- 福缘 ---------- */
+
+    .draw-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .draw-stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      background: url("assets/背景图/抽卡场景.png") center / cover no-repeat;
+    }
+
+    .draw-pile {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(42%, 158px);
+      aspect-ratio: 3 / 4;
+      transform: translate(-50%, -50%);
+      perspective: 1000px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .draw-pile:empty {
+      pointer-events: none;
+    }
+
+    .draw-preview {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+      transform-origin: 50% 50%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .draw-card-face {
+      --rx: 0deg;
+      --ry: 0deg;
+      --px: 50%;
+      --py: 50%;
+      --bx: 120%;
+      --op: 0;
+
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.15s;
+      will-change: transform;
+      touch-action: none;
+    }
+
+    .draw-pile:active .draw-preview {
+      filter: brightness(1.18) drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+    }
+
+    .draw-preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .draw-actions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(50% + 150px);
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .draw-actions[hidden] {
+      display: none;
+    }
+
+    .draw-action {
+      min-width: 92px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(10, 14, 32, 0.72);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s, filter 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .draw-action.detail {
+      border-color: rgba(255, 209, 102, 0.55);
+      color: #ffd166;
+    }
+
+    .draw-action:active {
+      transform: scale(0.94);
+      filter: brightness(1.25);
+    }
+
+    .draw-action:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .draw-action:disabled:active {
+      transform: none;
+      filter: none;
+    }
+
+    .draw-pile,
+    .draw-actions {
+      z-index: 2;
+    }
+
+    .luck-field {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 20%;
+      z-index: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .luck-field[hidden] {
+      display: none;
+    }
+
+    .luck-field-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      color: rgba(255, 209, 102, 0.85);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    .luck-point {
+      --fx: 8px;
+      --fy: 9px;
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #ffd166 55%, transparent 78%);
+      box-shadow: 0 0 12px 4px rgba(255, 209, 102, 0.7);
+      pointer-events: none;
+      animation:
+        luckPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+        luckFloat 3.4s linear infinite;
+    }
+
+    @keyframes luckPop {
+      from { scale: 0; opacity: 0; }
+      to { scale: 1; opacity: 1; }
+    }
+
+    /* 按正弦曲线采样，线性插值即可平滑起伏；上下 1 个波、左右 2 个波；振幅由 --fx/--fy 决定 */
+    @keyframes luckFloat {
+      0%     { translate: 0 0; }
+      6.25%  { translate: calc(var(--fx) * 0.71) calc(var(--fy) * -0.38); }
+      12.5%  { translate: var(--fx) calc(var(--fy) * -0.71); }
+      18.75% { translate: calc(var(--fx) * 0.71) calc(var(--fy) * -0.92); }
+      25%    { translate: 0 calc(var(--fy) * -1); }
+      31.25% { translate: calc(var(--fx) * -0.71) calc(var(--fy) * -0.92); }
+      37.5%  { translate: calc(var(--fx) * -1) calc(var(--fy) * -0.71); }
+      43.75% { translate: calc(var(--fx) * -0.71) calc(var(--fy) * -0.38); }
+      50%    { translate: 0 0; }
+      56.25% { translate: calc(var(--fx) * 0.71) calc(var(--fy) * 0.38); }
+      62.5%  { translate: var(--fx) calc(var(--fy) * 0.71); }
+      68.75% { translate: calc(var(--fx) * 0.71) calc(var(--fy) * 0.92); }
+      75%    { translate: 0 var(--fy); }
+      81.25% { translate: calc(var(--fx) * -0.71) calc(var(--fy) * 0.92); }
+      87.5%  { translate: calc(var(--fx) * -1) calc(var(--fy) * 0.71); }
+      93.75% { translate: calc(var(--fx) * -0.71) calc(var(--fy) * 0.38); }
+      100%   { translate: 0 0; }
+    }
+
+    /* ---------- 图鉴 ---------- */
+
+    .collection-panel {
+      background-image:
+        linear-gradient(180deg, rgba(4, 6, 16, 0.7) 0%, rgba(4, 6, 16, 0.55) 45%, rgba(4, 6, 16, 0.85) 100%),
+        url("assets/背景图/图鉴场景.png");
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
+    }
+
+    .collection-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 2px 14px;
+    }
+
+    .collection-head b {
+      color: #ffd166;
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collection-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .collection-category-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 8px;
+      padding: 9px 12px 9px 14px;
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-left: 3px solid #ffd166;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(255, 209, 102, 0.14) 0%, rgba(255, 209, 102, 0.04) 55%, rgba(255, 209, 102, 0) 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .collection-category-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffd166;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-shadow: 0 2px 10px rgba(255, 209, 102, 0.35);
+    }
+
+    .collection-category-label::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd166;
+      box-shadow: 0 0 8px 2px rgba(255, 209, 102, 0.6);
+    }
+
+    .collection-category-count {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      border-radius: 999px;
+      background: rgba(10, 14, 32, 0.75);
+      color: #ffe6a8;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collection-subgrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-content: start;
+      width: 100%;
+    }
+
+    .collection-card {
+      position: relative;
+      padding: 0;
+      border: 2px solid var(--rarity-color, rgba(255, 255, 255, 0.1));
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .collection-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .collection-card .tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 6px 5px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+      font-size: 11px;
+      text-align: left;
+      color: #fff;
+    }
+
+    .collection-card.locked {
+      cursor: pointer;
+    }
+
+    .collection-card.locked:active {
+      filter: brightness(1.25);
+    }
+
+    .collection-card.locked img {
+      object-fit: contain;
+    }
+
+    .collection-card.locked .tag {
+      color: #e1e5f6;
+    }
+
+    .collection-card.luck-card {
+      border-color: rgba(255, 209, 102, 0.6);
+    }
+
+    .collection-card .new-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 4;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ff5a5a;
+      box-shadow: 0 0 9px rgba(255, 90, 90, 0.65);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .luck-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 3;
+      padding: 2px 7px;
+      border: 1px solid #ffd166;
+      border-radius: 999px;
+      background: rgba(10, 14, 32, 0.82);
+      color: #ffd166;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    /* ---------- 我的 ---------- */
+
+    .profile-panel {
+      background-image:
+        linear-gradient(180deg, rgba(4, 6, 16, 0.68) 0%, rgba(4, 6, 16, 0.5) 45%, rgba(4, 6, 16, 0.84) 100%),
+        url("assets/背景图/我的场景.png");
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
+    }
+
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 8px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(70, 86, 180, 0.32), rgba(255, 255, 255, 0.04));
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffd166, #f08a5d);
+      box-shadow: 0 8px 22px rgba(255, 180, 80, 0.28);
+      color: #2a1a00;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .profile-name {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .profile-desc {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #d3d8ef;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-box b {
+      display: block;
+      font-size: 26px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: #d3d8ef;
+    }
+
+    .reset-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      border: 1px solid rgba(255, 90, 90, 0.4);
+      border-radius: 12px;
+      background: rgba(255, 90, 90, 0.1);
+      color: #ff8080;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .reset-btn.armed {
+      background: rgba(255, 90, 90, 0.32);
+      color: #fff;
+    }
+
+    .log-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      border-radius: 12px;
+      background: rgba(125, 211, 252, 0.1);
+      color: #7dd3fc;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .app-version {
+      margin-top: 16px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #aab1d4;
+    }
+
+    /* ---------- 底部导航 ---------- */
+
+    .tabbar {
+      flex: 0 0 auto;
+      display: flex;
+      padding-bottom: env(safe-area-inset-bottom);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 13, 32, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .tabbar button {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 0 4px;
+      border: 0;
+      background: transparent;
+      color: #7b81a6;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .tabbar button svg {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tabbar button.active {
+      color: #ffd166;
+    }
+
+    .tabbar button.active svg {
+      filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.45));
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: 5px;
+      left: calc(50% + 9px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ff5a5a;
+      box-shadow: 0 0 9px rgba(255, 90, 90, 0.65);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 18px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-badge[hidden] {
+      display: none;
+    }
+
+    /* ---------- 卡牌详情浮层 ---------- */
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: clamp(20px, 4vh, 36px);
+      padding: clamp(16px, 3vh, 28px) 20px;
+      background: rgba(4, 6, 16, 0.2);
+    }
+
+    .overlay[hidden] {
+      display: none;
+    }
+
+    .overlay.draw-overlay {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .reveal-stage {
+      width: 100%;
+      max-width: 340px;
+      animation: revealIn 0.5s ease-out;
+    }
+
+    .detail-title {
+      color: var(--rarity-color, #fff);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .detail-title[hidden] {
+      display: none;
+    }
+
+    .detail-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .reveal-card.detail-card {
+      width: min(100%, calc(var(--detail-h, 60dvh) * 3 / 4));
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+
+    .detail-card[hidden],
+    .preview-strip[hidden] {
+      display: none;
+    }
+
+    .preview-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      display: flex;
+      gap: 10px;
+      padding: 4px 16px 10px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+    }
+
+    .preview-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .preview-strip::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+    }
+
+    .preview-strip::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+    }
+
+    .preview-thumb {
+      position: relative;
+      flex: 0 0 auto;
+      width: clamp(64px, 12vw, 92px);
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 2px solid var(--rarity-color, transparent);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .preview-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-thumb.active {
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.35);
+    }
+
+    .reveal-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --flip: 0deg;
+      --px: 50%;
+      --py: 50%;
+      --bx: 120%;
+      --op: 0;
+
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      animation: cardIn 0.42s ease-out both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+      border-radius: 14px;
+      border: 2px solid var(--rarity-color, rgba(255, 255, 255, 0.18));
+      transform: perspective(900px) rotateY(var(--flip)) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.15s;
+      will-change: transform;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reveal-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .reveal-card.luck-card {
+      border-color: rgba(255, 209, 102, 0.6);
+    }
+
+    .card-corner {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      min-width: 50px;
+      height: 50px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 14px;
+      background: rgba(10, 14, 32, 0.78);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .card-corner[hidden] {
+      display: none;
+    }
+
+    .card-corner-value {
+      color: #fff;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rarity-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      padding: 3px 9px;
+      color: var(--rarity-color, #b8bccb);
+      border: 1px solid var(--rarity-color, #b8bccb);
+      border-radius: 999px;
+      background: rgba(10, 14, 32, 0.82);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .detail-card .rarity-badge {
+      display: grid;
+      place-items: center;
+      min-width: 50px;
+      height: 50px;
+      padding: 0 10px;
+      border-radius: 14px;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .rarity-badge.thumb {
+      top: 4px;
+      right: 4px;
+      padding: 1px 5px;
+      font-size: 10px;
+    }
+
+    .rarity-badge.codex {
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    .rarity-badge.draw {
+      top: 5px;
+      right: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    .rarity-N { --rarity-color: #b8bccb; }
+    .rarity-R { --rarity-color: #65d68a; }
+    .rarity-SR { --rarity-color: #62b6ff; }
+    .rarity-SSR { --rarity-color: #c084fc; }
+    .rarity-UR { --rarity-color: #ffd166; }
+    .rarity-SP { --rarity-color: #ff6b9d; }
+
+    .rarity-badge.rarity-SP {
+      box-shadow: 0 0 12px rgba(255, 107, 157, 0.6);
+    }
+
+    .rarity-badge[hidden] {
+      display: none;
+    }
+
+    .reveal-card .holo,
+    .draw-card-face .holo {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      mix-blend-mode: color-dodge;
+      opacity: calc(var(--op) * 0.85);
+      transition: opacity 0.2s;
+      background-image: linear-gradient(
+        110deg,
+        rgba(0, 0, 0, 0) 26%,
+        rgba(255, 70, 120, 0.55) 33%,
+        rgba(255, 170, 60, 0.6) 38%,
+        rgba(255, 240, 110, 0.6) 42%,
+        rgba(255, 255, 255, 0.55) 46%,
+        rgba(110, 255, 170, 0.6) 50%,
+        rgba(80, 200, 255, 0.65) 54%,
+        rgba(150, 110, 255, 0.6) 59%,
+        rgba(255, 90, 210, 0.45) 64%,
+        rgba(0, 0, 0, 0) 71%
+      );
+      background-repeat: repeat;
+      background-size: 320% 100%;
+      background-position: var(--bx, 120%) 0;
+    }
+
+    .detail-card.showing-back .holo,
+    .detail-card.showing-back .rarity-badge,
+    .detail-card.showing-back .card-corner {
+      display: none;
+    }
+
+    .detail-card.flipping {
+      transition: none;
+    }
+
+    @keyframes revealIn {
+      from { opacity: 0; transform: scale(0.86) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; translate: 0 16px; scale: 0.9; }
+      to { opacity: 1; translate: 0 0; scale: 1; }
+    }
+
+    .close {
+      padding: 9px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      background: rgba(10, 12, 28, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .overlay-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .algo-btn {
+      padding: 9px 20px;
+      border: 1px solid rgba(255, 209, 102, 0.8);
+      border-radius: 999px;
+      background: rgba(10, 12, 28, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      color: #ffd166;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .algo-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(4, 6, 16, 0.2);
+    }
+
+    .algo-panel[hidden] {
+      display: none;
+    }
+
+    .algo-card {
+      width: min(100%, 380px);
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(10, 12, 28, 0.6), rgba(4, 6, 16, 0.45));
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .algo-card h2 {
+      margin: 0 0 14px;
+      color: #ffd166;
+      font-size: 18px;
+    }
+
+    .algo-content {
+      color: #d3d8ef;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .algo-content p {
+      margin: 0 0 10px;
+    }
+
+    .algo-content .algo-formula {
+      padding-left: 1em;
+      color: #aab1d4;
+    }
+
+    .algo-content .md5-lead {
+      color: #7dd3fc;
+      font-size: 1.3em;
+    }
+
+    .algo-content .md5-tail4 {
+      color: #c084fc;
+      font-size: 1.3em;
+    }
+
+    .algo-content .md5-tail1 {
+      color: #65d68a;
+      font-size: 1.3em;
+    }
+
+    .algo-content .md5-unused {
+      color: #ffd166;
+    }
+
+    .algo-content code {
+      color: #ffd166;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .algo-content .info-note {
+      margin-top: 12px;
+      color: #8e94b8;
+      font-size: 12px;
+    }
+
+    .algo-close {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .log-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        linear-gradient(180deg, rgba(4, 6, 16, 0.95) 0%, rgba(4, 6, 16, 0.88) 50%, rgba(4, 6, 16, 0.97) 100%),
+        url("assets/背景图/抽卡场景.png");
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat;
+    }
+
+    .log-panel[hidden] {
+      display: none;
+    }
+
+    .log-head {
+      flex: 0 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 18px 10px;
+    }
+
+    .log-head-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .log-head h2 {
+      margin: 0;
+      color: #ffd166;
+      font-size: 18px;
+    }
+
+    .log-sum-total {
+      color: #d3d8ef;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .log-sum-total b {
+      color: #ffd166;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: rgba(10, 14, 32, 0.66);
+    }
+
+    .log-chart-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .log-chart-label {
+      flex: 0 0 30px;
+      color: var(--rarity-color, #b8bccb);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .log-chart-track {
+      flex: 1 1 auto;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .log-chart-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--rarity-color, #b8bccb);
+    }
+
+    .log-chart-value {
+      flex: 0 0 28px;
+      color: #d3d8ef;
+      font-size: 11px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 6px 18px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+    }
+
+    .log-empty {
+      padding: 40px 8px;
+      color: #aab1d4;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rarity-color, rgba(255, 255, 255, 0.14));
+      border-radius: 12px;
+      background: rgba(10, 14, 32, 0.7);
+      color: #fff;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .log-item:active {
+      filter: brightness(1.25);
+    }
+
+    .log-thumb {
+      flex: 0 0 auto;
+      width: 46px;
+      height: 60px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .log-info {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .log-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .log-name {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--rarity-color, #fff);
+      font-size: 14px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .log-luck {
+      flex: 0 0 auto;
+      color: #ffd166;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .log-badge {
+      flex: 0 0 auto;
+      margin-left: auto;
+      padding: 1px 6px;
+      border: 1px solid var(--rarity-color, #b8bccb);
+      border-radius: 999px;
+      color: var(--rarity-color, #b8bccb);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .log-item-meta {
+      color: #d3d8ef;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-foot {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .log-md5 {
+      flex: 1 1 auto;
+      min-width: 0;
+      color: #8e94b8;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 10px;
+      word-break: break-all;
+    }
+
+    .log-time {
+      flex: 0 0 auto;
+      color: #8e94b8;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .log-item.luck {
+      --rarity-color: #ffd166;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .log-item.luck .log-name {
+      color: #aab1d4;
+    }
+
+    @keyframes logItemIn {
+      from { opacity: 0; translate: 0 -10px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+
+    .log-item.log-enter {
+      animation: logItemIn 0.45s ease-out both;
+    }
+
+    .log-close {
+      flex: 0 0 auto;
+      margin: 0 18px calc(16px + env(safe-area-inset-bottom));
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .fly-particle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 15px;
+      height: 15px;
+      margin: -7.5px 0 0 -7.5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--particle-color, #ffd166) 55%, transparent 78%);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 14px 5px var(--particle-color, #ffd166),
+        0 0 34px 12px var(--particle-color, #ffd166);
+      pointer-events: none;
+      z-index: 60;
+      will-change: transform, opacity;
+    }
+
+    .fly-particle::after {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--particle-color, #ffd166) 0%, transparent 70%);
+      opacity: 0.6;
+      filter: blur(3px);
+    }
+
+    .fly-card {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 60;
+      border: 2px solid var(--rarity-color, rgba(255, 255, 255, 0.2));
+      border-radius: 10px;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.65),
+        0 0 18px var(--rarity-color, rgba(255, 255, 255, 0.2));
+      overflow: hidden;
+      pointer-events: none;
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+    }
+
+    .fly-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes rewardPulse {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.4); }
+    }
+
+    .reward-pulse {
+      animation: rewardPulse 0.4s ease-out;
+    }
+
+    /* ---------- 欢迎弹窗 ---------- */
+
+    .welcome {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(4, 6, 16, 0.2);
+    }
+
+    .welcome[hidden] {
+      display: none;
+    }
+
+    .welcome-card {
+      width: min(100%, 340px);
+      padding: 32px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(10, 12, 28, 0.6), rgba(4, 6, 16, 0.45));
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .welcome-icon {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffd166, #f08a5d);
+      box-shadow: 0 8px 22px rgba(255, 180, 80, 0.28);
+      color: #2a1a00;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .welcome-card h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+    }
+
+    .welcome-card p {
+      margin: 12px 0 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #a8adc4;
+    }
+
+    .welcome-card .welcome-note {
+      color: #ffd166;
+      font-size: 12px;
+    }
+
+    .welcome-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ffd166, #f08a5d);
+      color: #2a1a00;
+      font: 600 15px inherit;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app" data-tab="merit">
+    <header class="app-header">
+      <div>
+        <div class="app-kicker">木鱼福缘</div>
+        <h1 class="app-title" id="appTitle">功德</h1>
+      </div>
+      <div class="header-stats">
+        <div class="fish-stage hud-fish" id="hudFishStage" aria-hidden="true">
+          <div class="wooden-fish spr spr-muyu"></div>
+          <div class="fish-hit-glow"></div>
+          <div class="wooden-hammer spr spr-hammer"></div>
+        </div>
+        <div class="head-stat merit-stat info-trigger" data-info="merit" role="button" tabindex="0" aria-label="功德详情">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3c1.4 2.1 2.1 4.2 2.1 6.3"/>
+            <path d="M12 3C10.6 5.1 9.9 7.2 9.9 9.3"/>
+            <path d="M5 10c1.6 1.1 3.2 2.2 4.9 2.2"/>
+            <path d="M19 10c-1.6 1.1-3.2 2.2-4.9 2.2"/>
+            <path d="M3 15c2.6 1.3 5.6 2 9 2s6.4-.7 9-2"/>
+            <path d="M7 14c1.5 2.2 3.1 3.6 5 3.6s3.5-1.4 5-3.6"/>
+          </svg>
+          <span data-merit>0</span>
+        </div>
+        <div class="header-coins info-trigger" data-info="coins" role="button" tabindex="0" aria-label="福缘值详情">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6.8l1.6 3.6 3.6 1.6-3.6 1.6L12 17.2l-1.6-3.6L6.8 12l3.6-1.6L12 6.8Z"/>
+          </svg>
+          <span data-coins>0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="tab-content">
+      <section class="tab-panel merit-panel active" data-panel="merit">
+        <div class="merit-hero">
+          <div class="fish-stage" id="fishStage" role="button" aria-label="敲击木鱼">
+            <div class="wooden-fish spr spr-muyu"></div>
+            <div class="fish-hit-glow"></div>
+            <div class="wooden-hammer spr spr-hammer"></div>
+          </div>
+        </div>
+        <div class="merit-value-block">
+          <div class="merit-value" data-merit>0</div>
+          <div class="merit-caption">功 德</div>
+          <p class="merit-hint">轻触木鱼，或静待自动敲击</p>
+        </div>
+        <div class="merit-mini">
+          <div class="merit-mini-item">
+            <b data-total-merit>0</b>
+            <span>累计功德</span>
+          </div>
+          <div class="merit-mini-item">
+            <b data-collection-count>0</b>
+            <span>我的卡牌</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel draw-panel" data-panel="draw">
+        <div class="draw-stage" id="drawStage">
+          <div class="draw-pile" id="drawPile" role="button" tabindex="0" aria-label="暂无卡牌"></div>
+          <div class="luck-field" id="luckField" role="button" tabindex="0" aria-label="点击收集福缘值" hidden>
+            <span class="luck-field-hint">轻触收集福缘值</span>
+          </div>
+          <div class="draw-actions" id="drawActions" hidden>
+            <button class="draw-action" id="drawClaimBtn" type="button">收下</button>
+            <button class="draw-action detail" id="drawDetailBtn" type="button">查看</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel collection-panel" data-panel="collection">
+        <div class="collection-head">
+          <span>已收录 <b data-collection-count>0</b>/<b data-collection-total>0</b></span>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </section>
+
+      <section class="tab-panel profile-panel" data-panel="profile">
+        <div class="profile-card">
+          <div class="avatar">木</div>
+          <div class="profile-name">修行者</div>
+          <div class="profile-desc">每日一敲，功德无量</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <b data-total-merit>0</b>
+            <span>累计功德</span>
+          </div>
+          <div class="stat-box">
+            <b data-packs-opened>0</b>
+            <span>福缘次数</span>
+          </div>
+          <div class="stat-box">
+            <b data-total-drawn>0</b>
+            <span>获得卡牌</span>
+          </div>
+          <div class="stat-box">
+            <b data-total-coins>0</b>
+            <span>累计福缘值</span>
+          </div>
+        </div>
+        <button class="log-btn" id="logBtn" type="button">福缘记录</button>
+        <button class="reset-btn" id="resetBtn" type="button">清空数据</button>
+        <div class="app-version">木鱼福缘 · v1.0</div>
+      </section>
+    </div>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button type="button" data-tab="merit" class="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3c1.4 2.1 2.1 4.2 2.1 6.3"/>
+          <path d="M12 3C10.6 5.1 9.9 7.2 9.9 9.3"/>
+          <path d="M5 10c1.6 1.1 3.2 2.2 4.9 2.2"/>
+          <path d="M19 10c-1.6 1.1-3.2 2.2-4.9 2.2"/>
+          <path d="M3 15c2.6 1.3 5.6 2 9 2s6.4-.7 9-2"/>
+          <path d="M7 14c1.5 2.2 3.1 3.6 5 3.6s3.5-1.4 5-3.6"/>
+        </svg>
+        <span>功德</span>
+      </button>
+      <button type="button" data-tab="draw">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+          <path d="m9 10 3-2 3 2-3 2-3-2Z"/>
+          <path d="m12 12 3 5M12 12 9 17"/>
+        </svg>
+        <span class="tab-badge" id="drawBadge" hidden></span>
+        <span>福缘</span>
+      </button>
+      <button type="button" data-tab="collection">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/>
+          <path d="m12 7 1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4L12 7Z"/>
+        </svg>
+        <span class="tab-badge collection-badge" id="collectionBadge" hidden></span>
+        <span>图鉴</span>
+      </button>
+      <button type="button" data-tab="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="reveal-stage" id="revealStage">
+        <div class="detail-stage" id="detailStage">
+          <div class="detail-title" id="detailTitle" hidden></div>
+          <div class="reveal-card detail-card" id="detailCard" hidden>
+            <img src="assets/机缘卡/五斗/东斗.png" alt="东斗">
+            <span class="rarity-badge rarity-N" id="cardRarity">N</span>
+            <div class="card-corner" id="cardCorner" hidden>
+              <span class="card-corner-value" id="cardCornerValue">0</span>
+            </div>
+            <div class="holo"></div>
+          </div>
+        </div>
+      </div>
+      <div class="preview-strip" id="previewStrip"></div>
+      <div class="overlay-actions">
+        <button class="algo-btn" id="flipBtn" type="button">背面</button>
+        <button class="algo-btn" id="algoBtn" type="button">算法详情</button>
+        <button class="close" id="close" type="button">收下</button>
+      </div>
+    </div>
+
+    <div class="algo-panel" id="algoPanel" hidden>
+      <div class="algo-card">
+        <h2>随机算法详情</h2>
+        <div class="algo-content" id="algoContent"></div>
+        <button class="algo-close" id="algoClose" type="button">返回</button>
+      </div>
+    </div>
+
+    <div class="algo-panel" id="infoPanel" hidden>
+      <div class="algo-card">
+        <h2 id="infoTitle">详情</h2>
+        <div class="algo-content" id="infoContent"></div>
+        <button class="algo-close" id="infoClose" type="button">返回</button>
+      </div>
+    </div>
+
+    <div class="log-panel" id="logPanel" hidden>
+      <div class="log-head">
+        <div class="log-head-line">
+          <h2 id="logTitle">福缘记录 · 0</h2>
+          <div class="log-sum-total">福缘值总数 <b id="logSumTotal">0</b></div>
+        </div>
+        <div class="log-chart" id="logChart"></div>
+      </div>
+      <div class="log-list" id="logList"></div>
+      <button class="log-close" id="logClose" type="button">关闭</button>
+    </div>
+
+    <div class="welcome" id="welcome">
+      <div class="welcome-card">
+        <div class="welcome-icon">木</div>
+        <h2>木鱼福缘</h2>
+        <p>轻敲木鱼积攒功德，获得福缘收集机缘卡。</p>
+        <p class="welcome-note">点击确认后开启背景音乐与音效</p>
+        <button class="welcome-btn" id="welcomeConfirm" type="button">确认开启</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/sfx.js"></script>
+  <script>
+    const TAB_TITLES = {
+      merit: "功德",
+      draw: "福缘",
+      collection: "图鉴",
+      profile: "我的"
+    };
+
+    // 机缘卡：除福缘卡外的所有卡牌，具体类型由各卡片自身的 type 字段定义
+    const FATE_CARDS = [
+      { type: "生肖卡", name: "鼠", src: "assets/机缘卡/十二生肖/鼠.png" },
+      { type: "生肖卡", name: "牛", src: "assets/机缘卡/十二生肖/牛.png" },
+      { type: "生肖卡", name: "虎", src: "assets/机缘卡/十二生肖/虎.png" },
+      { type: "生肖卡", name: "兔", src: "assets/机缘卡/十二生肖/兔.png" },
+      { type: "生肖卡", name: "龙", src: "assets/机缘卡/十二生肖/龙.png" },
+      { type: "生肖卡", name: "蛇", src: "assets/机缘卡/十二生肖/蛇.png" },
+      { type: "生肖卡", name: "马", src: "assets/机缘卡/十二生肖/马.png" },
+      { type: "生肖卡", name: "羊", src: "assets/机缘卡/十二生肖/羊.png" },
+      { type: "生肖卡", name: "猴", src: "assets/机缘卡/十二生肖/猴.png" },
+      { type: "生肖卡", name: "鸡", src: "assets/机缘卡/十二生肖/鸡.png" },
+      { type: "生肖卡", name: "狗", src: "assets/机缘卡/十二生肖/狗.png" },
+      { type: "生肖卡", name: "猪", src: "assets/机缘卡/十二生肖/猪.png" },
+      { type: "节气卡", name: "立春", src: "assets/机缘卡/二十四节气/立春.png" },
+      { type: "节气卡", name: "雨水", src: "assets/机缘卡/二十四节气/雨水.png" },
+      { type: "节气卡", name: "惊蛰", src: "assets/机缘卡/二十四节气/惊蛰.png" },
+      { type: "节气卡", name: "春分", src: "assets/机缘卡/二十四节气/春分.png" },
+      { type: "节气卡", name: "清明", src: "assets/机缘卡/二十四节气/清明.png" },
+      { type: "节气卡", name: "谷雨", src: "assets/机缘卡/二十四节气/谷雨.png" },
+      { type: "节气卡", name: "立夏", src: "assets/机缘卡/二十四节气/立夏.png" },
+      { type: "节气卡", name: "小满", src: "assets/机缘卡/二十四节气/小满.png" },
+      { type: "节气卡", name: "芒种", src: "assets/机缘卡/二十四节气/芒种.png" },
+      { type: "节气卡", name: "夏至", src: "assets/机缘卡/二十四节气/夏至.png" },
+      { type: "节气卡", name: "小暑", src: "assets/机缘卡/二十四节气/小暑.png" },
+      { type: "节气卡", name: "大暑", src: "assets/机缘卡/二十四节气/大暑.png" },
+      { type: "节气卡", name: "立秋", src: "assets/机缘卡/二十四节气/立秋.png" },
+      { type: "节气卡", name: "处暑", src: "assets/机缘卡/二十四节气/处暑.png" },
+      { type: "节气卡", name: "白露", src: "assets/机缘卡/二十四节气/白露.png" },
+      { type: "节气卡", name: "秋分", src: "assets/机缘卡/二十四节气/秋分.png" },
+      { type: "节气卡", name: "寒露", src: "assets/机缘卡/二十四节气/寒露.png" },
+      { type: "节气卡", name: "霜降", src: "assets/机缘卡/二十四节气/霜降.png" },
+      { type: "节气卡", name: "立冬", src: "assets/机缘卡/二十四节气/立冬.png" },
+      { type: "节气卡", name: "小雪", src: "assets/机缘卡/二十四节气/小雪.png" },
+      { type: "节气卡", name: "大雪", src: "assets/机缘卡/二十四节气/大雪.png" },
+      { type: "节气卡", name: "冬至", src: "assets/机缘卡/二十四节气/冬至.png" },
+      { type: "节气卡", name: "小寒", src: "assets/机缘卡/二十四节气/小寒.png" },
+      { type: "节气卡", name: "大寒", src: "assets/机缘卡/二十四节气/大寒.png" },
+      { type: "五斗卡", name: "东斗", src: "assets/机缘卡/五斗/东斗.png" },
+      { type: "五斗卡", name: "南斗", src: "assets/机缘卡/五斗/南斗.png" },
+      { type: "五斗卡", name: "中斗", src: "assets/机缘卡/五斗/中斗.png" },
+      { type: "五斗卡", name: "西斗", src: "assets/机缘卡/五斗/西斗.png" },
+      { type: "五斗卡", name: "北斗", src: "assets/机缘卡/五斗/北斗.png" }
+    ];
+
+    const RARITIES = [
+      { key: "N", weight: 45 },
+      { key: "R", weight: 30 },
+      { key: "SR", weight: 15 },
+      { key: "SSR", weight: 7 },
+      { key: "UR", weight: 2.5 },
+      { key: "SP", weight: 0.5 }
+    ];
+    const RARITY_RANK = Object.fromEntries(RARITIES.map((r, i) => [r.key, i]));
+
+    const ver = "1.0";
+
+    let uuid;
+    try {
+      uuid = crypto.randomUUID();
+    } catch (e) {
+      uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0;
+        return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+      });
+    }
+    function md5(str) {
+      function safeAdd(x, y) {
+        const lsw = (x & 0xffff) + (y & 0xffff);
+        const msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+        return (msw << 16) | (lsw & 0xffff);
+      }
+      function rotl(num, cnt) {
+        return (num << cnt) | (num >>> (32 - cnt));
+      }
+      function cmn(q, a, b, x, s, t) {
+        return safeAdd(rotl(safeAdd(safeAdd(a, q), safeAdd(x, t)), s), b);
+      }
+      function ff(a, b, c, d, x, s, t) { return cmn((b & c) | (~b & d), a, b, x, s, t); }
+      function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & ~d), a, b, x, s, t); }
+      function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }
+      function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | ~d), a, b, x, s, t); }
+
+      const bin = [];
+      for (let i = 0; i < str.length * 8; i += 8) {
+        bin[i >> 5] |= (str.charCodeAt(i / 8) & 0xff) << (i % 32);
+      }
+      const bitLen = str.length * 8;
+      bin[bitLen >> 5] |= 0x80 << (bitLen % 32);
+      bin[(((bitLen + 64) >>> 9) << 4) + 14] = bitLen;
+
+      let a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
+      const old = [];
+      for (let i = 0; i < bin.length; i += 16) {
+        old[0] = a; old[1] = b; old[2] = c; old[3] = d;
+        a = ff(a,b,c,d,bin[i],7,-680876936);     d = ff(d,a,b,c,bin[i+1],12,-389564586);
+        c = ff(c,d,a,b,bin[i+2],17,606105819);   b = ff(b,c,d,a,bin[i+3],22,-1044525330);
+        a = ff(a,b,c,d,bin[i+4],7,-176418897);   d = ff(d,a,b,c,bin[i+5],12,1200080426);
+        c = ff(c,d,a,b,bin[i+6],17,-1473231341); b = ff(b,c,d,a,bin[i+7],22,-45705983);
+        a = ff(a,b,c,d,bin[i+8],7,1770035416);   d = ff(d,a,b,c,bin[i+9],12,-1958414417);
+        c = ff(c,d,a,b,bin[i+10],17,-42063);     b = ff(b,c,d,a,bin[i+11],22,-1990404162);
+        a = ff(a,b,c,d,bin[i+12],7,1804603682);  d = ff(d,a,b,c,bin[i+13],12,-40341101);
+        c = ff(c,d,a,b,bin[i+14],17,-1502002290); b = ff(b,c,d,a,bin[i+15],22,1236535329);
+
+        a = gg(a,b,c,d,bin[i+1],5,-165796510);   d = gg(d,a,b,c,bin[i+6],9,-1069501632);
+        c = gg(c,d,a,b,bin[i+11],14,643717713);  b = gg(b,c,d,a,bin[i],20,-373897302);
+        a = gg(a,b,c,d,bin[i+5],5,-701558691);   d = gg(d,a,b,c,bin[i+10],9,38016083);
+        c = gg(c,d,a,b,bin[i+15],14,-660478335); b = gg(b,c,d,a,bin[i+4],20,-405537848);
+        a = gg(a,b,c,d,bin[i+9],5,568446438);    d = gg(d,a,b,c,bin[i+14],9,-1019803690);
+        c = gg(c,d,a,b,bin[i+3],14,-187363961);  b = gg(b,c,d,a,bin[i+8],20,1163531501);
+        a = gg(a,b,c,d,bin[i+13],5,-1444681467); d = gg(d,a,b,c,bin[i+2],9,-51403784);
+        c = gg(c,d,a,b,bin[i+7],14,1735328473);  b = gg(b,c,d,a,bin[i+12],20,-1926607734);
+
+        a = hh(a,b,c,d,bin[i+5],4,-378558);      d = hh(d,a,b,c,bin[i+8],11,-2022574463);
+        c = hh(c,d,a,b,bin[i+11],16,1839030562); b = hh(b,c,d,a,bin[i+14],23,-35309556);
+        a = hh(a,b,c,d,bin[i+1],4,-1530992060);  d = hh(d,a,b,c,bin[i+4],11,1272893353);
+        c = hh(c,d,a,b,bin[i+7],16,-155497632);  b = hh(b,c,d,a,bin[i+10],23,-1094730640);
+        a = hh(a,b,c,d,bin[i+13],4,681279174);   d = hh(d,a,b,c,bin[i],11,-358537222);
+        c = hh(c,d,a,b,bin[i+3],16,-722521979);  b = hh(b,c,d,a,bin[i+6],23,76029189);
+        a = hh(a,b,c,d,bin[i+9],4,-640364487);   d = hh(d,a,b,c,bin[i+12],11,-421815835);
+        c = hh(c,d,a,b,bin[i+15],16,530742520);  b = hh(b,c,d,a,bin[i+2],23,-995338651);
+
+        a = ii(a,b,c,d,bin[i],6,-198630844);     d = ii(d,a,b,c,bin[i+7],10,1126891415);
+        c = ii(c,d,a,b,bin[i+14],15,-1416354905); b = ii(b,c,d,a,bin[i+5],21,-57434055);
+        a = ii(a,b,c,d,bin[i+12],6,1700485571);  d = ii(d,a,b,c,bin[i+3],10,-1894986606);
+        c = ii(c,d,a,b,bin[i+10],15,-1051523);   b = ii(b,c,d,a,bin[i+1],21,-2054922799);
+        a = ii(a,b,c,d,bin[i+8],6,1873313359);   d = ii(d,a,b,c,bin[i+15],10,-30611744);
+        c = ii(c,d,a,b,bin[i+6],15,-1560198380); b = ii(b,c,d,a,bin[i+13],21,1309151649);
+        a = ii(a,b,c,d,bin[i+4],6,-145523070);   d = ii(d,a,b,c,bin[i+11],10,-1120210379);
+        c = ii(c,d,a,b,bin[i+2],15,718787259);   b = ii(b,c,d,a,bin[i+9],21,-343485551);
+
+        a = safeAdd(a, old[0]); b = safeAdd(b, old[1]);
+        c = safeAdd(c, old[2]); d = safeAdd(d, old[3]);
+      }
+
+      const hex = "0123456789abcdef";
+      let out = "";
+      for (let i = 0; i < 4; i++) {
+        const word = [a, b, c, d][i];
+        for (let j = 0; j < 4; j++) {
+          out += hex.charAt((word >> (j * 8 + 4)) & 0xf) + hex.charAt((word >> (j * 8)) & 0xf);
+        }
+      }
+      return out;
+    }
+
+    const LUCK_CARDS = [
+      { name: "天官赐福", reward: 16 },
+      { name: "纳福", reward: 1 },
+      { name: "集福", reward: 2 },
+      { name: "迎福", reward: 3 },
+      { name: "承福", reward: 4 },
+      { name: "守福", reward: 5 },
+      { name: "安福", reward: 6 },
+      { name: "景福", reward: 7 },
+      { name: "祯福", reward: 8 },
+      { name: "嘉福", reward: 9 },
+      { name: "鸿福", reward: 10 },
+      { name: "永福", reward: 11 },
+      { name: "天福", reward: 12 },
+      { name: "福运永昌", reward: 13 },
+      { name: "福寿安康", reward: 14 },
+      { name: "福满乾坤", reward: 15 }
+    ].map((card) => ({ ...card, src: `assets/福缘卡/${card.name}.png` }));
+
+    const CARD_BACKS = {
+      luck: "assets/福缘卡/背面.png",
+      "生肖卡": "assets/机缘卡/十二生肖/背面.png",
+      "节气卡": "assets/机缘卡/二十四节气/背面.png",
+      "五斗卡": "assets/机缘卡/五斗/背面.png"
+    };
+
+    function cardBackSrc(card) {
+      return card ? CARD_BACKS[card.type] || "" : "";
+    }
+
+    function luckIndex(v) {
+      return parseInt(v.slice(-1), 16);
+    }
+
+    function makeLuckCard(v) {
+      const index = luckIndex(v);
+      const def = LUCK_CARDS[index];
+      return {
+        type: "luck",
+        src: def.src,
+        alt: def.name,
+        name: def.name,
+        coins: def.reward,
+        luckIndex: index
+      };
+    }
+
+    function coinAmount(v) {
+      return LUCK_CARDS[luckIndex(v)].reward;
+    }
+
+    const RARITY_MULTIPLIER = { N: 1, R: 2, SR: 4, SSR: 8, UR: 16, SP: 32 };
+
+    function cardLuck(v, rarity) {
+      return coinAmount(v) * (RARITY_MULTIPLIER[rarity] || 1);
+    }
+
+    function rollReward(meritValue) {
+      const v = md5(`${uuid}_${ver}_${meritValue}`);
+      let zeros = 0;
+      while (zeros < v.length && v[zeros] === "0") zeros++;
+      if (zeros === 0) return null;
+
+      const roll = { ver, merit: meritValue, zeros, v, time: Date.now() };
+      if (zeros === 1) {
+        const card = makeLuckCard(v);
+        card.roll = { ...roll };
+        return card;
+      }
+
+      const rarity = RARITIES[Math.min(zeros - 2, RARITIES.length - 1)].key;
+      const index = parseInt(v.slice(-5, -1), 16) % FATE_CARDS.length;
+      const fate = FATE_CARDS[index];
+      const card = {
+        type: fate.type,
+        src: fate.src,
+        alt: fate.name,
+        name: fate.name,
+        rarity
+      };
+      card.roll = { ...roll };
+      return card;
+    }
+
+    const appTitle = document.getElementById("appTitle");
+    const fishStage = document.getElementById("fishStage");
+    const hudFishStage = document.getElementById("hudFishStage");
+    const drawPileEl = document.getElementById("drawPile");
+    const luckField = document.getElementById("luckField");
+    const drawActions = document.getElementById("drawActions");
+    const drawClaimBtn = document.getElementById("drawClaimBtn");
+    const drawDetailBtn = document.getElementById("drawDetailBtn");
+    const drawBadge = document.getElementById("drawBadge");
+    const collectionBadge = document.getElementById("collectionBadge");
+    const collectionGrid = document.getElementById("collectionGrid");
+    const resetBtn = document.getElementById("resetBtn");
+    const logBtn = document.getElementById("logBtn");
+    const logPanel = document.getElementById("logPanel");
+    const logTitle = document.getElementById("logTitle");
+    const logSumTotal = document.getElementById("logSumTotal");
+    const logChart = document.getElementById("logChart");
+    const logList = document.getElementById("logList");
+    const logClose = document.getElementById("logClose");
+    const overlay = document.getElementById("overlay");
+    const revealStage = document.getElementById("revealStage");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailCard = document.getElementById("detailCard");
+    const cardCorner = document.getElementById("cardCorner");
+    const cardRarity = document.getElementById("cardRarity");
+    const cardCornerValue = document.getElementById("cardCornerValue");
+    const previewStrip = document.getElementById("previewStrip");
+    const close = document.getElementById("close");
+    const flipBtn = document.getElementById("flipBtn");
+    const algoBtn = document.getElementById("algoBtn");
+    const algoPanel = document.getElementById("algoPanel");
+    const algoContent = document.getElementById("algoContent");
+    const algoClose = document.getElementById("algoClose");
+    const infoPanel = document.getElementById("infoPanel");
+    const infoTitle = document.getElementById("infoTitle");
+    const infoContent = document.getElementById("infoContent");
+    const infoClose = document.getElementById("infoClose");
+
+    let merit = 0;
+    let coins = 0;
+    let totalMerit = 0;
+    let totalCoinsEarned = 0;
+    let totalDrawn = 0;
+    let packsOpened = 0;
+    let collection = [];
+    const viewedCards = new Set();
+    function viewedKey(card) {
+      return `${card.name}_${card.rarity || "-"}`;
+    }
+    let cardSeq = 0;
+    let overlayCards = [];
+    let overlaySource = "draw";
+    let currentDetailData = null;
+    let detailFlipped = false;
+    let detailFlipping = false;
+    let drawPile = [];
+    let selectedCardIndex = 0;
+    let pileAnimating = false;
+    let luckFieldAnimating = false;
+    const MAX_LUCK_POINTS = 100;
+    let pendingLuckCoins = 0;
+    let rewardLog = [];
+    let logVisibleCount = 0;
+    const LOG_PAGE_SIZE = 20;
+    let pendingReward = null;
+    let returnToLog = false;
+    const flyingParticles = new Set();
+
+    function put(attr, value) {
+      document.querySelectorAll(`[data-${attr}]`).forEach((el) => {
+        el.textContent = value;
+      });
+    }
+
+    function render() {
+      put("merit", merit);
+      put("coins", coins);
+      put("total-merit", totalMerit);
+      put("total-coins", totalCoinsEarned);
+      put("total-drawn", totalDrawn);
+      put("packs-opened", packsOpened);
+      put("collection-count", collection.length);
+      put("collection-total", LUCK_CARDS.length + FATE_CARDS.length);
+      document.querySelectorAll(".info-trigger").forEach((el) => {
+        el.dataset.tip = el.dataset.info === "merit"
+          ? `当前功德 ${merit}\n累计功德 ${totalMerit}\n福缘次数 ${packsOpened}\n点击查看功德详情`
+          : `当前福缘值 ${coins}\n累计福缘值 ${totalCoinsEarned}\n点击查看福缘值详情`;
+      });
+    }
+
+    function addLuckCardToCollection(card) {
+      const owned = collection.find((item) => item.name === card.name);
+      if (!owned) {
+        collection.push({ ...card, id: ++cardSeq, count: 1 });
+      } else {
+        owned.count = (owned.count || 1) + 1;
+      }
+      totalDrawn += 1;
+      render();
+      renderCollection();
+    }
+
+    function setTab(name) {
+      if (!TAB_TITLES[name]) return;
+      document.body.dataset.scene = name;
+      document.querySelector(".app").dataset.tab = name;
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.dataset.panel === name);
+      });
+      document.querySelectorAll(".tabbar button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.tab === name);
+      });
+      appTitle.textContent = TAB_TITLES[name];
+      if (name === "collection") renderCollection();
+    }
+
+    document.querySelectorAll(".tabbar button").forEach((button) => {
+      button.addEventListener("click", () => setTab(button.dataset.tab));
+    });
+
+    const knockAudio = new Audio("assets/sound.m4a");
+    knockAudio.preload = "auto";
+
+    const BGM_TRACKS = [
+      "assets/背景音乐/默认.mp3",
+      "assets/背景音乐/古风清音.mp3",
+      "assets/背景音乐/古箫吟风曲.mp3"
+    ];
+
+    let bgm = null;
+
+    function startBgm() {
+      if (!BGM_TRACKS.length) return;
+      const src = BGM_TRACKS[Math.floor(Math.random() * BGM_TRACKS.length)];
+      if (bgm) {
+        bgm.pause();
+        bgm.removeAttribute("src");
+      }
+      bgm = new Audio(src);
+      bgm.loop = true;
+      bgm.volume = 0.5;
+      bgm.preload = "auto";
+      const playback = bgm.play();
+      if (playback) playback.catch(() => {});
+    }
+
+    let audioEnabled = false;
+
+    function playKnockSound() {
+      if (!audioEnabled) return;
+      knockAudio.pause();
+      knockAudio.currentTime = 0;
+      const playback = knockAudio.play();
+      if (playback) playback.catch(() => {});
+    }
+
+    function playRewardPulse() {
+      const targets = [
+        document.querySelector('.tabbar button[data-tab="draw"]'),
+        document.querySelector('.tabbar button[data-tab="collection"]')
+      ].filter(Boolean);
+      targets.forEach((target) => pulse(target));
+    }
+
+    function knock() {
+      merit += 1;
+      totalMerit += 1;
+      render();
+      const card = rollReward(merit);
+      if (card) {
+        rewardLog.push(card);
+        refreshLog(card);
+        packsOpened += 1;
+        render();
+        if (card.type === "luck") {
+          addLuckCardToCollection(card);
+          scatterLuck(card.coins);
+        } else {
+          const onDrawTab = document.querySelector(".app").dataset.tab === "draw";
+          drawPile.push(card);
+          renderDrawPile(onDrawTab ? card : null);
+        }
+        playRewardPulse();
+      }
+      playKnockSound();
+      [fishStage, hudFishStage].forEach((stage) => {
+        stage.classList.remove("hit");
+        void stage.offsetWidth;
+        stage.classList.add("hit");
+      });
+    }
+
+    let lastManualKnockAt = -Infinity;
+
+    function autoKnock() {
+      if (performance.now() - lastManualKnockAt < 500) return;
+      knock();
+    }
+
+    setInterval(autoKnock, 1000);
+    fishStage.addEventListener("click", () => {
+      lastManualKnockAt = performance.now();
+      knock();
+    });
+
+    [fishStage, hudFishStage].forEach((stage) => {
+      stage.addEventListener("animationend", (e) => {
+        if (e.animationName === "hammerStrike") stage.classList.remove("hit");
+      });
+    });
+
+    function resetCard(card) {
+      card.style.setProperty("--op", "0");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    }
+
+    function updateCard(card, e) {
+      const r = card.getBoundingClientRect();
+      const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+
+      card.style.setProperty("--px", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--py", (py * 100).toFixed(1) + "%");
+      card.style.setProperty("--bx", (120 - px * 140).toFixed(1) + "%");
+      card.style.setProperty("--ry", ((px - 0.5) * 16).toFixed(1) + "deg");
+      card.style.setProperty("--rx", ((0.5 - py) * 16).toFixed(1) + "deg");
+      card.style.setProperty("--op", "1");
+    }
+
+    function bindCard(card) {
+      let touchPointerId = null;
+
+      card.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return;
+        touchPointerId = e.pointerId;
+        card.setPointerCapture(e.pointerId);
+        updateCard(card, e);
+      });
+
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "mouse" || e.pointerId === touchPointerId) updateCard(card, e);
+      });
+
+      function endTouch(e) {
+        if (e.pointerId !== touchPointerId) return;
+        touchPointerId = null;
+        resetCard(card);
+      }
+
+      card.addEventListener("pointerup", endTouch);
+      card.addEventListener("pointercancel", endTouch);
+      card.addEventListener("lostpointercapture", endTouch);
+      card.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") resetCard(card);
+      });
+    }
+
+    function showDetail(index) {
+      const data = overlayCards[index];
+      if (!data) return;
+      currentDetailData = data;
+      detailFlipped = false;
+      const img = document.createElement("img");
+      img.src = data.src;
+      img.alt = data.alt;
+      detailCard.querySelector("img").replaceWith(img);
+      const isBack = !!data.isBack;
+      const isLuck = data.type === "luck";
+      const rarity = data.rarity || "N";
+      detailTitle.textContent = isBack
+        ? `${data.name} · 未获得`
+        : (data.name ? `${data.name} · ${isLuck ? "福缘卡" : (data.type || "卡牌")}` : (isLuck ? "福缘卡" : "卡牌"));
+      detailTitle.className = "detail-title" + (isBack || isLuck ? "" : " rarity-" + rarity);
+      detailTitle.hidden = false;
+      cardRarity.hidden = isLuck || isBack;
+      cardRarity.textContent = rarity;
+      cardRarity.className = "rarity-badge rarity-" + rarity;
+      detailCard.className = "reveal-card detail-card" + (isBack ? "" : (isLuck ? " luck-card" : " rarity-" + rarity));
+      cardCorner.hidden = !isLuck || isBack;
+      cardCornerValue.textContent = isLuck && !isBack ? "+" + data.coins : "";
+      detailCard.hidden = false;
+      resetCard(detailCard);
+      detailCard.style.animation = "none";
+      void detailCard.offsetWidth;
+      detailCard.style.animation = "";
+      flipBtn.hidden = isBack || !cardBackSrc(data);
+      flipBtn.textContent = "背面";
+      detailCard.classList.remove("showing-back");
+      detailCard.classList.remove("flipping");
+      detailCard.style.setProperty("--flip", "0deg");
+      detailFlipping = false;
+      flipBtn.disabled = false;
+    }
+
+    function openOverlay(cards, source) {
+      overlayCards = cards;
+      overlaySource = source;
+      cards.forEach((card) => {
+        if (card && card.name && !card.isBack) viewedCards.add(viewedKey(card));
+      });
+      updateCollectionBadge();
+      renderCollection();
+      detailCard.hidden = true;
+      previewStrip.replaceChildren();
+      previewStrip.hidden = true;
+      overlay.classList.toggle("draw-overlay", source === "draw");
+      algoBtn.hidden = cards.length === 1 && cards[0].isBack;
+      close.textContent = source === "draw" ? "收下" : "关闭";
+      revealStage.style.animation = "none";
+      void revealStage.offsetWidth;
+      revealStage.style.animation = "";
+      overlay.hidden = false;
+      showDetail(0);
+      fitDetailCard();
+    }
+
+    function renderCollection() {
+      collectionGrid.replaceChildren();
+      [
+        { title: "福缘卡赐福", items: LUCK_CARDS, isLuck: true, back: CARD_BACKS.luck },
+        { title: "十二生肖", items: FATE_CARDS.filter((card) => card.type === "生肖卡"), isLuck: false, back: CARD_BACKS["生肖卡"] },
+        { title: "二十四节气", items: FATE_CARDS.filter((card) => card.type === "节气卡"), isLuck: false, back: CARD_BACKS["节气卡"] },
+        { title: "五斗", items: FATE_CARDS.filter((card) => card.type === "五斗卡"), isLuck: false, back: CARD_BACKS["五斗卡"] }
+      ].forEach((group) => {
+        const section = document.createElement("div");
+        section.className = "collection-category";
+
+        const head = document.createElement("div");
+        head.className = "collection-category-head";
+        const ownedCount = group.items.filter((item) =>
+          collection.some((card) => card.name === item.name)
+        ).length;
+        const label = document.createElement("span");
+        label.className = "collection-category-label";
+        label.textContent = group.title;
+        const count = document.createElement("span");
+        count.className = "collection-category-count";
+        count.textContent = `${ownedCount}/${group.items.length}`;
+        head.append(label, count);
+
+        const grid = document.createElement("div");
+        grid.className = "collection-subgrid";
+
+        group.items.forEach((item) => {
+          const owned = collection.find((card) => card.name === item.name);
+          const cardEl = document.createElement("button");
+          cardEl.type = "button";
+          cardEl.className = "collection-card" + (
+            owned
+              ? (group.isLuck ? " luck-card" : " rarity-" + (owned.rarity || "N"))
+              : " locked"
+          );
+          cardEl.setAttribute("aria-label", owned ? `查看卡牌：${item.name}` : `查看背面：${item.name}（未获得）`);
+
+          const img = document.createElement("img");
+          img.src = owned ? owned.src : group.back;
+          img.alt = "";
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = owned ? item.name : "未获得";
+          cardEl.append(img, tag);
+
+          if (owned) {
+            const badge = document.createElement("span");
+            if (group.isLuck) {
+              badge.className = "luck-badge";
+              badge.textContent = "+" + (owned.coins || item.reward);
+            } else {
+              const rarity = owned.rarity || "N";
+              badge.className = `rarity-badge codex rarity-${rarity}`;
+              badge.textContent = rarity;
+            }
+            cardEl.appendChild(badge);
+            if (!viewedCards.has(viewedKey(owned))) {
+              const newBadge = document.createElement("span");
+              newBadge.className = "new-badge";
+              newBadge.textContent = "New";
+              cardEl.appendChild(newBadge);
+            }
+            cardEl.addEventListener("click", () => openOverlay([owned], "collection"));
+          } else {
+            cardEl.addEventListener("click", () => openOverlay([
+              { src: group.back, alt: item.name, name: item.name, type: item.type, isBack: true }
+            ], "collection"));
+          }
+
+          grid.appendChild(cardEl);
+        });
+
+        section.append(head, grid);
+        collectionGrid.appendChild(section);
+      });
+      updateCollectionBadge();
+    }
+
+    function updateCollectionBadge() {
+      const count = collection.filter((card) => !viewedCards.has(viewedKey(card))).length;
+      collectionBadge.hidden = count === 0;
+      collectionBadge.textContent = count;
+    }
+
+    function fitDetailCard() {
+      if (overlay.hidden) return;
+      const overlayRect = overlay.getBoundingClientRect();
+      const stripSpace = previewStrip.hidden
+        ? 0
+        : Math.max(0, overlayRect.bottom - previewStrip.getBoundingClientRect().top);
+      if (stripSpace) overlay.style.paddingBottom = stripSpace + "px";
+      else overlay.style.removeProperty("padding-bottom");
+      const styles = getComputedStyle(overlay);
+      const gap = parseFloat(styles.rowGap) || 0;
+      const paddingTop = parseFloat(styles.paddingTop) || 0;
+      const bottomSpace = parseFloat(styles.paddingBottom) || 0;
+      const closeHeight = close.getBoundingClientRect().height;
+      const stageGap = parseFloat(getComputedStyle(document.getElementById("detailStage")).rowGap) || 0;
+      const titleHeight = detailTitle.hidden
+        ? 0
+        : detailTitle.getBoundingClientRect().height + stageGap;
+      const available = overlay.clientHeight - bottomSpace - paddingTop - closeHeight - gap - titleHeight;
+      overlay.style.setProperty("--detail-h", Math.max(120, Math.floor(available)) + "px");
+    }
+
+    function elementCenter(el) {
+      const rect = el.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    }
+
+    function pulse(el) {
+      el.classList.remove("reward-pulse");
+      void el.offsetWidth;
+      el.classList.add("reward-pulse");
+      el.addEventListener("animationend", () => el.classList.remove("reward-pulse"), { once: true });
+    }
+
+    function clearFlyingParticles() {
+      flyingParticles.forEach(({ el, animation }) => {
+        animation.cancel();
+        el.remove();
+      });
+      flyingParticles.clear();
+    }
+
+    function flyParticle(from, to, color, onArrive, delay) {
+      const el = document.createElement("div");
+      el.className = "fly-particle";
+      el.style.setProperty("--particle-color", color);
+      document.body.appendChild(el);
+
+      const startX = from.x + (Math.random() - 0.5) * from.spread;
+      const startY = from.y + (Math.random() - 0.5) * from.spread * 0.8;
+      const midX = (startX + to.x) / 2 + (Math.random() - 0.5) * 110;
+      const midY = Math.min(startY, to.y) - 30 - Math.random() * 80;
+
+      const animation = el.animate([
+        { transform: `translate(${startX}px, ${startY}px) scale(0.5)`, opacity: 0 },
+        { transform: `translate(${startX}px, ${startY}px) scale(1.15)`, opacity: 1, offset: 0.1 },
+        { transform: `translate(${midX}px, ${midY}px) scale(1.15)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${to.x}px, ${to.y}px) scale(0.6)`, opacity: 1, offset: 0.88 },
+        { transform: `translate(${to.x}px, ${to.y}px) scale(0.35)`, opacity: 0 }
+      ], {
+        duration: 900 + Math.random() * 400,
+        delay,
+        easing: "cubic-bezier(0.35, 0, 0.25, 1)",
+        fill: "forwards"
+      });
+
+      const particle = { el, animation };
+      flyingParticles.add(particle);
+      animation.finished.then(() => {
+        flyingParticles.delete(particle);
+        el.remove();
+        onArrive();
+      }).catch(() => {});
+    }
+
+    function flyCard(card, fromRect, to, onArrive) {
+      const el = document.createElement("div");
+      el.className = "fly-card" + (card.rarity ? " rarity-" + card.rarity : "");
+      const img = document.createElement("img");
+      img.src = card.src;
+      img.alt = "";
+      el.appendChild(img);
+      if (card.rarity) {
+        const badge = document.createElement("span");
+        badge.className = `rarity-badge draw rarity-${card.rarity}`;
+        badge.textContent = card.rarity;
+        el.appendChild(badge);
+      }
+      el.style.left = fromRect.left + "px";
+      el.style.top = fromRect.top + "px";
+      el.style.width = fromRect.width + "px";
+      el.style.height = fromRect.height + "px";
+      document.body.appendChild(el);
+
+      const startX = fromRect.left + fromRect.width / 2;
+      const startY = fromRect.top + fromRect.height / 2;
+      const midX = (startX + to.x) / 2;
+      const midY = Math.min(startY, to.y) - 56;
+      const dx = to.x - startX;
+      const dy = to.y - startY;
+
+      const animation = el.animate([
+        { transform: "translate(0px, 0px) scale(1) rotate(0deg)", opacity: 1, offset: 0 },
+        { transform: `translate(${midX - startX}px, ${midY - startY}px) scale(0.62) rotate(6deg)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.12) rotate(14deg)`, opacity: 0.9, offset: 1 }
+      ], {
+        duration: 760,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        fill: "forwards"
+      });
+
+      const particle = { el, animation };
+      flyingParticles.add(particle);
+      animation.finished.then(() => {
+        flyingParticles.delete(particle);
+        el.remove();
+        onArrive();
+      }).catch(() => {});
+    }
+
+    function flyReward(card, fromRect) {
+      const from = {
+        x: fromRect.left + fromRect.width / 2,
+        y: fromRect.top + fromRect.height / 2,
+        spread: Math.max(40, fromRect.width * 0.7)
+      };
+
+      if (card.type === "luck") {
+        const target = document.querySelector(".header-coins");
+        if (!target) return;
+        const to = elementCenter(target);
+        for (let i = 0; i < card.coins; i++) {
+          flyParticle(from, to, "#ffd166", () => {
+            coins += 1;
+            totalCoinsEarned += 1;
+            render();
+            pulse(target);
+          }, Math.random() * 260);
+        }
+        return;
+      }
+
+      const target = document.querySelector('.tabbar button[data-tab="collection"]');
+      if (!target) return;
+      const to = elementCenter(target);
+      const rarity = card.rarity || "N";
+      const roll = card.roll;
+      const luck = roll ? cardLuck(md5(`${uuid}_${roll.ver}_${roll.merit}`), rarity) : 0;
+
+      flyCard(card, fromRect, to, () => {
+        const owned = collection.find((item) => item.name === card.name);
+        if (!owned) {
+          collection.push({ ...card, id: ++cardSeq });
+        } else if (RARITY_RANK[rarity] > RARITY_RANK[owned.rarity]) {
+          owned.rarity = rarity;
+        }
+        totalDrawn += 1;
+        render();
+        renderCollection();
+        pulse(target);
+      });
+
+      if (luck > 0) {
+        const coinTarget = document.querySelector(".header-coins");
+        if (coinTarget) {
+          const coinTo = elementCenter(coinTarget);
+          const luckCount = Math.min(luck, 20);
+          let awarded = 0;
+          for (let i = 0; i < luckCount; i++) {
+            const amount = i === luckCount - 1 ? luck - awarded : Math.ceil((luck - awarded) / (luckCount - i));
+            awarded += amount;
+            flyParticle(from, coinTo, "#ffd166", () => {
+              coins += amount;
+              totalCoinsEarned += amount;
+              render();
+              pulse(coinTarget);
+            }, Math.random() * 220);
+          }
+        }
+      }
+    }
+
+    function updateLuckHint() {
+      const hint = luckField.querySelector(".luck-field-hint");
+      if (!hint) return;
+      hint.textContent = pendingLuckCoins ? `轻触收集福缘值 · ${pendingLuckCoins}` : "轻触收集福缘值";
+    }
+
+    function visibleLuckCount() {
+      return Array.from(luckField.querySelectorAll(".luck-point"))
+        .filter((point) => point.style.visibility !== "hidden").length;
+    }
+
+    function fillLuckPoints() {
+      const visibleCount = visibleLuckCount();
+      const addCount = Math.min(
+        pendingLuckCoins - visibleCount,
+        Math.max(0, MAX_LUCK_POINTS - visibleCount)
+      );
+      for (let i = 0; i < addCount; i++) {
+        const point = document.createElement("div");
+        point.className = "luck-point";
+        point.style.left = (6 + Math.random() * 88).toFixed(1) + "%";
+        point.style.top = (14 + Math.random() * 70).toFixed(1) + "%";
+        const duration = 2.4 + Math.random() * 2.2;
+        point.style.setProperty("--fx", (4 + Math.random() * 7).toFixed(1) + "px");
+        point.style.setProperty("--fy", (5 + Math.random() * 8).toFixed(1) + "px");
+        point.style.animationDelay = `${Math.round(i * 35 + Math.random() * 120)}ms, -${Math.round(Math.random() * duration * 1000)}ms`;
+        point.style.animationDuration = `0.5s, ${duration.toFixed(2)}s`;
+        luckField.appendChild(point);
+      }
+      if (pendingLuckCoins > 0) luckField.hidden = false;
+    }
+
+    function scatterLuck(amount) {
+      pendingLuckCoins += amount;
+      fillLuckPoints();
+      updateLuckHint();
+      updateDrawBadge();
+    }
+
+    function clearLuckField() {
+      luckField.querySelectorAll(".luck-point").forEach((el) => el.remove());
+      luckField.hidden = true;
+      luckFieldAnimating = false;
+      pendingLuckCoins = 0;
+      updateLuckHint();
+      updateDrawBadge();
+    }
+
+    function collectLuckField() {
+      if (luckFieldAnimating || luckField.hidden) return;
+      const points = Array.from(luckField.querySelectorAll(".luck-point"));
+      if (!points.length) return;
+      const target = document.querySelector(".header-coins");
+      if (!target) return;
+      luckFieldAnimating = true;
+      const to = elementCenter(target);
+      const total = pendingLuckCoins;
+      pendingLuckCoins = 0;
+      let awarded = 0;
+      const amounts = points.map((_, i) => {
+        const amount = i === points.length - 1
+          ? total - awarded
+          : Math.ceil((total - awarded) / (points.length - i));
+        awarded += amount;
+        return amount;
+      });
+      updateLuckHint();
+      let remaining = points.length;
+      points.forEach((point, i) => {
+        const rect = point.getBoundingClientRect();
+        const from = {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+          spread: 0
+        };
+        point.style.animation = "none";
+        point.style.visibility = "hidden";
+        flyParticle(from, to, "#ffd166", () => {
+          coins += amounts[i];
+          totalCoinsEarned += amounts[i];
+          render();
+          pulse(target);
+          point.remove();
+          remaining -= 1;
+          if (remaining === 0) {
+            luckFieldAnimating = false;
+            if (pendingLuckCoins > 0) {
+              fillLuckPoints();
+            } else if (!luckField.querySelectorAll(".luck-point").length) {
+              luckField.hidden = true;
+            }
+            updateLuckHint();
+            updateDrawBadge();
+          }
+        }, Math.random() * 220);
+      });
+      updateDrawBadge();
+    }
+
+    function updateDrawBadge() {
+      const pendingLuck = visibleLuckCount() > 0 ? 1 : 0;
+      const count = drawPile.length + pendingLuck;
+      drawBadge.hidden = count === 0;
+      drawBadge.textContent = count;
+    }
+
+    function renderDrawPile(newCard) {
+      updateDrawBadge();
+      drawActions.hidden = drawPile.length === 0;
+      if (pileAnimating) return;
+      if (selectedCardIndex >= drawPile.length) selectedCardIndex = 0;
+      drawPileEl.replaceChildren();
+      const visible = Math.min(drawPile.length, 10);
+      for (let i = 0; i < visible; i++) {
+        const card = drawPile[i];
+        const item = document.createElement("div");
+        item.className = "draw-preview" + (i === selectedCardIndex ? " selected" : "");
+        const finalTransform = `translateY(${-i * 10}%) scale(${(1 - i * 0.1) * 1.3})`;
+        item.style.transform = finalTransform;
+        item.style.zIndex = String(visible - i);
+
+        const face = document.createElement("div");
+        face.className = "draw-card-face";
+        const img = document.createElement("img");
+        img.src = card.src;
+        img.alt = "";
+        face.appendChild(img);
+        if (card.rarity) {
+          const badge = document.createElement("span");
+          badge.className = `rarity-badge draw rarity-${card.rarity}`;
+          badge.textContent = card.rarity;
+          face.appendChild(badge);
+        }
+        const holo = document.createElement("div");
+        holo.className = "holo";
+        face.appendChild(holo);
+        item.appendChild(face);
+        bindCard(face);
+        item.addEventListener("click", () => selectCard(i));
+        drawPileEl.appendChild(item);
+
+        if (card === newCard) {
+          const coinsRect = document.querySelector(".header-coins").getBoundingClientRect();
+          const rect = item.getBoundingClientRect();
+          const dx = coinsRect.left + coinsRect.width / 2 - (rect.left + rect.width / 2);
+          const dy = coinsRect.top + coinsRect.height / 2 - (rect.top + rect.height / 2);
+          item.animate([
+            { transform: `translate(${dx}px, ${dy}px) ${finalTransform} scale(0.25)`, opacity: 0 },
+            { transform: `translate(0px, 0px) ${finalTransform} scale(1)`, opacity: 1 }
+          ], {
+            duration: 650,
+            easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+          });
+        }
+      }
+      drawPileEl.setAttribute(
+        "aria-label",
+        drawPile.length ? `查看卡牌，共 ${drawPile.length} 张` : "暂无卡牌"
+      );
+    }
+
+    function selectCard(index) {
+      if (pileAnimating || index < 0 || index >= drawPile.length) return;
+      selectedCardIndex = index;
+      renderDrawPile();
+    }
+
+    function claimSelectedCard() {
+      if (pileAnimating || !drawPile.length) return;
+      pileAnimating = true;
+      drawClaimBtn.disabled = true;
+      drawDetailBtn.disabled = true;
+
+      const index = Math.min(selectedCardIndex, drawPile.length - 1);
+      const card = drawPile[index];
+      const items = Array.from(drawPileEl.children);
+      const claimed = items[index];
+      const claimedRect = claimed
+        ? claimed.getBoundingClientRect()
+        : { left: window.innerWidth / 2 - 20, top: window.innerHeight / 2 - 20, width: 40, height: 40 };
+
+      const disappear = () => {
+        if (claimed) claimed.remove();
+        drawPile.splice(index, 1);
+        selectedCardIndex = 0;
+        updateDrawBadge();
+        flyReward(card, claimedRect);
+
+        const remaining = items.filter((_, i) => i !== index);
+        if (!remaining.length) {
+          pileAnimating = false;
+          drawClaimBtn.disabled = false;
+          drawDetailBtn.disabled = false;
+          renderDrawPile();
+          return;
+        }
+
+        const animations = remaining.map((el, i) => {
+          const fromTransform = el.style.transform;
+          const toTransform = `translateY(${-i * 10}%) scale(${(1 - i * 0.1) * 1.3})`;
+          el.style.zIndex = String(remaining.length - i);
+          el.classList.toggle("selected", i === 0);
+          const animation = el.animate(
+            [{ transform: fromTransform }, { transform: toTransform }],
+            { duration: 320, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }
+          );
+          animation.finished.then(() => {
+            el.style.transform = toTransform;
+          }).catch(() => {});
+          return animation;
+        });
+
+        Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+          pileAnimating = false;
+          drawClaimBtn.disabled = false;
+          drawDetailBtn.disabled = false;
+          renderDrawPile();
+        });
+      };
+
+      if (!claimed || card.type !== "luck") {
+        disappear();
+        return;
+      }
+
+      const baseScale = (1 - index * 0.1) * 1.3;
+      const shrinkTo = `translateY(${-index * 10}%) scale(${baseScale * 0.5})`;
+      const shrink = claimed.animate(
+        [{ transform: claimed.style.transform }, { transform: shrinkTo, opacity: 0 }],
+        { duration: 180, easing: "ease-in", fill: "forwards" }
+      );
+      shrink.finished.then(disappear).catch(() => {});
+    }
+
+    drawClaimBtn.addEventListener("click", claimSelectedCard);
+    drawDetailBtn.addEventListener("click", () => {
+      if (drawPile.length) openOverlay([drawPile[selectedCardIndex]], "collection");
+    });
+    drawPileEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectCard(selectedCardIndex);
+      }
+    });
+    luckField.addEventListener("click", collectLuckField);
+    luckField.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        collectLuckField();
+      }
+    });
+
+    function showAlgoDetails(card) {
+      infoPanel.hidden = true;
+      const source = card || overlayCards[0];
+      const roll = source && source.roll;
+      const version = roll ? roll.ver : ver;
+      const meritAtRoll = roll ? roll.merit : merit;
+      const v = roll && roll.v ? roll.v : md5(`${uuid}_${version}_${meritAtRoll}`);
+      let zeros = 0;
+      while (zeros < v.length && v[zeros] === "0") zeros++;
+
+      const leadChars = v.slice(0, zeros);
+      const indexChars = v.slice(-5, -1);
+      const lastChar = v[v.length - 1];
+      const lastValue = coinAmount(v);
+      const lastDisplay = lastChar === "0" ? `${lastChar}(${lastValue})` : lastChar;
+      const md5Body = zeros === 1
+        ? `<span class="md5-unused">${v.slice(zeros, -1)}</span>`
+        : `<span class="md5-unused">${v.slice(zeros, -5)}</span><span class="md5-tail4">${indexChars}</span>`;
+      const md5Html = `<span class="md5-lead">${leadChars}</span>${md5Body}<span class="md5-tail1">${lastChar}</span>`;
+
+      let rewardLines = "";
+      if (zeros === 1) {
+        const luckDef = LUCK_CARDS[luckIndex(v)];
+        rewardLines = `<p>奖励：<span class="md5-lead">福缘卡</span></p><p>福缘卡：${luckDef.name}</p><p>数量：<span class="md5-tail1">${lastDisplay}</span> = ${lastValue}</p>`;
+      } else if (zeros >= 2) {
+        const index = parseInt(indexChars, 16) % FATE_CARDS.length;
+        const rarity = RARITIES[Math.min(zeros - 2, RARITIES.length - 1)].key;
+        const luck = cardLuck(v, rarity);
+        rewardLines = `<p>奖励：<span class="md5-lead">机缘卡</span></p><p>稀有度：${rarity}</p><p>索引：<span class="md5-tail4">${indexChars}</span> % ${FATE_CARDS.length} = ${index}</p><p>卡牌：${FATE_CARDS[index].name}</p><p>福缘值：<span class="md5-tail1">${lastDisplay}</span> × ${RARITY_MULTIPLIER[rarity]} = ${luck}</p>`;
+      } else {
+        rewardLines = "<p>奖励：无</p>";
+      }
+
+      algoContent.innerHTML = `
+        <p>账号：<code>${uuid}</code></p>
+        <p>版本：<code>${version}</code>　功德：<code>${meritAtRoll}</code></p>
+        <p>MD5：<code>${md5Html}</code></p>
+        <p class="algo-formula">- md5(账号_版本_功德)</p>
+        <p>前导0：<span class="md5-lead">${zeros}</span></p>
+        ${rewardLines}
+      `;
+      algoPanel.hidden = false;
+    }
+
+    function showInfo(kind) {
+      algoPanel.hidden = true;
+      if (kind === "merit") {
+        infoTitle.textContent = "功德详情";
+        infoContent.innerHTML = `
+          <p>当前功德：<code>${merit}</code></p>
+          <p>累计功德：<code>${totalMerit}</code></p>
+          <p>福缘次数：<code>${packsOpened}</code></p>
+          <p class="info-note">轻敲木鱼功德 +1；每次敲击都会按「账号_版本_功德」计算 MD5，决定本次福缘奖励。</p>
+        `;
+      } else {
+        infoTitle.textContent = "福缘值详情";
+        infoContent.innerHTML = `
+          <p>当前福缘值：<code>${coins}</code></p>
+          <p>累计福缘值：<code>${totalCoinsEarned}</code></p>
+          <p class="info-note">福缘卡与机缘卡按 MD5 尾数发放福缘值，可在福缘页点击收集。</p>
+        `;
+      }
+      infoPanel.hidden = false;
+    }
+
+    document.querySelectorAll(".info-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => showInfo(trigger.dataset.info));
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          showInfo(trigger.dataset.info);
+        }
+      });
+    });
+    infoClose.addEventListener("click", () => {
+      infoPanel.hidden = true;
+    });
+
+    function flipDetailCard() {
+      const data = currentDetailData;
+      if (!data || data.isBack || detailFlipping) return;
+      const back = cardBackSrc(data);
+      if (!back) return;
+
+      detailFlipping = true;
+      flipBtn.disabled = true;
+      detailCard.classList.add("flipping");
+      resetCard(detailCard);
+
+      const toBack = !detailFlipped;
+      const img = detailCard.querySelector("img");
+      const halfDuration = 240;
+
+      const buildTransform = (deg) =>
+        `perspective(900px) rotateY(${deg}deg) rotateX(0deg) rotateY(0deg)`;
+
+      // 前半段：0 -> 90，卡面转到侧面
+      const firstHalf = detailCard.animate([
+        { transform: buildTransform(0) },
+        { transform: buildTransform(90) }
+      ], { duration: halfDuration, easing: "ease-in", fill: "forwards" });
+
+      firstHalf.finished.then(() => {
+        // 90 度侧向时换图，角度 -180 变为 -90，再从背面侧转回正面
+        detailFlipped = toBack;
+        if (img) img.src = toBack ? back : data.src;
+        flipBtn.textContent = toBack ? "正面" : "背面";
+        detailCard.classList.toggle("showing-back", toBack);
+        detailCard.style.setProperty("--flip", "-90deg");
+        firstHalf.cancel();
+
+        const secondHalf = detailCard.animate([
+          { transform: buildTransform(-90) },
+          { transform: buildTransform(0) }
+        ], { duration: halfDuration, easing: "ease-out", fill: "forwards" });
+
+        return secondHalf.finished.then(() => {
+          secondHalf.cancel();
+          detailCard.style.setProperty("--flip", "0deg");
+        });
+      }).then(() => {
+        detailCard.classList.remove("flipping");
+        detailFlipping = false;
+        flipBtn.disabled = false;
+      }).catch(() => {
+        detailCard.classList.remove("flipping");
+        detailFlipping = false;
+        flipBtn.disabled = false;
+      });
+    }
+
+    flipBtn.addEventListener("click", flipDetailCard);
+
+    algoBtn.addEventListener("click", () => showAlgoDetails(overlayCards[0]));
+    algoClose.addEventListener("click", () => {
+      algoPanel.hidden = true;
+    });
+
+    function formatLogTime(time) {
+      if (!time) return "—";
+      const d = new Date(time);
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    let logLuckValues = [];
+    let logView = [];
+
+    function buildLogView() {
+      logView = rewardLog.slice().reverse();
+    }
+
+    function appendLogItems(highlightCard) {
+      if (logVisibleCount >= logView.length) return;
+      const end = Math.min(logVisibleCount + LOG_PAGE_SIZE, logView.length);
+      const fragment = document.createDocumentFragment();
+      for (let i = logVisibleCount; i < end; i++) {
+        const card = logView[i];
+        const roll = card.roll || {};
+        const isLuck = card.type === "luck";
+        const rarity = card.rarity;
+        const v = roll.v || "";
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "log-item" + (isLuck || !rarity ? " luck" : " rarity-" + rarity);
+        if (highlightCard && !logPanel.hidden && card === highlightCard) {
+          item.classList.add("log-enter");
+        }
+
+        const img = document.createElement("img");
+        img.className = "log-thumb";
+        img.src = card.src;
+        img.alt = "";
+        img.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "log-info";
+
+        const line = document.createElement("div");
+        line.className = "log-line";
+        const name = document.createElement("span");
+        name.className = "log-name";
+        name.textContent = card.name || (isLuck ? "福缘卡" : "卡牌");
+        const badge = document.createElement("span");
+        badge.className = "log-badge";
+        badge.textContent = isLuck ? "福" : (rarity || "运");
+        const luckLabel = document.createElement("span");
+        luckLabel.className = "log-luck";
+        luckLabel.textContent = `福缘值 +${logLuckValues[i] || 0}`;
+        line.append(name, luckLabel, badge);
+
+        const meta = document.createElement("div");
+        meta.className = "log-item-meta";
+        meta.textContent = `功德 ${roll.merit} (#${rewardLog.length - i})`;
+
+        const foot = document.createElement("div");
+        foot.className = "log-foot";
+        const md5 = document.createElement("span");
+        md5.className = "log-md5";
+        md5.textContent = v ? `MD5 ${v}` : "";
+        const time = document.createElement("span");
+        time.className = "log-time";
+        time.textContent = formatLogTime(roll.time);
+        foot.append(md5, time);
+
+        info.append(line, meta, foot);
+        item.append(img, info);
+        item.addEventListener("click", () => {
+          returnToLog = true;
+          logPanel.hidden = true;
+          openOverlay([card], "collection");
+        });
+        fragment.appendChild(item);
+      }
+      logList.appendChild(fragment);
+      logVisibleCount = end;
+    }
+
+    function renderLogSummary() {
+      logTitle.textContent = `福缘记录 · ${rewardLog.length}`;
+      logChart.replaceChildren();
+      const counts = Object.fromEntries(RARITIES.map((r) => [r.key, 0]));
+      logLuckValues = logView.map((card) => {
+        const isLuck = card.type === "luck";
+        const rarity = card.rarity;
+        if (!isLuck && rarity) counts[rarity] = (counts[rarity] || 0) + 1;
+        const v = card.roll && card.roll.v;
+        return isLuck ? card.coins : (v && rarity ? cardLuck(v, rarity) : 0);
+      });
+      logSumTotal.textContent = logLuckValues.reduce((sum, value) => sum + value, 0);
+
+      const maxCount = Math.max(1, ...Object.values(counts));
+      RARITIES.forEach((r) => {
+        const row = document.createElement("div");
+        row.className = "log-chart-row rarity-" + r.key;
+        const label = document.createElement("span");
+        label.className = "log-chart-label";
+        label.textContent = r.key;
+        const track = document.createElement("div");
+        track.className = "log-chart-track";
+        const fill = document.createElement("div");
+        fill.className = "log-chart-fill";
+        fill.style.width = (counts[r.key] / maxCount * 100).toFixed(1) + "%";
+        track.appendChild(fill);
+        const value = document.createElement("span");
+        value.className = "log-chart-value";
+        value.textContent = counts[r.key];
+        row.append(label, track, value);
+        logChart.appendChild(row);
+      });
+    }
+
+    function fillLogViewport() {
+      let guard = 0;
+      while (
+        logVisibleCount < logView.length &&
+        logList.scrollHeight <= logList.clientHeight + 40 &&
+        guard++ < 20
+      ) {
+        appendLogItems();
+      }
+    }
+
+    function renderLog() {
+      buildLogView();
+      renderLogSummary();
+      logVisibleCount = 0;
+      logList.replaceChildren();
+      if (!logView.length) {
+        const empty = document.createElement("div");
+        empty.className = "log-empty";
+        empty.textContent = "暂无福缘记录";
+        logList.appendChild(empty);
+        return;
+      }
+      appendLogItems();
+    }
+
+    function refreshLog(newCard) {
+      if (logPanel.hidden) return;
+      const scrollTop = logList.scrollTop;
+      const visible = Math.max(logVisibleCount, LOG_PAGE_SIZE);
+      buildLogView();
+      renderLogSummary();
+      logVisibleCount = 0;
+      logList.replaceChildren();
+      if (!logView.length) {
+        const empty = document.createElement("div");
+        empty.className = "log-empty";
+        empty.textContent = "暂无福缘记录";
+        logList.appendChild(empty);
+        return;
+      }
+      while (logVisibleCount < visible) {
+        const previous = logVisibleCount;
+        appendLogItems(newCard);
+        if (logVisibleCount === previous) break;
+      }
+      logList.scrollTop = scrollTop;
+    }
+
+    logList.addEventListener("scroll", () => {
+      if (logVisibleCount >= logView.length) return;
+      if (logList.scrollTop + logList.clientHeight >= logList.scrollHeight - 80) {
+        appendLogItems();
+      }
+    });
+
+    logBtn.addEventListener("click", () => {
+      renderLog();
+      algoPanel.hidden = true;
+      logPanel.hidden = false;
+      logList.scrollTop = 0;
+      fillLogViewport();
+    });
+    logClose.addEventListener("click", () => {
+      logPanel.hidden = true;
+    });
+
+    close.addEventListener("click", closeOverlay);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeOverlay();
+    });
+
+    function closeOverlay() {
+      if (overlay.hidden) return;
+      algoPanel.hidden = true;
+      const card = pendingReward;
+      const fromRect = detailCard.getBoundingClientRect();
+      pendingReward = null;
+      overlay.hidden = true;
+      overlay.classList.remove("draw-overlay");
+      resetCard(detailCard);
+      if (returnToLog) {
+        returnToLog = false;
+        logPanel.hidden = false;
+      }
+      if (card) flyReward(card, fromRect);
+    }
+
+    let resetArmed = false;
+    let resetArmTimer = null;
+    resetBtn.addEventListener("click", () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.textContent = "再次点击确认清空";
+        resetBtn.classList.add("armed");
+        window.clearTimeout(resetArmTimer);
+        resetArmTimer = window.setTimeout(disarmReset, 3000);
+        return;
+      }
+      disarmReset();
+      clearFlyingParticles();
+      clearLuckField();
+      pendingReward = null;
+      drawPile = [];
+      selectedCardIndex = 0;
+      pileAnimating = false;
+      drawClaimBtn.disabled = false;
+      drawDetailBtn.disabled = false;
+      renderDrawPile();
+      merit = 0;
+      coins = 0;
+      totalMerit = 0;
+      totalCoinsEarned = 0;
+      totalDrawn = 0;
+      packsOpened = 0;
+      collection = [];
+      viewedCards.clear();
+      cardSeq = 0;
+      rewardLog = [];
+      returnToLog = false;
+      logPanel.hidden = true;
+      algoPanel.hidden = true;
+      infoPanel.hidden = true;
+      closeOverlay();
+      render();
+      renderCollection();
+    });
+
+    function disarmReset() {
+      resetArmed = false;
+      resetBtn.textContent = "清空数据";
+      resetBtn.classList.remove("armed");
+      window.clearTimeout(resetArmTimer);
+    }
+
+    const welcome = document.getElementById("welcome");
+    const welcomeConfirm = document.getElementById("welcomeConfirm");
+
+    welcomeConfirm.addEventListener("click", () => {
+      audioEnabled = true;
+      if (typeof SFX !== "undefined" && SFX.isMuted()) SFX.toggleMute();
+      welcome.hidden = true;
+      startBgm();
+    });
+
+    const DESIGN_WIDTH = 533;
+    const DESIGN_RATIO = 9 / 16;
+    function fitApp() {
+      const app = document.querySelector(".app");
+      const viewportW = window.innerWidth;
+      const viewportH = window.innerHeight;
+      const visualW = Math.min(viewportW, viewportH * DESIGN_RATIO);
+      const scale = visualW / DESIGN_WIDTH;
+      app.style.setProperty("--app-scale", String(scale));
+      app.style.setProperty("--app-h", `${viewportH / scale}px`);
+    }
+
+    bindCard(detailCard);
+    fitApp();
+    window.addEventListener("resize", () => {
+      fitApp();
+      fitDetailCard();
+    });
+    document.querySelector(".app-version").textContent = `木鱼福缘 · v${ver}`;
+    render();
+    renderCollection();
+    renderDrawPile();
+  </script>
+</body>
+</html>
