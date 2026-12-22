@@ -46,17 +46,17 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: var(--scene-bg, url("assets/背景图/敲木鱼场景-完整.png")) center / cover no-repeat;
+      background: var(--scene-bg, url("assets/backgrounds/knock_scene_full.png")) center / cover no-repeat;
       opacity: 0.42;
       filter: blur(3px) saturate(1.35) hue-rotate(-8deg);
       pointer-events: none;
       transition: opacity 0.25s;
     }
 
-    body[data-scene="merit"]::before { --scene-bg: url("assets/背景图/敲木鱼场景-完整.png"); }
-    body[data-scene="draw"]::before { --scene-bg: url("assets/背景图/抽卡场景-完整.png"); }
-    body[data-scene="collection"]::before { --scene-bg: url("assets/背景图/图鉴场景-完整.png"); }
-    body[data-scene="profile"]::before { --scene-bg: url("assets/背景图/我的场景-完整.png"); }
+    body[data-scene="merit"]::before { --scene-bg: url("assets/backgrounds/knock_scene_full.png"); }
+    body[data-scene="draw"]::before { --scene-bg: url("assets/backgrounds/draw_scene_full.png"); }
+    body[data-scene="collection"]::before { --scene-bg: url("assets/backgrounds/collection_scene_full.png"); }
+    body[data-scene="profile"]::before { --scene-bg: url("assets/backgrounds/profile_scene_full.png"); }
 
     body::after {
       content: "";
@@ -247,7 +247,7 @@
     .merit-panel {
       background-image:
         linear-gradient(180deg, rgba(4, 6, 16, 0.3) 0%, rgba(4, 6, 16, 0.08) 38%, rgba(4, 6, 16, 0.78) 100%),
-        url("assets/背景图/敲木鱼场景.png");
+        url("assets/backgrounds/knock_scene.png");
       background-size: cover, cover;
       background-position: center, center;
       background-repeat: no-repeat, no-repeat;
@@ -326,13 +326,13 @@
     }
 
     .spr-muyu {
-      background-image: url("assets/木鱼.png");
+      background-image: url("assets/wooden_fish.png");
       background-size: 100% auto;
       background-position: center bottom;
     }
 
     .spr-hammer {
-      background-image: url("assets/木槌.png");
+      background-image: url("assets/mallet.png");
       background-size: auto 100%;
       background-position: center;
     }
@@ -435,7 +435,7 @@
       flex: 1 1 auto;
       width: 100%;
       min-height: 0;
-      background: url("assets/背景图/抽卡场景.png") center / cover no-repeat;
+      background: url("assets/backgrounds/draw_scene.png") center / cover no-repeat;
     }
 
     .draw-pile {
@@ -626,7 +626,7 @@
     .collection-panel {
       background-image:
         linear-gradient(180deg, rgba(4, 6, 16, 0.7) 0%, rgba(4, 6, 16, 0.55) 45%, rgba(4, 6, 16, 0.85) 100%),
-        url("assets/背景图/图鉴场景.png");
+        url("assets/backgrounds/collection_scene.png");
       background-size: cover, cover;
       background-position: center, center;
       background-repeat: no-repeat, no-repeat;
@@ -795,7 +795,7 @@
     .profile-panel {
       background-image:
         linear-gradient(180deg, rgba(4, 6, 16, 0.68) 0%, rgba(4, 6, 16, 0.5) 45%, rgba(4, 6, 16, 0.84) 100%),
-        url("assets/背景图/我的场景.png");
+        url("assets/backgrounds/profile_scene.png");
       background-size: cover, cover;
       background-position: center, center;
       background-repeat: no-repeat, no-repeat;
@@ -1402,7 +1402,7 @@
       flex-direction: column;
       background-image:
         linear-gradient(180deg, rgba(4, 6, 16, 0.95) 0%, rgba(4, 6, 16, 0.88) 50%, rgba(4, 6, 16, 0.97) 100%),
-        url("assets/背景图/抽卡场景.png");
+        url("assets/backgrounds/draw_scene.png");
       background-size: cover, cover;
       background-position: center, center;
       background-repeat: no-repeat;
@@ -1927,7 +1927,7 @@
         <div class="detail-stage" id="detailStage">
           <div class="detail-title" id="detailTitle" hidden></div>
           <div class="reveal-card detail-card" id="detailCard" hidden>
-            <img src="assets/机缘卡/五斗/东斗.png" alt="东斗">
+            <img src="assets/fate_cards/five_dippers/east_dipper.png" alt="东斗">
             <span class="rarity-badge rarity-N" id="cardRarity">N</span>
             <div class="card-corner" id="cardCorner" hidden>
               <span class="card-corner-value" id="cardCornerValue">0</span>
@@ -1994,47 +1994,47 @@
 
     // 机缘卡：除福缘卡外的所有卡牌，具体类型由各卡片自身的 type 字段定义
     const FATE_CARDS = [
-      { type: "生肖卡", name: "鼠", src: "assets/机缘卡/十二生肖/鼠.png" },
-      { type: "生肖卡", name: "牛", src: "assets/机缘卡/十二生肖/牛.png" },
-      { type: "生肖卡", name: "虎", src: "assets/机缘卡/十二生肖/虎.png" },
-      { type: "生肖卡", name: "兔", src: "assets/机缘卡/十二生肖/兔.png" },
-      { type: "生肖卡", name: "龙", src: "assets/机缘卡/十二生肖/龙.png" },
-      { type: "生肖卡", name: "蛇", src: "assets/机缘卡/十二生肖/蛇.png" },
-      { type: "生肖卡", name: "马", src: "assets/机缘卡/十二生肖/马.png" },
-      { type: "生肖卡", name: "羊", src: "assets/机缘卡/十二生肖/羊.png" },
-      { type: "生肖卡", name: "猴", src: "assets/机缘卡/十二生肖/猴.png" },
-      { type: "生肖卡", name: "鸡", src: "assets/机缘卡/十二生肖/鸡.png" },
-      { type: "生肖卡", name: "狗", src: "assets/机缘卡/十二生肖/狗.png" },
-      { type: "生肖卡", name: "猪", src: "assets/机缘卡/十二生肖/猪.png" },
-      { type: "节气卡", name: "立春", src: "assets/机缘卡/二十四节气/立春.png" },
-      { type: "节气卡", name: "雨水", src: "assets/机缘卡/二十四节气/雨水.png" },
-      { type: "节气卡", name: "惊蛰", src: "assets/机缘卡/二十四节气/惊蛰.png" },
-      { type: "节气卡", name: "春分", src: "assets/机缘卡/二十四节气/春分.png" },
-      { type: "节气卡", name: "清明", src: "assets/机缘卡/二十四节气/清明.png" },
-      { type: "节气卡", name: "谷雨", src: "assets/机缘卡/二十四节气/谷雨.png" },
-      { type: "节气卡", name: "立夏", src: "assets/机缘卡/二十四节气/立夏.png" },
-      { type: "节气卡", name: "小满", src: "assets/机缘卡/二十四节气/小满.png" },
-      { type: "节气卡", name: "芒种", src: "assets/机缘卡/二十四节气/芒种.png" },
-      { type: "节气卡", name: "夏至", src: "assets/机缘卡/二十四节气/夏至.png" },
-      { type: "节气卡", name: "小暑", src: "assets/机缘卡/二十四节气/小暑.png" },
-      { type: "节气卡", name: "大暑", src: "assets/机缘卡/二十四节气/大暑.png" },
-      { type: "节气卡", name: "立秋", src: "assets/机缘卡/二十四节气/立秋.png" },
-      { type: "节气卡", name: "处暑", src: "assets/机缘卡/二十四节气/处暑.png" },
-      { type: "节气卡", name: "白露", src: "assets/机缘卡/二十四节气/白露.png" },
-      { type: "节气卡", name: "秋分", src: "assets/机缘卡/二十四节气/秋分.png" },
-      { type: "节气卡", name: "寒露", src: "assets/机缘卡/二十四节气/寒露.png" },
-      { type: "节气卡", name: "霜降", src: "assets/机缘卡/二十四节气/霜降.png" },
-      { type: "节气卡", name: "立冬", src: "assets/机缘卡/二十四节气/立冬.png" },
-      { type: "节气卡", name: "小雪", src: "assets/机缘卡/二十四节气/小雪.png" },
-      { type: "节气卡", name: "大雪", src: "assets/机缘卡/二十四节气/大雪.png" },
-      { type: "节气卡", name: "冬至", src: "assets/机缘卡/二十四节气/冬至.png" },
-      { type: "节气卡", name: "小寒", src: "assets/机缘卡/二十四节气/小寒.png" },
-      { type: "节气卡", name: "大寒", src: "assets/机缘卡/二十四节气/大寒.png" },
-      { type: "五斗卡", name: "东斗", src: "assets/机缘卡/五斗/东斗.png" },
-      { type: "五斗卡", name: "南斗", src: "assets/机缘卡/五斗/南斗.png" },
-      { type: "五斗卡", name: "中斗", src: "assets/机缘卡/五斗/中斗.png" },
-      { type: "五斗卡", name: "西斗", src: "assets/机缘卡/五斗/西斗.png" },
-      { type: "五斗卡", name: "北斗", src: "assets/机缘卡/五斗/北斗.png" }
+      { type: "生肖卡", name: "鼠", src: "assets/fate_cards/zodiac/rat.png" },
+      { type: "生肖卡", name: "牛", src: "assets/fate_cards/zodiac/ox.png" },
+      { type: "生肖卡", name: "虎", src: "assets/fate_cards/zodiac/tiger.png" },
+      { type: "生肖卡", name: "兔", src: "assets/fate_cards/zodiac/rabbit.png" },
+      { type: "生肖卡", name: "龙", src: "assets/fate_cards/zodiac/dragon.png" },
+      { type: "生肖卡", name: "蛇", src: "assets/fate_cards/zodiac/snake.png" },
+      { type: "生肖卡", name: "马", src: "assets/fate_cards/zodiac/horse.png" },
+      { type: "生肖卡", name: "羊", src: "assets/fate_cards/zodiac/goat.png" },
+      { type: "生肖卡", name: "猴", src: "assets/fate_cards/zodiac/monkey.png" },
+      { type: "生肖卡", name: "鸡", src: "assets/fate_cards/zodiac/rooster.png" },
+      { type: "生肖卡", name: "狗", src: "assets/fate_cards/zodiac/dog.png" },
+      { type: "生肖卡", name: "猪", src: "assets/fate_cards/zodiac/pig.png" },
+      { type: "节气卡", name: "立春", src: "assets/fate_cards/solar_terms/start_of_spring.png" },
+      { type: "节气卡", name: "雨水", src: "assets/fate_cards/solar_terms/rain_water.png" },
+      { type: "节气卡", name: "惊蛰", src: "assets/fate_cards/solar_terms/awakening_of_insects.png" },
+      { type: "节气卡", name: "春分", src: "assets/fate_cards/solar_terms/spring_equinox.png" },
+      { type: "节气卡", name: "清明", src: "assets/fate_cards/solar_terms/pure_brightness.png" },
+      { type: "节气卡", name: "谷雨", src: "assets/fate_cards/solar_terms/grain_rain.png" },
+      { type: "节气卡", name: "立夏", src: "assets/fate_cards/solar_terms/start_of_summer.png" },
+      { type: "节气卡", name: "小满", src: "assets/fate_cards/solar_terms/grain_buds.png" },
+      { type: "节气卡", name: "芒种", src: "assets/fate_cards/solar_terms/grain_in_ear.png" },
+      { type: "节气卡", name: "夏至", src: "assets/fate_cards/solar_terms/summer_solstice.png" },
+      { type: "节气卡", name: "小暑", src: "assets/fate_cards/solar_terms/minor_heat.png" },
+      { type: "节气卡", name: "大暑", src: "assets/fate_cards/solar_terms/major_heat.png" },
+      { type: "节气卡", name: "立秋", src: "assets/fate_cards/solar_terms/start_of_autumn.png" },
+      { type: "节气卡", name: "处暑", src: "assets/fate_cards/solar_terms/end_of_heat.png" },
+      { type: "节气卡", name: "白露", src: "assets/fate_cards/solar_terms/white_dew.png" },
+      { type: "节气卡", name: "秋分", src: "assets/fate_cards/solar_terms/autumn_equinox.png" },
+      { type: "节气卡", name: "寒露", src: "assets/fate_cards/solar_terms/cold_dew.png" },
+      { type: "节气卡", name: "霜降", src: "assets/fate_cards/solar_terms/frost_descent.png" },
+      { type: "节气卡", name: "立冬", src: "assets/fate_cards/solar_terms/start_of_winter.png" },
+      { type: "节气卡", name: "小雪", src: "assets/fate_cards/solar_terms/minor_snow.png" },
+      { type: "节气卡", name: "大雪", src: "assets/fate_cards/solar_terms/major_snow.png" },
+      { type: "节气卡", name: "冬至", src: "assets/fate_cards/solar_terms/winter_solstice.png" },
+      { type: "节气卡", name: "小寒", src: "assets/fate_cards/solar_terms/minor_cold.png" },
+      { type: "节气卡", name: "大寒", src: "assets/fate_cards/solar_terms/major_cold.png" },
+      { type: "五斗卡", name: "东斗", src: "assets/fate_cards/five_dippers/east_dipper.png" },
+      { type: "五斗卡", name: "南斗", src: "assets/fate_cards/five_dippers/south_dipper.png" },
+      { type: "五斗卡", name: "中斗", src: "assets/fate_cards/five_dippers/center_dipper.png" },
+      { type: "五斗卡", name: "西斗", src: "assets/fate_cards/five_dippers/west_dipper.png" },
+      { type: "五斗卡", name: "北斗", src: "assets/fate_cards/five_dippers/north_dipper.png" }
     ];
 
     const RARITIES = [
@@ -2139,29 +2139,29 @@
     }
 
     const LUCK_CARDS = [
-      { name: "天官赐福", reward: 16 },
-      { name: "纳福", reward: 1 },
-      { name: "集福", reward: 2 },
-      { name: "迎福", reward: 3 },
-      { name: "承福", reward: 4 },
-      { name: "守福", reward: 5 },
-      { name: "安福", reward: 6 },
-      { name: "景福", reward: 7 },
-      { name: "祯福", reward: 8 },
-      { name: "嘉福", reward: 9 },
-      { name: "鸿福", reward: 10 },
-      { name: "永福", reward: 11 },
-      { name: "天福", reward: 12 },
-      { name: "福运永昌", reward: 13 },
-      { name: "福寿安康", reward: 14 },
-      { name: "福满乾坤", reward: 15 }
-    ].map((card) => ({ ...card, src: `assets/福缘卡/${card.name}.png` }));
+      { name: "天官赐福", reward: 16, file: "heavenly_official_blessing" },
+      { name: "纳福", reward: 1, file: "na_fu" },
+      { name: "集福", reward: 2, file: "ji_fu" },
+      { name: "迎福", reward: 3, file: "ying_fu" },
+      { name: "承福", reward: 4, file: "cheng_fu" },
+      { name: "守福", reward: 5, file: "shou_fu" },
+      { name: "安福", reward: 6, file: "an_fu" },
+      { name: "景福", reward: 7, file: "jing_fu" },
+      { name: "祯福", reward: 8, file: "zhen_fu" },
+      { name: "嘉福", reward: 9, file: "jia_fu" },
+      { name: "鸿福", reward: 10, file: "hong_fu" },
+      { name: "永福", reward: 11, file: "yong_fu" },
+      { name: "天福", reward: 12, file: "tian_fu" },
+      { name: "福运永昌", reward: 13, file: "fu_yun_yong_chang" },
+      { name: "福寿安康", reward: 14, file: "fu_shou_an_kang" },
+      { name: "福满乾坤", reward: 15, file: "fu_man_qian_kun" }
+    ].map((card) => ({ ...card, src: `assets/luck_cards/${card.file}.png` }));
 
     const CARD_BACKS = {
-      luck: "assets/福缘卡/背面.png",
-      "生肖卡": "assets/机缘卡/十二生肖/背面.png",
-      "节气卡": "assets/机缘卡/二十四节气/背面.png",
-      "五斗卡": "assets/机缘卡/五斗/背面.png"
+      luck: "assets/luck_cards/back.png",
+      "生肖卡": "assets/fate_cards/zodiac/back.png",
+      "节气卡": "assets/fate_cards/solar_terms/back.png",
+      "五斗卡": "assets/fate_cards/five_dippers/back.png"
     };
 
     function cardBackSrc(card) {
@@ -2346,9 +2346,9 @@
     knockAudio.preload = "auto";
 
     const BGM_TRACKS = [
-      "assets/背景音乐/默认.mp3",
-      "assets/背景音乐/古风清音.mp3",
-      "assets/背景音乐/古箫吟风曲.mp3"
+      "assets/bgm/default.mp3",
+      "assets/bgm/ancient_clear_tone.mp3",
+      "assets/bgm/xiao_wind_song.mp3"
     ];
 
     let bgm = null;
