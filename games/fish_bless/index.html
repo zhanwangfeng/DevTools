@@ -883,7 +883,7 @@
       color: #fff;
     }
 
-    .log-btn {
+    .history-btn {
       width: 100%;
       margin-top: 16px;
       padding: 13px;
@@ -1054,7 +1054,7 @@
     .overlay {
       position: absolute;
       inset: 0;
-      z-index: 20;
+      z-index: 29;
       display: grid;
       place-items: center;
       align-content: center;
@@ -1294,6 +1294,42 @@
       display: none;
     }
 
+    .card-luck {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      padding: 3px 9px;
+      border: 1px solid rgba(255, 209, 102, 0.6);
+      border-radius: 999px;
+      background: rgba(10, 14, 32, 0.82);
+      color: #ffd166;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .card-luck[hidden] {
+      display: none;
+    }
+
+    .detail-card .card-luck {
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 22px;
+    }
+
+    .collection-card .card-luck,
+    .draw-card-face .card-luck,
+    .fly-card .card-luck {
+      right: 5px;
+      bottom: 5px;
+      padding: 1px 6px;
+      font-size: 10px;
+    }
+
     .reveal-card .holo,
     .draw-card-face .holo {
       position: absolute;
@@ -1323,7 +1359,8 @@
 
     .detail-card.showing-back .holo,
     .detail-card.showing-back .rarity-badge,
-    .detail-card.showing-back .card-corner {
+    .detail-card.showing-back .card-corner,
+    .detail-card.showing-back .card-luck {
       display: none;
     }
 
@@ -1468,7 +1505,7 @@
       cursor: pointer;
     }
 
-    .log-panel {
+    .history-panel {
       position: absolute;
       inset: 0;
       z-index: 28;
@@ -1482,16 +1519,16 @@
       background-repeat: no-repeat;
     }
 
-    .log-panel[hidden] {
+    .history-panel[hidden] {
       display: none;
     }
 
-    .log-head {
+    .history-head {
       flex: 0 0 auto;
       padding: calc(16px + env(safe-area-inset-top)) 18px 10px;
     }
 
-    .log-head-line {
+    .history-head-line {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -1499,25 +1536,25 @@
       margin-bottom: 10px;
     }
 
-    .log-head h2 {
+    .history-head h2 {
       margin: 0;
       color: #ffd166;
       font-size: 18px;
     }
 
-    .log-sum-total {
+    .history-sum-total {
       color: #d3d8ef;
       font-size: 12px;
       white-space: nowrap;
     }
 
-    .log-sum-total b {
+    .history-sum-total b {
       color: #ffd166;
       font-size: 15px;
       font-variant-numeric: tabular-nums;
     }
 
-    .log-chart {
+    .history-chart {
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -1527,20 +1564,20 @@
       background: rgba(10, 14, 32, 0.66);
     }
 
-    .log-chart-row {
+    .history-chart-row {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .log-chart-label {
+    .history-chart-label {
       flex: 0 0 30px;
       color: var(--rarity-color, #b8bccb);
       font-size: 11px;
       font-weight: 700;
     }
 
-    .log-chart-track {
+    .history-chart-track {
       flex: 1 1 auto;
       height: 6px;
       border-radius: 999px;
@@ -1548,13 +1585,13 @@
       overflow: hidden;
     }
 
-    .log-chart-fill {
+    .history-chart-fill {
       height: 100%;
       border-radius: 999px;
       background: var(--rarity-color, #b8bccb);
     }
 
-    .log-chart-value {
+    .history-chart-value {
       flex: 0 0 28px;
       color: #d3d8ef;
       font-size: 11px;
@@ -1562,7 +1599,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .log-list {
+    .history-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1575,14 +1612,14 @@
       scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
     }
 
-    .log-empty {
+    .history-empty {
       padding: 40px 8px;
       color: #aab1d4;
       font-size: 13px;
       text-align: center;
     }
 
-    .log-item {
+    .history-item {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1597,11 +1634,11 @@
       cursor: pointer;
     }
 
-    .log-item:active {
+    .history-item:active {
       filter: brightness(1.25);
     }
 
-    .log-thumb {
+    .history-thumb {
       flex: 0 0 auto;
       width: 46px;
       height: 60px;
@@ -1610,7 +1647,7 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
-    .log-info {
+    .history-info {
       display: flex;
       flex: 1 1 auto;
       flex-direction: column;
@@ -1618,13 +1655,13 @@
       min-width: 0;
     }
 
-    .log-line {
+    .history-line {
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    .log-name {
+    .history-name {
       flex: 0 1 auto;
       min-width: 0;
       overflow: hidden;
@@ -1635,7 +1672,7 @@
       white-space: nowrap;
     }
 
-    .log-luck {
+    .history-luck {
       flex: 0 0 auto;
       color: #ffd166;
       font-size: 11px;
@@ -1643,7 +1680,7 @@
       white-space: nowrap;
     }
 
-    .log-badge {
+    .history-badge {
       flex: 0 0 auto;
       margin-left: auto;
       padding: 1px 6px;
@@ -1654,19 +1691,19 @@
       font-weight: 700;
     }
 
-    .log-item-meta {
+    .history-item-meta {
       color: #d3d8ef;
       font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
 
-    .log-foot {
+    .history-foot {
       display: flex;
       align-items: flex-end;
       gap: 8px;
     }
 
-    .log-md5 {
+    .history-md5 {
       flex: 1 1 auto;
       min-width: 0;
       color: #8e94b8;
@@ -1675,7 +1712,7 @@
       word-break: break-all;
     }
 
-    .log-time {
+    .history-time {
       flex: 0 0 auto;
       color: #8e94b8;
       font-size: 10px;
@@ -1683,25 +1720,25 @@
       white-space: nowrap;
     }
 
-    .log-item.luck {
+    .history-item.luck {
       --rarity-color: #ffd166;
       border-color: rgba(255, 255, 255, 0.14);
     }
 
-    .log-item.luck .log-name {
+    .history-item.luck .history-name {
       color: #aab1d4;
     }
 
-    @keyframes logItemIn {
+    @keyframes historyItemIn {
       from { opacity: 0; translate: 0 -10px; }
       to { opacity: 1; translate: 0 0; }
     }
 
-    .log-item.log-enter {
-      animation: logItemIn 0.45s ease-out both;
+    .history-item.history-enter {
+      animation: historyItemIn 0.45s ease-out both;
     }
 
-    .log-close {
+    .history-close {
       flex: 0 0 auto;
       margin: 0 18px calc(16px + env(safe-area-inset-bottom));
       padding: 13px;
@@ -1976,7 +2013,7 @@
             <button class="audio-switch" id="sfxSwitch" type="button" role="switch" aria-checked="true" aria-label="音效开关"></button>
           </div>
         </div>
-        <button class="log-btn" id="logBtn" type="button">福缘记录</button>
+        <button class="history-btn" id="historyBtn" type="button">福缘记录</button>
         <button class="reset-btn" id="resetBtn" type="button">清空数据</button>
         <div class="app-version">木鱼福缘 · v1.0</div>
       </section>
@@ -2030,6 +2067,7 @@
             <div class="card-corner" id="cardCorner" hidden>
               <span class="card-corner-value" id="cardCornerValue">0</span>
             </div>
+            <span class="card-luck" id="cardLuck" hidden></span>
             <div class="holo"></div>
           </div>
         </div>
@@ -2058,16 +2096,16 @@
       </div>
     </div>
 
-    <div class="log-panel" id="logPanel" hidden>
-      <div class="log-head">
-        <div class="log-head-line">
-          <h2 id="logTitle">福缘记录 · 0</h2>
-          <div class="log-sum-total">福缘值总数 <b id="logSumTotal">0</b></div>
+    <div class="history-panel" id="historyPanel" hidden>
+      <div class="history-head">
+        <div class="history-head-line">
+          <h2 id="historyTitle">福缘记录 · 0</h2>
+          <div class="history-sum-total">福缘值总数 <b id="historySumTotal">0</b></div>
         </div>
-        <div class="log-chart" id="logChart"></div>
+        <div class="history-chart" id="historyChart"></div>
       </div>
-      <div class="log-list" id="logList"></div>
-      <button class="log-close" id="logClose" type="button">关闭</button>
+      <div class="history-list" id="historyList"></div>
+      <button class="history-close" id="historyClose" type="button">关闭</button>
     </div>
 
     <div class="welcome" id="welcome">
@@ -2090,8 +2128,9 @@
       profile: "我的"
     };
 
-    // 机缘卡：除福缘卡外的所有卡牌，具体类型由各卡片自身的 type 字段定义
-    const FATE_CARDS = [
+    // ver=1.0 机缘卡：除福缘卡外的所有卡牌，具体类型由各卡片自身的 type 字段定义
+    // 每个版本对应一套独立卡池，切勿直接往这里追加卡片（会打乱 ver=1.0 的历史重算）
+    const FATE_CARDS_V1 = [
       { type: "生肖卡", name: "鼠", src: "assets/fate_cards/zodiac/rat.png" },
       { type: "生肖卡", name: "牛", src: "assets/fate_cards/zodiac/ox.png" },
       { type: "生肖卡", name: "虎", src: "assets/fate_cards/zodiac/tiger.png" },
@@ -2135,17 +2174,8 @@
       { type: "五斗卡", name: "北斗", src: "assets/fate_cards/five_dippers/north_dipper.png" }
     ];
 
-    const RARITIES = [
-      { key: "N", weight: 45 },
-      { key: "R", weight: 30 },
-      { key: "SR", weight: 15 },
-      { key: "SSR", weight: 7 },
-      { key: "UR", weight: 2.5 },
-      { key: "SP", weight: 0.5 }
-    ];
-    const RARITY_RANK = Object.fromEntries(RARITIES.map((r, i) => [r.key, i]));
-
-    const ver = "1.0";
+    const RARITIES = ["N", "R", "SR", "SSR", "UR", "SP"];
+    const RARITY_RANK = Object.fromEntries(RARITIES.map((r, i) => [r, i]));
 
     let uuid;
     try {
@@ -2236,7 +2266,8 @@
       return out;
     }
 
-    const LUCK_CARDS = [
+    // ver=1.0 福缘卡：与 FATE_CARDS_V1 一同构成 1.0 版本卡池
+    const LUCK_CARDS_V1 = [
       { name: "天官赐福", reward: 16, file: "heavenly_official_blessing" },
       { name: "纳福", reward: 1, file: "na_fu" },
       { name: "集福", reward: 2, file: "ji_fu" },
@@ -2255,6 +2286,17 @@
       { name: "福满乾坤", reward: 15, file: "fu_man_qian_kun" }
     ].map((card) => ({ ...card, src: `assets/luck_cards/${card.file}.png` }));
 
+    const ver = "1.0";
+
+    // 卡池按版本绑定：每条福缘记录保存自己的 ver，重算时只按该版本的卡池取卡，
+    // 因此新增 ver="2.0" 时只需在 CARD_POOLS 中注册一套新卡池，历史数据不受影响。
+    const CARD_POOLS = {
+      "1.0": { luck: LUCK_CARDS_V1, fate: FATE_CARDS_V1 }
+    };
+    function poolOf(version) {
+      return CARD_POOLS[version] || CARD_POOLS[ver];
+    }
+
     const CARD_BACKS = {
       luck: "assets/luck_cards/back.png",
       "生肖卡": "assets/fate_cards/zodiac/back.png",
@@ -2270,9 +2312,9 @@
       return parseInt(v.slice(-1), 16);
     }
 
-    function makeLuckCard(v) {
+    function makeLuckCard(v, version = ver) {
       const index = luckIndex(v);
-      const def = LUCK_CARDS[index];
+      const def = poolOf(version).luck[index];
       return {
         type: "luck",
         src: def.src,
@@ -2283,32 +2325,39 @@
       };
     }
 
-    function coinAmount(v) {
-      return LUCK_CARDS[luckIndex(v)].reward;
+    function coinAmount(v, version = ver) {
+      return poolOf(version).luck[luckIndex(v)].reward;
     }
 
     const RARITY_MULTIPLIER = { N: 1, R: 2, SR: 4, SSR: 8, UR: 16, SP: 32 };
 
-    function cardLuck(v, rarity) {
-      return coinAmount(v) * (RARITY_MULTIPLIER[rarity] || 1);
+    function cardLuck(v, rarity, version = ver) {
+      return coinAmount(v, version) * (RARITY_MULTIPLIER[rarity] || 1);
     }
 
-    function rollReward(meritValue) {
-      const v = md5(`${uuid}_${ver}_${meritValue}`);
+    function fateCardLuck(card) {
+      if (!card || card.type === "luck" || !card.rarity || !card.roll) return 0;
+      const v = card.roll.v || md5(`${uuid}_${card.roll.ver}_${card.roll.merit}`);
+      return cardLuck(v, card.rarity, card.roll.ver);
+    }
+
+    function rollReward(meritValue, version = ver) {
+      const pool = poolOf(version);
+      const v = md5(`${uuid}_${version}_${meritValue}`);
       let zeros = 0;
       while (zeros < v.length && v[zeros] === "0") zeros++;
       if (zeros === 0) return null;
 
-      const roll = { ver, merit: meritValue, zeros, v, time: Date.now() };
+      const roll = { ver: version, merit: meritValue, zeros, v, time: Date.now() };
       if (zeros === 1) {
-        const card = makeLuckCard(v);
+        const card = makeLuckCard(v, version);
         card.roll = { ...roll };
         return card;
       }
 
-      const rarity = RARITIES[Math.min(zeros - 2, RARITIES.length - 1)].key;
-      const index = parseInt(v.slice(-5, -1), 16) % FATE_CARDS.length;
-      const fate = FATE_CARDS[index];
+      const rarity = RARITIES[Math.min(zeros - 2, RARITIES.length - 1)];
+      const index = parseInt(v.slice(-5, -1), 16) % pool.fate.length;
+      const fate = pool.fate[index];
       const card = {
         type: fate.type,
         src: fate.src,
@@ -2332,13 +2381,13 @@
     const collectionBadge = document.getElementById("collectionBadge");
     const collectionGrid = document.getElementById("collectionGrid");
     const resetBtn = document.getElementById("resetBtn");
-    const logBtn = document.getElementById("logBtn");
-    const logPanel = document.getElementById("logPanel");
-    const logTitle = document.getElementById("logTitle");
-    const logSumTotal = document.getElementById("logSumTotal");
-    const logChart = document.getElementById("logChart");
-    const logList = document.getElementById("logList");
-    const logClose = document.getElementById("logClose");
+    const historyBtn = document.getElementById("historyBtn");
+    const historyPanel = document.getElementById("historyPanel");
+    const historyTitle = document.getElementById("historyTitle");
+    const historySumTotal = document.getElementById("historySumTotal");
+    const historyChart = document.getElementById("historyChart");
+    const historyList = document.getElementById("historyList");
+    const historyClose = document.getElementById("historyClose");
     const overlay = document.getElementById("overlay");
     const revealStage = document.getElementById("revealStage");
     const detailTitle = document.getElementById("detailTitle");
@@ -2346,6 +2395,7 @@
     const cardCorner = document.getElementById("cardCorner");
     const cardRarity = document.getElementById("cardRarity");
     const cardCornerValue = document.getElementById("cardCornerValue");
+    const cardLuckEl = document.getElementById("cardLuck");
     const previewStrip = document.getElementById("previewStrip");
     const close = document.getElementById("close");
     const flipBtn = document.getElementById("flipBtn");
@@ -2381,12 +2431,162 @@
     let luckFieldAnimating = false;
     const MAX_LUCK_POINTS = 100;
     let pendingLuckCoins = 0;
-    let rewardLog = [];
-    let logVisibleCount = 0;
-    const LOG_PAGE_SIZE = 20;
+    let rewardHistory = [];
+    let historyVisibleCount = 0;
+    const HISTORY_PAGE_SIZE = 20;
     let pendingReward = null;
-    let returnToLog = false;
     const flyingParticles = new Set();
+
+    const SAVE_KEY = "fish_bless_save";
+    const SAVE_VERSION = 1;
+    const HISTORY_CHUNK = 200;
+    const historyChunkKey = (i) => `${SAVE_KEY}_history_${i}`;
+    let savedHistoryCount = 0;
+    let savedMetaSig = "";
+    let historyIndexByMerit = new Map();
+    let historyIndexBuiltFor = -1;
+
+    // 存盘：主档只存账号、当前数值、索引列表、开关与日志条数；
+    // 福缘记录只追加、历史条目不变，按块差量写入，每次仅写新增条目所在块。
+    // totalMerit、packsOpened、totalCoinsEarned、totalDrawn 等均可由这些数据推导。
+    function saveState() {
+      try {
+        if (rewardHistory.length !== savedHistoryCount) {
+          if (rewardHistory.length > savedHistoryCount) {
+            const firstChunk = Math.floor(savedHistoryCount / HISTORY_CHUNK);
+            const lastChunk = Math.floor((rewardHistory.length - 1) / HISTORY_CHUNK);
+            for (let c = firstChunk; c <= lastChunk; c++) {
+              let part = [];
+              if (c * HISTORY_CHUNK < savedHistoryCount) {
+                try { part = JSON.parse(localStorage.getItem(historyChunkKey(c)) || "[]"); } catch (e) { part = []; }
+              }
+              const start = Math.max(savedHistoryCount, c * HISTORY_CHUNK);
+              const end = Math.min(rewardHistory.length, (c + 1) * HISTORY_CHUNK);
+              for (let i = start; i < end; i++) {
+                const card = rewardHistory[i];
+                part[i - c * HISTORY_CHUNK] = {
+                  ver: card.roll.ver,
+                  merit: card.roll.merit,
+                  time: card.roll.time
+                };
+              }
+              localStorage.setItem(historyChunkKey(c), JSON.stringify(part));
+            }
+          } else {
+            const keepChunks = Math.ceil(rewardHistory.length / HISTORY_CHUNK);
+            const oldChunks = Math.ceil(savedHistoryCount / HISTORY_CHUNK);
+            for (let c = keepChunks; c < oldChunks; c++) localStorage.removeItem(historyChunkKey(c));
+          }
+          savedHistoryCount = rewardHistory.length;
+        }
+
+        if (historyIndexBuiltFor < 0 || historyIndexBuiltFor > rewardHistory.length) {
+          historyIndexByMerit = new Map();
+          historyIndexBuiltFor = 0;
+        }
+        for (let i = historyIndexBuiltFor; i < rewardHistory.length; i++) {
+          historyIndexByMerit.set(rewardHistory[i].roll.merit, i);
+        }
+        historyIndexBuiltFor = rewardHistory.length;
+        const indexOf = (card) => (card && card.roll ? historyIndexByMerit.get(card.roll.merit) : undefined);
+        const data = {
+          v: SAVE_VERSION,
+          account: uuid,
+          merit,
+          coins,
+          pendingLuckCoins,
+          drawPile: drawPile.map(indexOf).filter((i) => i !== undefined),
+          collection: collection
+            .map((card) => {
+              const index = indexOf(card);
+              return index === undefined
+                ? null
+                : { index, viewed: viewedCards.has(viewedKey(card)) };
+            })
+            .filter(Boolean),
+          historyCount: rewardHistory.length,
+          bgm: bgmEnabled,
+          sfx: sfxEnabled
+        };
+        const meta = JSON.stringify(data);
+        if (meta === savedMetaSig) return;
+        localStorage.setItem(SAVE_KEY, meta);
+        savedMetaSig = meta;
+      } catch (e) {}
+    }
+
+    function loadState() {
+      let data;
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        data = raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        data = null;
+      }
+      if (!data || data.v !== SAVE_VERSION || typeof data.account !== "string") return false;
+
+      uuid = data.account;
+      merit = Math.max(0, Number(data.merit) || 0);
+      totalMerit = merit;
+      let entries = [];
+      if (Array.isArray(data.rewardHistory)) {
+        entries = data.rewardHistory;
+      } else {
+        const historyCount = Math.max(0, Number(data.historyCount) || 0);
+        const chunks = Math.ceil(historyCount / HISTORY_CHUNK);
+        for (let c = 0; c < chunks; c++) {
+          let part;
+          try { part = JSON.parse(localStorage.getItem(historyChunkKey(c)) || "[]"); } catch (e) { part = []; }
+          if (!Array.isArray(part)) continue;
+          entries.push(...part.slice(0, Math.max(0, historyCount - c * HISTORY_CHUNK)));
+        }
+      }
+      rewardHistory = entries.map((entry) => {
+        if (!entry) return null;
+        const card = rollReward(entry.merit, entry.ver);
+        if (card) card.roll.time = entry.time || 0;
+        return card;
+      }).filter(Boolean);
+      savedHistoryCount = rewardHistory.length;
+      historyIndexBuiltFor = -1;
+      packsOpened = rewardHistory.length;
+
+      const resolve = (i) => (Number.isInteger(i) ? rewardHistory[i] : null);
+      drawPile = (Array.isArray(data.drawPile) ? data.drawPile : []).map(resolve).filter(Boolean);
+      collection = [];
+      cardSeq = 0;
+      const viewedNames = new Set();
+      (Array.isArray(data.collection) ? data.collection : []).forEach((entry) => {
+        const card = resolve(entry && entry.index);
+        if (!card) return;
+        if (entry.viewed) viewedNames.add(card.name);
+        const owned = collection.find((item) => item.name === card.name);
+        if (card.type === "luck") {
+          if (!owned) collection.push({ ...card, id: ++cardSeq, count: 1 });
+          else owned.count = (owned.count || 1) + 1;
+        } else if (!owned) {
+          collection.push({ ...card, id: ++cardSeq });
+        } else if (card.rarity && RARITY_RANK[card.rarity] > RARITY_RANK[owned.rarity]) {
+          owned.rarity = card.rarity;
+        }
+      });
+      viewedCards.clear();
+      collection.forEach((item) => {
+        if (viewedNames.has(item.name)) viewedCards.add(viewedKey(item));
+      });
+
+      coins = Math.max(0, Number(data.coins) || 0);
+      pendingLuckCoins = Math.max(0, Number(data.pendingLuckCoins) || 0);
+      totalCoinsEarned = rewardHistory.reduce((sum, card) => {
+        const v = card.roll.v;
+        return sum + (card.type === "luck" ? coinAmount(v, card.roll.ver) : cardLuck(v, card.rarity, card.roll.ver));
+      }, 0);
+      totalDrawn = rewardHistory.length - drawPile.length;
+      selectedCardIndex = 0;
+      bgmEnabled = data.bgm !== false;
+      sfxEnabled = data.sfx !== false;
+      return true;
+    }
 
     function put(attr, value) {
       document.querySelectorAll(`[data-${attr}]`).forEach((el) => {
@@ -2402,7 +2602,8 @@
       put("total-drawn", totalDrawn);
       put("packs-opened", packsOpened);
       put("collection-count", collection.length);
-      put("collection-total", LUCK_CARDS.length + FATE_CARDS.length);
+      const pool = poolOf(ver);
+      put("collection-total", pool.luck.length + pool.fate.length);
       document.querySelectorAll(".info-trigger").forEach((el) => {
         el.dataset.tip = el.dataset.info === "merit"
           ? `当前功德 ${merit}\n累计功德 ${totalMerit}\n福缘次数 ${packsOpened}\n点击查看功德详情`
@@ -2531,8 +2732,8 @@
       render();
       const card = rollReward(merit);
       if (card) {
-        rewardLog.push(card);
-        refreshLog(card);
+        rewardHistory.push(card);
+        refreshHistory(card);
         packsOpened += 1;
         render();
         if (card.type === "luck") {
@@ -2642,6 +2843,9 @@
       detailCard.className = "reveal-card detail-card" + (isBack ? "" : (isLuck ? " luck-card" : " rarity-" + rarity));
       cardCorner.hidden = !isLuck || isBack;
       cardCornerValue.textContent = isLuck && !isBack ? "+" + data.coins : "";
+      const luck = isLuck || isBack ? 0 : fateCardLuck(data);
+      cardLuckEl.hidden = !luck;
+      cardLuckEl.textContent = luck ? "+" + luck : "";
       detailCard.hidden = false;
       resetCard(detailCard);
       detailCard.style.animation = "none";
@@ -2680,11 +2884,12 @@
 
     function renderCollection() {
       collectionGrid.replaceChildren();
+      const pool = poolOf(ver);
       [
-        { title: "福缘卡赐福", items: LUCK_CARDS, isLuck: true, back: CARD_BACKS.luck },
-        { title: "十二生肖", items: FATE_CARDS.filter((card) => card.type === "生肖卡"), isLuck: false, back: CARD_BACKS["生肖卡"] },
-        { title: "二十四节气", items: FATE_CARDS.filter((card) => card.type === "节气卡"), isLuck: false, back: CARD_BACKS["节气卡"] },
-        { title: "五斗", items: FATE_CARDS.filter((card) => card.type === "五斗卡"), isLuck: false, back: CARD_BACKS["五斗卡"] }
+        { title: "福缘卡赐福", items: pool.luck, isLuck: true, back: CARD_BACKS.luck },
+        { title: "十二生肖", items: pool.fate.filter((card) => card.type === "生肖卡"), isLuck: false, back: CARD_BACKS["生肖卡"] },
+        { title: "二十四节气", items: pool.fate.filter((card) => card.type === "节气卡"), isLuck: false, back: CARD_BACKS["节气卡"] },
+        { title: "五斗", items: pool.fate.filter((card) => card.type === "五斗卡"), isLuck: false, back: CARD_BACKS["五斗卡"] }
       ].forEach((group) => {
         const section = document.createElement("div");
         section.className = "collection-category";
@@ -2733,6 +2938,13 @@
               const rarity = owned.rarity || "N";
               badge.className = `rarity-badge codex rarity-${rarity}`;
               badge.textContent = rarity;
+              const luck = fateCardLuck(owned);
+              if (luck) {
+                const luckEl = document.createElement("span");
+                luckEl.className = "card-luck";
+                luckEl.textContent = "+" + luck;
+                cardEl.appendChild(luckEl);
+              }
             }
             cardEl.appendChild(badge);
             if (!viewedCards.has(viewedKey(owned))) {
@@ -2849,6 +3061,13 @@
         badge.className = `rarity-badge draw rarity-${card.rarity}`;
         badge.textContent = card.rarity;
         el.appendChild(badge);
+        const luck = fateCardLuck(card);
+        if (luck) {
+          const luckEl = document.createElement("span");
+          luckEl.className = "card-luck";
+          luckEl.textContent = "+" + luck;
+          el.appendChild(luckEl);
+        }
       }
       el.style.left = fromRect.left + "px";
       el.style.top = fromRect.top + "px";
@@ -2909,7 +3128,7 @@
       const to = elementCenter(target);
       const rarity = card.rarity || "N";
       const roll = card.roll;
-      const luck = roll ? cardLuck(md5(`${uuid}_${roll.ver}_${roll.merit}`), rarity) : 0;
+      const luck = roll ? cardLuck(md5(`${uuid}_${roll.ver}_${roll.merit}`), rarity, roll.ver) : 0;
 
       flyCard(card, fromRect, to, () => {
         const owned = collection.find((item) => item.name === card.name);
@@ -3001,7 +3220,6 @@
       luckFieldAnimating = true;
       const to = elementCenter(target);
       const total = pendingLuckCoins;
-      pendingLuckCoins = 0;
       let awarded = 0;
       const amounts = points.map((_, i) => {
         const amount = i === points.length - 1
@@ -3024,7 +3242,9 @@
         flyParticle(from, to, "#ffd166", () => {
           coins += amounts[i];
           totalCoinsEarned += amounts[i];
+          pendingLuckCoins = Math.max(0, pendingLuckCoins - amounts[i]);
           render();
+          updateLuckHint();
           pulse(target);
           point.remove();
           remaining -= 1;
@@ -3076,6 +3296,13 @@
           badge.className = `rarity-badge draw rarity-${card.rarity}`;
           badge.textContent = card.rarity;
           face.appendChild(badge);
+          const luck = fateCardLuck(card);
+          if (luck) {
+            const luckEl = document.createElement("span");
+            luckEl.className = "card-luck";
+            luckEl.textContent = "+" + luck;
+            face.appendChild(luckEl);
+          }
         }
         const holo = document.createElement("div");
         holo.className = "holo";
@@ -3203,13 +3430,14 @@
       const version = roll ? roll.ver : ver;
       const meritAtRoll = roll ? roll.merit : merit;
       const v = roll && roll.v ? roll.v : md5(`${uuid}_${version}_${meritAtRoll}`);
+      const pool = poolOf(version);
       let zeros = 0;
       while (zeros < v.length && v[zeros] === "0") zeros++;
 
       const leadChars = v.slice(0, zeros);
       const indexChars = v.slice(-5, -1);
       const lastChar = v[v.length - 1];
-      const lastValue = coinAmount(v);
+      const lastValue = coinAmount(v, version);
       const lastDisplay = lastChar === "0" ? `${lastChar}(${lastValue})` : lastChar;
       const md5Body = zeros === 1
         ? `<span class="md5-unused">${v.slice(zeros, -1)}</span>`
@@ -3218,13 +3446,13 @@
 
       let rewardLines = "";
       if (zeros === 1) {
-        const luckDef = LUCK_CARDS[luckIndex(v)];
+        const luckDef = pool.luck[luckIndex(v)];
         rewardLines = `<p>奖励：<span class="md5-lead">福缘卡</span></p><p>福缘卡：${luckDef.name}</p><p>数量：<span class="md5-tail1">${lastDisplay}</span> = ${lastValue}</p>`;
       } else if (zeros >= 2) {
-        const index = parseInt(indexChars, 16) % FATE_CARDS.length;
-        const rarity = RARITIES[Math.min(zeros - 2, RARITIES.length - 1)].key;
-        const luck = cardLuck(v, rarity);
-        rewardLines = `<p>奖励：<span class="md5-lead">机缘卡</span></p><p>稀有度：${rarity}</p><p>索引：<span class="md5-tail4">${indexChars}</span> % ${FATE_CARDS.length} = ${index}</p><p>卡牌：${FATE_CARDS[index].name}</p><p>福缘值：<span class="md5-tail1">${lastDisplay}</span> × ${RARITY_MULTIPLIER[rarity]} = ${luck}</p>`;
+        const index = parseInt(indexChars, 16) % pool.fate.length;
+        const rarity = RARITIES[Math.min(zeros - 2, RARITIES.length - 1)];
+        const luck = cardLuck(v, rarity, version);
+        rewardLines = `<p>奖励：<span class="md5-lead">机缘卡</span></p><p>稀有度：${rarity}</p><p>索引：<span class="md5-tail4">${indexChars}</span> % ${pool.fate.length} = ${index}</p><p>卡牌：${pool.fate[index].name}</p><p>福缘值：<span class="md5-tail1">${lastDisplay}</span> × ${RARITY_MULTIPLIER[rarity]} = ${luck}</p>`;
       } else {
         rewardLines = "<p>奖励：无</p>";
       }
@@ -3334,26 +3562,26 @@
       algoPanel.hidden = true;
     });
 
-    function formatLogTime(time) {
+    function formatHistoryTime(time) {
       if (!time) return "—";
       const d = new Date(time);
       const p = (n) => String(n).padStart(2, "0");
       return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
     }
 
-    let logLuckValues = [];
-    let logView = [];
+    let historyLuckValues = [];
+    let historyView = [];
 
-    function buildLogView() {
-      logView = rewardLog.slice().reverse();
+    function buildHistoryView() {
+      historyView = rewardHistory.slice().reverse();
     }
 
-    function appendLogItems(highlightCard) {
-      if (logVisibleCount >= logView.length) return;
-      const end = Math.min(logVisibleCount + LOG_PAGE_SIZE, logView.length);
+    function appendHistoryItems(highlightCard) {
+      if (historyVisibleCount >= historyView.length) return;
+      const end = Math.min(historyVisibleCount + HISTORY_PAGE_SIZE, historyView.length);
       const fragment = document.createDocumentFragment();
-      for (let i = logVisibleCount; i < end; i++) {
-        const card = logView[i];
+      for (let i = historyVisibleCount; i < end; i++) {
+        const card = historyView[i];
         const roll = card.roll || {};
         const isLuck = card.type === "luck";
         const rarity = card.rarity;
@@ -3361,159 +3589,157 @@
 
         const item = document.createElement("button");
         item.type = "button";
-        item.className = "log-item" + (isLuck || !rarity ? " luck" : " rarity-" + rarity);
-        if (highlightCard && !logPanel.hidden && card === highlightCard) {
-          item.classList.add("log-enter");
+        item.className = "history-item" + (isLuck || !rarity ? " luck" : " rarity-" + rarity);
+        if (highlightCard && !historyPanel.hidden && card === highlightCard) {
+          item.classList.add("history-enter");
         }
 
         const img = document.createElement("img");
-        img.className = "log-thumb";
+        img.className = "history-thumb";
         img.src = card.src;
         img.alt = "";
         img.loading = "lazy";
 
         const info = document.createElement("div");
-        info.className = "log-info";
+        info.className = "history-info";
 
         const line = document.createElement("div");
-        line.className = "log-line";
+        line.className = "history-line";
         const name = document.createElement("span");
-        name.className = "log-name";
+        name.className = "history-name";
         name.textContent = card.name || (isLuck ? "福缘卡" : "卡牌");
         const badge = document.createElement("span");
-        badge.className = "log-badge";
+        badge.className = "history-badge";
         badge.textContent = isLuck ? "福" : (rarity || "运");
         const luckLabel = document.createElement("span");
-        luckLabel.className = "log-luck";
-        luckLabel.textContent = `福缘值 +${logLuckValues[i] || 0}`;
+        luckLabel.className = "history-luck";
+        luckLabel.textContent = `福缘值 +${historyLuckValues[i] || 0}`;
         line.append(name, luckLabel, badge);
 
         const meta = document.createElement("div");
-        meta.className = "log-item-meta";
-        meta.textContent = `功德 ${roll.merit} (#${rewardLog.length - i})`;
+        meta.className = "history-item-meta";
+        meta.textContent = `功德 ${roll.merit} (#${rewardHistory.length - i})`;
 
         const foot = document.createElement("div");
-        foot.className = "log-foot";
+        foot.className = "history-foot";
         const md5 = document.createElement("span");
-        md5.className = "log-md5";
+        md5.className = "history-md5";
         md5.textContent = v ? `MD5 ${v}` : "";
         const time = document.createElement("span");
-        time.className = "log-time";
-        time.textContent = formatLogTime(roll.time);
+        time.className = "history-time";
+        time.textContent = formatHistoryTime(roll.time);
         foot.append(md5, time);
 
         info.append(line, meta, foot);
         item.append(img, info);
         item.addEventListener("click", () => {
-          returnToLog = true;
-          logPanel.hidden = true;
           openOverlay([card], "collection");
         });
         fragment.appendChild(item);
       }
-      logList.appendChild(fragment);
-      logVisibleCount = end;
+      historyList.appendChild(fragment);
+      historyVisibleCount = end;
     }
 
-    function renderLogSummary() {
-      logTitle.textContent = `福缘记录 · ${rewardLog.length}`;
-      logChart.replaceChildren();
-      const counts = Object.fromEntries(RARITIES.map((r) => [r.key, 0]));
-      logLuckValues = logView.map((card) => {
+    function renderHistorySummary() {
+      historyTitle.textContent = `福缘记录 · ${rewardHistory.length}`;
+      historyChart.replaceChildren();
+      const counts = Object.fromEntries(RARITIES.map((r) => [r, 0]));
+      historyLuckValues = historyView.map((card) => {
         const isLuck = card.type === "luck";
         const rarity = card.rarity;
         if (!isLuck && rarity) counts[rarity] = (counts[rarity] || 0) + 1;
         const v = card.roll && card.roll.v;
-        return isLuck ? card.coins : (v && rarity ? cardLuck(v, rarity) : 0);
+        return isLuck ? card.coins : (v && rarity ? cardLuck(v, rarity, card.roll && card.roll.ver) : 0);
       });
-      logSumTotal.textContent = logLuckValues.reduce((sum, value) => sum + value, 0);
+      historySumTotal.textContent = historyLuckValues.reduce((sum, value) => sum + value, 0);
 
       const maxCount = Math.max(1, ...Object.values(counts));
       RARITIES.forEach((r) => {
         const row = document.createElement("div");
-        row.className = "log-chart-row rarity-" + r.key;
+        row.className = "history-chart-row rarity-" + r;
         const label = document.createElement("span");
-        label.className = "log-chart-label";
-        label.textContent = r.key;
+        label.className = "history-chart-label";
+        label.textContent = r;
         const track = document.createElement("div");
-        track.className = "log-chart-track";
+        track.className = "history-chart-track";
         const fill = document.createElement("div");
-        fill.className = "log-chart-fill";
-        fill.style.width = (counts[r.key] / maxCount * 100).toFixed(1) + "%";
+        fill.className = "history-chart-fill";
+        fill.style.width = (counts[r] / maxCount * 100).toFixed(1) + "%";
         track.appendChild(fill);
         const value = document.createElement("span");
-        value.className = "log-chart-value";
-        value.textContent = counts[r.key];
+        value.className = "history-chart-value";
+        value.textContent = counts[r];
         row.append(label, track, value);
-        logChart.appendChild(row);
+        historyChart.appendChild(row);
       });
     }
 
-    function fillLogViewport() {
+    function fillHistoryViewport() {
       let guard = 0;
       while (
-        logVisibleCount < logView.length &&
-        logList.scrollHeight <= logList.clientHeight + 40 &&
+        historyVisibleCount < historyView.length &&
+        historyList.scrollHeight <= historyList.clientHeight + 40 &&
         guard++ < 20
       ) {
-        appendLogItems();
+        appendHistoryItems();
       }
     }
 
-    function renderLog() {
-      buildLogView();
-      renderLogSummary();
-      logVisibleCount = 0;
-      logList.replaceChildren();
-      if (!logView.length) {
+    function renderHistory() {
+      buildHistoryView();
+      renderHistorySummary();
+      historyVisibleCount = 0;
+      historyList.replaceChildren();
+      if (!historyView.length) {
         const empty = document.createElement("div");
-        empty.className = "log-empty";
+        empty.className = "history-empty";
         empty.textContent = "暂无福缘记录";
-        logList.appendChild(empty);
+        historyList.appendChild(empty);
         return;
       }
-      appendLogItems();
+      appendHistoryItems();
     }
 
-    function refreshLog(newCard) {
-      if (logPanel.hidden) return;
-      const scrollTop = logList.scrollTop;
-      const visible = Math.max(logVisibleCount, LOG_PAGE_SIZE);
-      buildLogView();
-      renderLogSummary();
-      logVisibleCount = 0;
-      logList.replaceChildren();
-      if (!logView.length) {
+    function refreshHistory(newCard) {
+      if (historyPanel.hidden) return;
+      const scrollTop = historyList.scrollTop;
+      const visible = Math.max(historyVisibleCount, HISTORY_PAGE_SIZE);
+      buildHistoryView();
+      renderHistorySummary();
+      historyVisibleCount = 0;
+      historyList.replaceChildren();
+      if (!historyView.length) {
         const empty = document.createElement("div");
-        empty.className = "log-empty";
+        empty.className = "history-empty";
         empty.textContent = "暂无福缘记录";
-        logList.appendChild(empty);
+        historyList.appendChild(empty);
         return;
       }
-      while (logVisibleCount < visible) {
-        const previous = logVisibleCount;
-        appendLogItems(newCard);
-        if (logVisibleCount === previous) break;
+      while (historyVisibleCount < visible) {
+        const previous = historyVisibleCount;
+        appendHistoryItems(newCard);
+        if (historyVisibleCount === previous) break;
       }
-      logList.scrollTop = scrollTop;
+      historyList.scrollTop = scrollTop;
     }
 
-    logList.addEventListener("scroll", () => {
-      if (logVisibleCount >= logView.length) return;
-      if (logList.scrollTop + logList.clientHeight >= logList.scrollHeight - 80) {
-        appendLogItems();
+    historyList.addEventListener("scroll", () => {
+      if (historyVisibleCount >= historyView.length) return;
+      if (historyList.scrollTop + historyList.clientHeight >= historyList.scrollHeight - 80) {
+        appendHistoryItems();
       }
     });
 
-    logBtn.addEventListener("click", () => {
-      renderLog();
+    historyBtn.addEventListener("click", () => {
+      renderHistory();
       algoPanel.hidden = true;
-      logPanel.hidden = false;
-      logList.scrollTop = 0;
-      fillLogViewport();
+      historyPanel.hidden = false;
+      historyList.scrollTop = 0;
+      fillHistoryViewport();
     });
-    logClose.addEventListener("click", () => {
-      logPanel.hidden = true;
+    historyClose.addEventListener("click", () => {
+      historyPanel.hidden = true;
     });
 
     close.addEventListener("click", closeOverlay);
@@ -3530,10 +3756,6 @@
       overlay.hidden = true;
       overlay.classList.remove("draw-overlay");
       resetCard(detailCard);
-      if (returnToLog) {
-        returnToLog = false;
-        logPanel.hidden = false;
-      }
       if (card) flyReward(card, fromRect);
     }
 
@@ -3567,9 +3789,11 @@
       collection = [];
       viewedCards.clear();
       cardSeq = 0;
-      rewardLog = [];
-      returnToLog = false;
-      logPanel.hidden = true;
+      rewardHistory = [];
+      historyIndexBuiltFor = -1;
+      // 清空后立刻同步差量基准，避免下次定时存盘把旧块当成新记录
+      saveState();
+      historyPanel.hidden = true;
       algoPanel.hidden = true;
       infoPanel.hidden = true;
       closeOverlay();
@@ -3612,10 +3836,17 @@
       fitDetailCard();
     });
     document.querySelector(".app-version").textContent = `木鱼福缘 · v${ver}`;
+    loadState();
     render();
     renderCollection();
     renderDrawPile();
+    updateLuckHint();
+    updateDrawBadge();
+    if (pendingLuckCoins > 0) fillLuckPoints();
     applyAudioSettings();
+    // 固定每秒存盘一次：快速点击只改内存，差量写入由 saveState 按 savedHistoryCount 统一处理
+    setInterval(saveState, 1000);
+    window.addEventListener("pagehide", saveState);
   </script>
 </body>
 </html>
