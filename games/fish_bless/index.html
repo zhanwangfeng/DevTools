@@ -970,6 +970,46 @@
       transform: translateX(20px);
     }
 
+    .qr-share {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .qr-share img {
+      flex: 0 0 auto;
+      width: 84px;
+      height: 84px;
+      padding: 4px;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .qr-share-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .qr-share-text b {
+      font-size: 14px;
+      color: #eef1ff;
+    }
+
+    .qr-share-text span {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #aab1d4;
+      word-break: break-all;
+    }
+
     .app-version {
       margin-top: 16px;
       font-size: 11px;
@@ -2011,6 +2051,13 @@
               <span>敲击音效</span>
             </div>
             <button class="audio-switch" id="sfxSwitch" type="button" role="switch" aria-checked="true" aria-label="音效开关"></button>
+          </div>
+        </div>
+        <div class="qr-share">
+          <img src="assets/qr_share.png" alt="扫码分享">
+          <div class="qr-share-text">
+            <b>扫码分享给朋友</b>
+            <span>https://codejson.cn/games/fish_bless/</span>
           </div>
         </div>
         <button class="history-btn" id="historyBtn" type="button">福缘记录</button>
