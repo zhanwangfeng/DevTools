@@ -187,12 +187,13 @@
     style.id = "ctc-modal-style";
     style.textContent = `
 .ctc-stage { position: relative; }
+.ctc-canvas { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; touch-action: manipulation; }
 .ctc-modal {
-  position: absolute; inset: 0; display: none;
-  align-items: center; justify-content: center;
-  background: rgba(230, 238, 250, 0.55);
-  backdrop-filter: blur(2px);
-  z-index: 20;
+  position: fixed; inset: 0; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(74, 91, 125, 0.32);
+  backdrop-filter: blur(3px);
+  z-index: 90;
 }
 .ctc-modal.show { display: flex; }
 .ctc-modal-card {
@@ -200,9 +201,9 @@
   background: #fdfdfe;
   border: 1px solid #dbe4f5;
   border-radius: 20px;
-  padding: 28px 40px 26px;
+  padding: 26px 28px 24px;
   box-shadow: 0 12px 32px rgba(100, 130, 190, 0.18);
-  min-width: 260px;
+  width: min(340px, 100%);
 }
 .ctc-modal-title {
   font-size: 24px; font-weight: 700; color: #4a5b7d; letter-spacing: 1px;
@@ -216,10 +217,10 @@
 }
 .ctc-modal-score b { font-size: 22px; color: #2fa877; }
 .ctc-modal-score .ctc-rating { display: block; font-size: 13px; font-weight: 600; color: #8a97b0; }
-.ctc-modal-actions { display: flex; gap: 12px; margin-top: 6px; }
+.ctc-modal-actions { display: flex; gap: 10px; margin-top: 6px; width: 100%; }
 .ctc-modal-btn {
-  padding: 9px 28px;
-  font-size: 15px; font-weight: 600; color: #4a5b7d;
+  flex: 1; min-width: 0; padding: 9px 14px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; color: #4a5b7d;
   background: #e3ebf9; border: 1px solid transparent; border-radius: 999px;
   cursor: pointer; transition: background 0.15s, transform 0.1s;
 }
