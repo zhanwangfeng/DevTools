@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://codejson.cn/games/</loc>
-    <lastmod>2026-08-15</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -159,6 +159,12 @@
   <url>
     <loc>https://codejson.cn/games/fish_bless/</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://codejson.cn/games/catch_cat/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

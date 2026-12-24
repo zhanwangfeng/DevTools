@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>围住小猫（Catch The Cat） - codejson.cn</title>
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?97abb4f3251f4cef59d6f3b8d246473c";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2924816368457956"
+  crossorigin="anonymous">
+</script>
+<style>
+  :root{
+    --bg:#f3f6fd;
+    --panel:#ffffff;
+    --line:#dbe4f5;
+    --ink:#4a5b7d;
+    --muted:#8a97b0;
+    --accent:#94b0e8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; padding:56px 16px 32px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(180deg,#eef3fc,#f8faff);
+    color:var(--ink);
+  }
+  h1{font-size:22px; font-weight:600; margin:0; letter-spacing:1px}
+  .sub{font-size:13px; color:var(--muted); margin:0; text-align:center; line-height:1.6}
+
+  .panel{
+    width:min(92vw,540px); padding:20px;
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    box-shadow:0 12px 32px rgba(100,130,190,.14);
+  }
+  #catch-the-cat{width:100%; display:flex; justify-content:center}
+  .ctc{width:100%; display:flex; flex-direction:column; align-items:center}
+  .ctc-stage{width:100%; display:flex; justify-content:center}
+  .ctc-canvas{display:block; cursor:pointer; border-radius:14px}
+
+  .nav-back{
+    position:fixed; top:14px; left:14px; z-index:20;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; color:var(--ink); text-decoration:none;
+    font-size:13px; cursor:pointer; transition:border-color .15s, transform .12s;
+  }
+  .nav-back:hover{border-color:var(--accent); transform:translateY(-1px)}
+
+  /* Google 广告位 */
+  .ad-container{margin-top:24px; width:100%; display:flex; justify-content:center; z-index:10; position:relative; min-height:90px;}
+  .ad-container ins{display:block; width:728px; max-width:100%; min-height:90px;}
+  .ad-sidebar{position:fixed; top:50%; transform:translateY(-50%); width:160px; height:600px; z-index:5;}
+  .ad-sidebar.ad-left{ left:calc((100vw - 960px) / 2 - 170px); }
+  .ad-sidebar.ad-right{ right:calc((100vw - 960px) / 2 - 170px); }
+  @media (max-width: 1280px){ .ad-sidebar{ display:none; } }
+</style>
+</head>
+<body>
+  <a href="../index.html" class="nav-back">← 返回</a>
+  <h1>围住小猫</h1>
+  <p class="sub">点击圆点放置障碍，堵住小猫通往边界的所有路线就赢了；点小猫可重置</p>
+
+  <div class="panel">
+    <div id="catch-the-cat"></div>
+  </div>
+
+  <div class="ad-container">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="1214720725"
+         data-ad-format="horizontal"
+         data-full-width-responsive="true"></ins>
+  </div>
+  <div class="ad-sidebar ad-left">
+    <ins class="adsbygoogle"
+         style="display:block;width:160px;height:600px"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="1762299452"
+         data-ad-format="vertical"
+         data-full-width-responsive="false"></ins>
+  </div>
+  <div class="ad-sidebar ad-right">
+    <ins class="adsbygoogle"
+         style="display:block;width:160px;height:600px"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="7345798624"
+         data-ad-format="vertical"
+         data-full-width-responsive="false"></ins>
+  </div>
+
+<script src="catch-the-cat.js"></script>
+<script>
+/* 初始化 Google 广告位（与其他游戏同账号同广告位） */
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+</script>
+</body>
+</html>
