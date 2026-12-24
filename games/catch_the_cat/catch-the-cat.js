@@ -357,7 +357,7 @@
 
   function buildReportCanvas(d) {
     const F = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
-    const H = 940;
+    const H = 900;
     const c = document.createElement("canvas");
     c.width = REPORT_W;
     c.height = H;
@@ -391,24 +391,25 @@
     g.strokeStyle = "#dbe4f5";
     g.lineWidth = 1.5;
     g.stroke();
-    const metrics = [[d.scoreInfo.score, "本局得分"], [d.scoreInfo.free, "围住格数"], [d.moves, "落子数"]];
-    metrics.forEach(([val, label], i) => {
-      const cx = 44 + (REPORT_W - 88) * (i + 0.5) / 3;
+    const metrics = [
+      [d.scoreInfo.rating, "评级", 22],
+      [d.scoreInfo.score, "本局得分", 32],
+      [d.scoreInfo.free, "围住格数", 32],
+      [d.moves, "落子数", 32]
+    ];
+    metrics.forEach(([val, label, size], i) => {
+      const cx = 44 + (REPORT_W - 88) * (i + 0.5) / 4;
       g.textAlign = "center";
-      g.fillStyle = i === 0 ? "#2fa877" : "#4a5b7d";
-      g.font = `800 32px ${F}`;
+      g.fillStyle = i < 2 ? "#2fa877" : "#4a5b7d";
+      g.font = `800 ${size}px ${F}`;
       g.fillText(String(val), cx, 134);
       g.fillStyle = "#8a97b0";
       g.font = `400 13px ${F}`;
       g.fillText(label, cx, 166);
     });
-    g.textAlign = "center";
-    g.fillStyle = "#2fa877";
-    g.font = `600 15px ${F}`;
-    g.fillText(d.scoreInfo.rating + " · 围得越紧分数越高", REPORT_W / 2, 232);
 
     // 终局棋盘快照
-    const boardTop = 258;
+    const boardTop = 216;
     reportRoundRect(g, 44, boardTop, REPORT_W - 88, 480, 18);
     g.fillStyle = "#ffffff";
     g.fill();
