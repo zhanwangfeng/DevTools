@@ -55,6 +55,13 @@
   }
   .nav-back:hover{border-color:var(--accent); transform:translateY(-1px)}
 
+  .version{
+    position:fixed; top:14px; right:14px; z-index:20;
+    padding:7px 12px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; color:var(--muted); font-size:12px;
+    letter-spacing:.5px; pointer-events:none; user-select:none;
+  }
+
   /* Google 广告位 */
   .ad-container{margin-top:24px; width:100%; display:flex; justify-content:center; z-index:10; position:relative; min-height:90px;}
   .ad-container ins{display:block; width:728px; max-width:100%; min-height:90px;}
@@ -66,6 +73,7 @@
 </head>
 <body>
   <a href="../index.html" class="nav-back">← 返回</a>
+  <div class="version">v1.0</div>
   <h1>围住小猫</h1>
   <p class="sub">点击圆点放置障碍，堵住小猫通往边界的所有路线就赢了；点小猫可重置</p>
 
@@ -98,7 +106,7 @@
          data-full-width-responsive="false"></ins>
   </div>
 
-<script src="catch-the-cat.js"></script>
+<script src="catch-the-cat.js?v=1.0"></script>
 <script>
 /* 初始化 Google 广告位（与其他游戏同账号同广告位） */
 try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
