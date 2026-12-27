@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{UP_NAME}} · 知识问答 - {{SITE_NAME}}</title>
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?97abb4f3251f4cef59d6f3b8d246473c";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2924816368457956"
+  crossorigin="anonymous">
+</script>
+<link rel="stylesheet" href="css/style.css?v={{VERSION}}">
+
+</head>
+<body>
+  <a href="../index.html" class="nav-back">← 返回</a>
+  <div class="version">v{{VERSION}} · {{UP_NAME}}</div>
+
+  <div class="wrap">
+    <!-- 首页 -->
+    <div id="viewStart" class="panel">
+      <div class="hero">
+        <img src="assets/texture/{{HERO_IMG}}?v={{VERSION}}" alt="{{HERO_ALT}}" title="点击放大查看" />
+      </div>
+      <h1><span class="stone-dot"></span><span class="stone-dot white"></span>{{UP_NAME}} · 知识问答</h1>
+      <p class="sub">{{INTRO}}</p>
+      <div class="hero-stats">
+        {{HERO_STATS}}
+      </div>
+      <div style="margin-top:20px; text-align:center">
+        <button class="btn" id="startBtn">开始答题</button>
+      </div>
+    </div>
+
+    <!-- 答题 -->
+    <div id="viewQuiz" class="panel hidden">
+      <div class="topbar">
+        <div class="progress-text" id="qProgress"></div>
+        <div class="score-text" id="qScore"></div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+
+      <div class="badges" id="qBadges"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div id="qFeedback"></div>
+
+      <div class="actions">
+        <button class="btn ghost" id="prevBtn">← 上一题</button>
+        <div class="actions-right">
+          <button class="palette-toggle" id="paletteBtn">题卡</button>
+          <button class="btn" id="submitBtn">确认作答</button>
+          <button class="btn hidden" id="nextBtn">下一题 →</button>
+        </div>
+      </div>
+      <div class="palette hidden" id="paletteBox">
+        <div class="section-title">题卡（按顺序作答，可回看已答题）</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+      <div class="kbd-tip">快捷键：1–4 选择选项 · Enter 提交 / 下一题 · ← → 切换题目</div>
+    </div>
+
+    <!-- 成绩 -->
+    <div id="viewResult" class="panel hidden">
+      <div class="result-hero">
+        <div class="result-score" id="rScore">0<small> / 100 分</small></div>
+        <div class="result-sub" id="rSub"></div>
+      </div>
+      <div class="stat-grid" id="rStats"></div>
+      <div class="section-title">分类正确率</div>
+      <div class="cat-list" id="rCats"></div>
+      <div class="row-between">
+        <div>
+          <button class="btn" id="retryBtn">再练一次</button>
+          <button class="btn ghost" id="backBtn" style="margin-left:8px">返回设置</button>
+        </div>
+      </div>
+      <div id="rReviewWrap"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="放大查看年度报告">
+    <img src="assets/texture/{{HERO_IMG}}?v={{VERSION}}" alt="{{HERO_ALT}}" />
+    <span class="lightbox-close" aria-label="关闭">×</span>
+  </div>
+
+  <div class="ad-container">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2924816368457956"
+         data-ad-slot="1214720725"
+         data-ad-format="horizontal"
+         data-full-width-responsive="true"></ins>
+  </div>
+  <div class="ad-sidebar ad-left">
+    <ins class="adsbygoogle" style="display:block;width:160px;height:600px"
+         data-ad-client="ca-pub-2924816368457956" data-ad-slot="1762299452"
+         data-ad-format="vertical" data-full-width-responsive="false"></ins>
+  </div>
+  <div class="ad-sidebar ad-right">
+    <ins class="adsbygoogle" style="display:block;width:160px;height:600px"
+         data-ad-client="ca-pub-2924816368457956" data-ad-slot="7345798624"
+         data-ad-format="vertical" data-full-width-responsive="false"></ins>
+  </div>
+
+{{SCRIPT_TAGS}}
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var hero = document.querySelector('.hero img');
+  hero.addEventListener('click', function () { lb.classList.remove('hidden'); });
+  lb.addEventListener('click', function () { lb.classList.add('hidden'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.classList.contains('hidden')) lb.classList.add('hidden');
+  });
+})();
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+</script>
+</body>
+</html>
