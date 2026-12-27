@@ -38,6 +38,7 @@
     optionStats: {},   // 服务器返回的各选项选择累计数
     myVotes: loadMyVotes(), // 本机记录已赞/已踩的题目（仅服务器成功后写入）
     pendingVotes: {},  // 正在提交中的题目，防止通信期间重复点击
+    lastReport: null,  // 成绩页成绩图数据
     startTime: 0,
     seconds: 0
   };
@@ -693,6 +694,15 @@
     } else {
       wrap.innerHTML = '<div class="review-title">全部答对，没有错题！</div>';
     }
+    state.lastReport = {
+      score: score,
+      right: right,
+      total: total,
+      seconds: state.seconds,
+      prevBest: prevBest,
+      isNewBest: score > prevBest,
+      catStats: catStats
+    };
     show('result');
     scrollToTop();
   }
@@ -718,6 +728,9 @@
   $('paletteBtn').onclick = function () { $('paletteBox').classList.toggle('hidden'); };
   $('retryBtn').onclick = startQuiz;
   $('backBtn').onclick = renderStart;
+  $('reportBtn').onclick = function () {
+    if (state.lastReport && window.GO_QUIZ_REPORT) window.GO_QUIZ_REPORT.open(state.lastReport);
+  };
   $('tipOkBtn').onclick = hideTip;
   $('tipModal').addEventListener('click', function (e) { if (e.target === this) hideTip(); });
 
