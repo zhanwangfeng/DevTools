@@ -59,6 +59,29 @@
     $('tipModal').classList.add('hidden');
   }
 
+  // 平滑滚动回顶部（easeOutCubic 动画，距离越远耗时略长）
+  var scrollAnimId = 0;
+  function scrollToTop() {
+    var start = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (start <= 0) return;
+    if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    var begin = 0;
+    var duration = Math.max(220, Math.min(520, start * 0.4));
+    function step(ts) {
+      if (!begin) begin = ts;
+      var p = Math.min(1, (ts - begin) / duration);
+      var ease = 1 - Math.pow(1 - p, 3);
+      window.scrollTo(0, Math.round(start * (1 - ease)));
+      if (p < 1) scrollAnimId = requestAnimationFrame(step);
+      else scrollAnimId = 0;
+    }
+    scrollAnimId = requestAnimationFrame(step);
+  }
+
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -369,7 +392,7 @@
     });
   }
 
-  function renderStart() { show('start'); }
+  function renderStart() { show('start'); scrollToTop(); }
 
   function startQuiz() {
     state.list = pickRound(ALL, ROUND_SIZE);
@@ -379,6 +402,7 @@
     state.startTime = Date.now();
     show('quiz');
     renderQuestion();
+    scrollToTop();
     loadVoteCounts();
   }
 
@@ -518,6 +542,7 @@
     state.idx++;
     state.selected = [];
     renderQuestion();
+    scrollToTop();
   }
 
   function prev() {
@@ -525,6 +550,7 @@
     state.idx--;
     state.selected = [];
     renderQuestion();
+    scrollToTop();
   }
 
   function renderPalette() {
@@ -550,6 +576,7 @@
           state.idx = i;
           state.selected = [];
           renderQuestion();
+          scrollToTop();
         };
       }
       grid.appendChild(b);
@@ -619,6 +646,7 @@
       wrap.innerHTML = '<div class="review-title">全部答对，没有错题！</div>';
     }
     show('result');
+    scrollToTop();
   }
 
   function statHtml(label, val, sub) {
