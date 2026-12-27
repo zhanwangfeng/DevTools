@@ -126,6 +126,7 @@
   .qtext{font-size:19px; line-height:1.6; font-weight:600; margin:0 0 18px}
   .options{display:flex; flex-direction:column; gap:10px; margin-bottom:18px}
   .opt{
+    position:relative; overflow:hidden;
     display:flex; align-items:flex-start; gap:12px; padding:13px 15px;
     border:1.5px solid var(--line); border-radius:12px; background:#fff;
     cursor:pointer; transition:all .15s; line-height:1.55; font-size:15px;
@@ -134,8 +135,9 @@
   .opt.selected{border-color:var(--accent); background:var(--accent-soft)}
   .opt.correct{border-color:var(--ok); background:var(--ok-soft)}
   .opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
-  .opt.disabled{cursor:default}
+  .opt.disabled{cursor:default; background:#fff}
   .opt-mark{
+    position:relative; z-index:1;
     flex:0 0 24px; height:24px; border:1.5px solid #cfc7b6; border-radius:50%;
     display:flex; align-items:center; justify-content:center; font-size:12px;
     font-weight:700; color:var(--muted); margin-top:1px;
@@ -144,7 +146,17 @@
   .opt.selected .opt-mark{border-color:var(--accent); background:var(--accent); color:#fff}
   .opt.correct .opt-mark{border-color:var(--ok); background:var(--ok); color:#fff}
   .opt.wrong .opt-mark{border-color:var(--bad); background:var(--bad); color:#fff}
-  .opt-body{flex:1; min-width:0}
+  .opt-body{position:relative; z-index:1; flex:1; min-width:0}
+  .opt-line{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+  .opt-line>span:first-child{flex:1; min-width:0}
+  .opt-count{flex:0 0 auto; font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap}
+  /* 进度直接作为选项背景填充，沿用选项背景色 */
+  .opt-fill{
+    position:absolute; left:0; top:0; bottom:0; width:0; z-index:0;
+    background:#f1ece0; transition:width .5s ease-out; pointer-events:none;
+  }
+  .opt.correct .opt-fill{background:var(--ok-soft)}
+  .opt.wrong .opt-fill{background:var(--bad-soft)}
   .opt-video{margin-top:7px; font-size:12px; line-height:1.45}
   .opt-video a{color:var(--accent); text-decoration:none; font-weight:500; border-bottom:1px dotted var(--accent)}
   .opt-video a:hover{border-bottom-style:solid}

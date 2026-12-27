@@ -35,6 +35,7 @@
     selected: [],
     answers: [],       // {chosen:[], correct:bool}
     voteCounts: {},    // 服务器返回的赞/踩数量
+    optionStats: {},   // 服务器返回的各选项选择累计数
     myVotes: loadMyVotes(), // 本机记录已赞/已踩的题目（仅服务器成功后写入）
     pendingVotes: {},  // 正在提交中的题目，防止通信期间重复点击
     startTime: 0,
@@ -339,9 +340,47 @@
   function loadVoteCounts() {
     var ids = state.list.map(function (q) { return q.id; }).join(',');
     fetch('api/feedback.php?ids=' + ids + '&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (res) {
-      if (res && res.ok && res.votes) {
-        state.voteCounts = res.votes;
-        updateVoteBar();
+      if (res && res.ok) {
+        if (res.votes) {
+          state.voteCounts = res.votes;
+          updateVoteBar();
+        }
+        if (res.optionStats) {
+          state.optionStats = res.optionStats;
+          applyOptionStats(current());
+        }
+      }
+    }).catch(function () {});
+  }
+
+  function applyOptionStats(q) {
+    var stats = state.optionStats[String(q.id)];
+    if (!stats || !q || !state.answers[state.idx] || current().id !== q.id) return;
+    var box = $('qOptions');
+    var total = 0;
+    q.options.forEach(function (_, i) { total += Number(stats[i]) || 0; });
+    q.options.forEach(function (_, i) {
+      var div = box.children[i];
+      if (!div) return;
+      var cnt = Number(stats[i]) || 0;
+      var pct = total ? (cnt / total * 100).toFixed(1) : '0';
+      var fill = div.querySelector('.opt-fill');
+      var label = div.querySelector('.opt-count');
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = cnt + ' 人';
+    });
+  }
+
+  // 静默上传本轮所选选项，成功/失败均不提示用户
+  function uploadOptionStats(q, chosen) {
+    fetch('api/feedback.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'options', id: q.id, selected: chosen })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (res) {
+      if (res && res.ok && res.options) {
+        state.optionStats[String(q.id)] = res.options;
+        applyOptionStats(q);
       }
     }).catch(function () {});
   }
@@ -473,13 +512,20 @@
         cls += ' selected';
       }
       div.className = cls;
-      div.innerHTML = '<span class="opt-mark' + (selectKind(q) !== 'single' ? ' square' : '') + '">' + LETTERS[i] + '</span>'
-        + '<div class="opt-body"><div>' + escapeHtml(opt) + '</div>' + (ans ? optInfo(q, i) : '') + '</div>';
+      div.innerHTML = (ans ? '<div class="opt-fill"></div>' : '')
+        + '<span class="opt-mark' + (selectKind(q) !== 'single' ? ' square' : '') + '">' + LETTERS[i] + '</span>'
+        + '<div class="opt-body"><div class="opt-line"><span>' + escapeHtml(opt) + '</span>'
+        + (ans ? '<span class="opt-count">0 人</span>' : '')
+        + '</div>'
+        + (ans ? optInfo(q, i) : '') + '</div>';
       if (!ans) {
         div.onclick = function () { toggleOption(i); };
       }
       $('qOptions').appendChild(div);
     });
+    if (ans) {
+      requestAnimationFrame(function () { applyOptionStats(q); });
+    }
 
     var fb = $('qFeedback');
     if (ans) {
@@ -532,8 +578,10 @@
       chosen: state.selected.slice(),
       correct: isCorrect(state.selected, q)
     };
+    var chosen = state.selected.slice();
     state.selected = [];
     renderQuestion();
+    uploadOptionStats(q, chosen);
   }
 
   function next() {
