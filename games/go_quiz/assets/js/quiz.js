@@ -705,6 +705,8 @@
     };
     show('result');
     scrollToTop();
+    // 答题结束后自动生成成绩图
+    if (window.GO_QUIZ_REPORT) window.GO_QUIZ_REPORT.open(state.lastReport);
   }
 
   function statHtml(label, val, sub) {
