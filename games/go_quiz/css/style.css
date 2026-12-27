@@ -236,12 +236,32 @@
   .review-item a{color:var(--accent); text-decoration:none; font-weight:600}
   .review-item a:hover{text-decoration:underline}
 
+  /* 选择数量提示弹框 */
+  .tip-modal{
+    position:fixed; inset:0; z-index:110; display:flex; align-items:center; justify-content:center;
+    padding:20px; background:rgba(24,22,18,.55);
+    backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);
+  }
+  .tip-card{
+    width:min(360px,100%); padding:24px 22px 20px; text-align:center;
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 20px 60px rgba(44,42,38,.25);
+  }
+  .tip-icon{
+    width:42px; height:42px; margin:0 auto 12px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; font-weight:800; color:#fff; background:var(--warn);
+  }
+  .tip-title{font-size:17px; font-weight:700; margin-bottom:8px}
+  .tip-msg{font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:18px}
+  .tip-card .btn{min-width:110px}
+
   /* Google 广告位 */
   .ad-container{margin-top:24px; width:100%; display:flex; justify-content:center; z-index:10; position:relative; min-height:90px;}
   .ad-container ins{display:block; width:728px; max-width:100%; min-height:90px;}
   .ad-sidebar{position:fixed; top:50%; transform:translateY(-50%); width:160px; height:600px; z-index:5;}
-  .ad-sidebar.ad-left{ left:calc((100vw - 960px) / 2 - 170px); }
-  .ad-sidebar.ad-right{ right:calc((100vw - 960px) / 2 - 170px); }
+  .ad-sidebar.ad-left{ left:calc((100vw - 860px) / 2 - 170px); }
+  .ad-sidebar.ad-right{ right:calc((100vw - 860px) / 2 - 170px); }
   @media (max-width: 1280px){ .ad-sidebar{ display:none; } }
   @media (max-width: 600px){
     body{padding:56px 10px 28px}

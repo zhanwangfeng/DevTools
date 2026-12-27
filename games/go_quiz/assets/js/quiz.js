@@ -49,6 +49,16 @@
     $('viewResult').classList.toggle('hidden', which !== 'result');
   }
 
+  function showTip(msg) {
+    $('tipMsg').textContent = msg;
+    $('tipModal').classList.remove('hidden');
+    $('tipOkBtn').focus();
+  }
+
+  function hideTip() {
+    $('tipModal').classList.add('hidden');
+  }
+
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -484,7 +494,16 @@
 
   function submit() {
     var q = current();
-    if (state.answers[state.idx] || !state.selected.length) return;
+    if (state.answers[state.idx]) return;
+    var need = q.answer.length;
+    var got = state.selected.length;
+    if (got !== need) {
+      var k = selectKind(q);
+      var label = k === 'single' ? '单选题' : k === 'double' ? '双选题'
+        : k === 'triple' ? '三选题' : '多选题';
+      showTip('本题为' + label + '，需选择 ' + need + ' 个选项，当前已选 ' + got + ' 个，请调整后再确认。');
+      return;
+    }
     state.answers[state.idx] = {
       chosen: state.selected.slice(),
       correct: isCorrect(state.selected, q)
@@ -623,8 +642,14 @@
   $('paletteBtn').onclick = function () { $('paletteBox').classList.toggle('hidden'); };
   $('retryBtn').onclick = startQuiz;
   $('backBtn').onclick = renderStart;
+  $('tipOkBtn').onclick = hideTip;
+  $('tipModal').addEventListener('click', function (e) { if (e.target === this) hideTip(); });
 
   document.addEventListener('keydown', function (e) {
+    if (!$('tipModal').classList.contains('hidden')) {
+      if (e.key === 'Escape' || e.key === 'Enter') { hideTip(); e.preventDefault(); }
+      return;
+    }
     if (!$('viewQuiz').classList.contains('hidden')) {
       if (e.key >= '1' && e.key <= '4') {
         toggleOption(parseInt(e.key, 10) - 1);
