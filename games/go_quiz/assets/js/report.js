@@ -225,7 +225,7 @@
     g.fillText('围棋思想家 · 知识问答', 44, footY + 30);
     g.fillStyle = C.muted;
     g.font = '400 13px ' + FONT;
-    g.fillText('571 条视频、766 道题浓缩成一次趣味统计挑战', 44, footY + 56);
+    g.fillText('571 条视频、856 道题浓缩成一次趣味统计挑战', 44, footY + 56);
     g.fillText('口头禅、发视频时间、人气之最……答完看依据', 44, footY + 78);
     g.fillStyle = C.accent;
     g.font = '700 16px ' + FONT;

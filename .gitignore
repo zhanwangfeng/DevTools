@@ -74,3 +74,6 @@ games/push_box/push_box_use_levels/
 # 站点导出快照
 mx2.yaml
 .trae-html-share-packages/
+
+# 根目录本地数据目录（抓取结果等，不提交）
+/data/

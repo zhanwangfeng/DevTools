@@ -9,6 +9,16 @@ header('Content-Type: application/json; charset=utf-8');
 $storageDir = '/data/wwwstorage/go_quiz';
 $logFile = $storageDir . '/error.log';
 
+// 题目 ID 上限从题库文件读取，新增题目后接口自动跟随，无需手动同步
+$questionsFile = __DIR__ . '/../assets/js/questions.js';
+$maxQuestionId = 2000;
+if (is_file($questionsFile)) {
+    $src = @file_get_contents($questionsFile);
+    if ($src !== false && preg_match_all('/"id"\s*:\s*(\d+)/', $src, $m)) {
+        $maxQuestionId = max(array_map('intval', $m[1]));
+    }
+}
+
 // 详细错误只写日志，不返回给前端
 function write_err_log($tag, $detail) {
     global $logFile;
@@ -63,7 +73,7 @@ if ($method === 'GET') {
     $raw = $_GET['ids'] ?? '';
     $ids = array_values(array_filter(
         array_map('intval', explode(',', $raw)),
-        function ($x) { return $x >= 1 && $x <= 2000; }
+        function ($x) use ($maxQuestionId) { return $x >= 1 && $x <= $maxQuestionId; }
     ));
     if (!$ids) {
         echo json_encode(['ok' => true, 'votes' => [], 'optionStats' => []], JSON_UNESCAPED_UNICODE);
@@ -118,7 +128,7 @@ if ($action === 'options') {
         array_map('intval', $selected),
         function ($x) { return $x >= 0 && $x <= 9; }
     )));
-    if ($id < 1 || $id > 2000 || !$selected) {
+    if ($id < 1 || $id > $maxQuestionId || !$selected) {
         http_response_code(400);
         echo json_encode(['ok' => false, 'error' => 'invalid_params'], JSON_UNESCAPED_UNICODE);
         exit;
@@ -167,7 +177,7 @@ if ($action === 'options') {
 
 $vote = isset($data['vote']) ? (string)$data['vote'] : '';
 
-if ($id < 1 || $id > 2000 || !in_array($vote, ['up', 'down'], true)) {
+if ($id < 1 || $id > $maxQuestionId || !in_array($vote, ['up', 'down'], true)) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'invalid_params'], JSON_UNESCAPED_UNICODE);
     exit;
