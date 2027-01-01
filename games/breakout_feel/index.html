@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>打砖块 - codejson.cn</title>
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?97abb4f3251f4cef59d6f3b8d246473c";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2924816368457956"
+  crossorigin="anonymous">
+</script>
+<style>
+  :root{
+    --bg:#070916;
+    --ink:#eef1ff;
+    --muted:#8c93b8;
+    --line:rgba(150,140,255,.22);
+    --pink:#ff4f9a;
+    --cyan:#42d8f5;
+    --gold:#ffc845;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; tap-highlight-color:transparent}
+  html,body{margin:0; min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 12%, rgba(84,44,160,.34), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 18% 78%, rgba(24,88,160,.16), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 82% 78%, rgba(160,32,110,.16), transparent 70%),
+      var(--bg);
+    padding:56px 16px 40px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .nav-back{
+    position:fixed; top:14px; left:14px; z-index:30;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 13px; border-radius:999px;
+    color:#c7cbe8; text-decoration:none; font-size:13px;
+    background:rgba(20,22,48,.72); border:1px solid var(--line);
+    backdrop-filter:blur(8px);
+  }
+  .nav-back:hover{ color:#fff; border-color:rgba(255,120,190,.6) }
+
+  .hero{ text-align:center; max-width:760px; margin:6px 0 20px }
+  h1{ font-size:clamp(24px,4.2vw,38px); margin:12px 0 6px; font-weight:800; letter-spacing:1px }
+
+  .arena{
+    display:flex; align-items:flex-start; justify-content:center;
+    gap:16px; width:100%; max-width:800px;
+  }
+  .stage{ flex:0 1 320px; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px }
+  .stage-head{
+    display:flex; align-items:center; justify-content:space-between;
+    width:100%; padding:0 4px; font-size:13px; color:#b7bddc;
+  }
+  .frame{
+    position:relative; width:100%; aspect-ratio:320/410;
+    border-radius:16px; overflow:hidden;
+    border:1px solid rgba(130,130,190,.25);
+    background:#090d20;
+    box-shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  .stage.juice .frame{
+    border:1px solid rgba(255,90,170,.55);
+    box-shadow:0 0 0 1px rgba(120,90,255,.22), 0 0 32px rgba(220,60,160,.22), 0 16px 44px rgba(0,0,0,.5);
+  }
+  canvas{ display:block; width:100%; height:100%; touch-action:none; cursor:crosshair }
+
+  .hud{
+    position:absolute; inset:0; pointer-events:none;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:9px 10px;
+  }
+  .hud-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:6px }
+  .hud-status{ display:flex; flex-direction:row; flex-wrap:wrap; gap:3px; align-items:flex-start; max-width:72% }
+  .chip{
+    display:inline-flex; align-items:center; gap:4px;
+    padding:2px 6px; border-radius:999px;
+    font-size:9px; line-height:1.2; white-space:nowrap;
+    background:rgba(16,20,46,.78); border:1px solid rgba(150,155,220,.25); color:#aab2d8;
+  }
+  .chip .dot{ width:6px; height:6px; border-radius:50%; background:#6b7298 }
+  .chip.on{ color:#eaf6ff; border-color:rgba(90,215,255,.5); background:rgba(24,58,92,.78) }
+  .chip.on .dot{ background:#4ddcff; box-shadow:0 0 6px #4ddcff }
+  .chip.buff{ color:#eef3ff; border-color:color-mix(in srgb,var(--c) 60%,transparent); background:rgba(16,20,46,.84) }
+  .chip.buff .dot{ background:var(--c); box-shadow:0 0 6px var(--c) }
+  .combo{
+    display:none; text-align:right; font-size:11px; font-weight:700; letter-spacing:1px;
+    color:#9ba2c6; line-height:1.1;
+  }
+  .combo.show{ display:block }
+  .combo b{
+    display:block; font-size:22px; font-weight:900; font-style:italic;
+    background:linear-gradient(180deg,#ffe07a,#ff8a3d); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 8px rgba(255,140,50,.45));
+  }
+  .pause-mask{
+    position:absolute; inset:0; z-index:5;
+    display:none; align-items:center; justify-content:center;
+    background:rgba(6,8,24,.66); backdrop-filter:blur(2px);
+    pointer-events:none;
+  }
+  .pause-mask.show{ display:flex }
+  .pause-mask span{
+    padding:8px 22px; border-radius:999px;
+    font-size:16px; font-weight:700; letter-spacing:4px; color:#eef1ff;
+    background:rgba(20,24,54,.9); border:1px solid rgba(180,170,255,.45);
+    box-shadow:0 8px 28px rgba(0,0,0,.5);
+  }
+
+  .toolbar{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:9px;
+    margin:22px 0 12px;
+  }
+  .btn{
+    appearance:none; font-family:inherit; font-size:18px; line-height:1;
+    width:44px; height:44px; padding:0; border-radius:50%; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+    color:#eef1ff; background:rgba(40,44,88,.8); border:1px solid rgba(140,150,240,.35);
+    transition:all .15s;
+  }
+  .btn:hover{ background:rgba(60,64,120,.9); border-color:rgba(255,120,190,.6) }
+  .btn.primary{
+    background:linear-gradient(90deg,#ff5c8a,#ff8d4d); border:none; color:#fff;
+    box-shadow:0 6px 22px rgba(255,90,130,.35);
+  }
+  .btn.primary:hover{ filter:brightness(1.08) }
+
+  .modal{
+    position:fixed; inset:0; z-index:40;
+    display:none; align-items:center; justify-content:center;
+    padding:20px; background:rgba(4,6,18,.78); backdrop-filter:blur(6px);
+  }
+  .modal.show{ display:flex }
+  .modal-panel{
+    width:min(720px,100%); max-height:min(86vh,760px);
+    display:flex; flex-direction:column;
+    border-radius:16px; overflow:hidden;
+    background:linear-gradient(160deg,#171b3a,#10132c);
+    border:1px solid rgba(150,140,255,.35);
+    box-shadow:0 24px 70px rgba(0,0,0,.6);
+  }
+  .modal-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px; border-bottom:1px solid var(--line);
+  }
+  .modal-head h2{ margin:0; font-size:17px; letter-spacing:1px }
+  .modal-close{
+    appearance:none; width:30px; height:30px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(255,255,255,.06);
+    color:#cfd5f5; font-size:14px; cursor:pointer;
+  }
+  .modal-close:hover{ color:#fff; border-color:rgba(255,120,190,.6) }
+  .modal-body{
+    padding:16px 20px 22px; overflow-y:auto;
+    font-size:13px; line-height:1.7; color:#b9c0e0;
+  }
+  .modal-body h3{
+    margin:18px 0 8px; font-size:14px; color:#eef1ff;
+    display:flex; align-items:center; gap:8px;
+  }
+  .modal-body h3:first-child{ margin-top:0 }
+  .modal-body h3::before{
+    content:''; width:3px; height:14px; border-radius:2px;
+    background:linear-gradient(180deg,#ff5c8a,#ff8d4d);
+  }
+  .modal-body p{ margin:4px 0 }
+  .modal-body ul{ margin:4px 0; padding-left:20px }
+  .modal-body li{ margin:3px 0 }
+  .modal-body b{ color:#ffd35a; font-weight:600 }
+  .help-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .help-card{
+    padding:10px 12px; border-radius:10px;
+    background:rgba(22,25,52,.75);
+    border:1px solid color-mix(in srgb,var(--c) 40%,rgba(140,140,220,.14));
+    box-shadow:inset 0 0 16px color-mix(in srgb,var(--c) 6%,transparent);
+  }
+  .help-card .top{ display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:#eef1ff }
+  .help-card .num{
+    width:19px; height:19px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:800; color:#fff; background:var(--c);
+    box-shadow:0 0 8px color-mix(in srgb,var(--c) 55%,transparent);
+  }
+  .help-card p{ margin:5px 0 0; color:#9ba2c6; font-size:11px; line-height:1.55 }
+  .help-dot{ display:inline-block; vertical-align:middle; width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 6px var(--c) }
+
+  .campaign-bar{
+    display:flex; flex-direction:column; gap:5px; width:100%;
+    padding:8px 11px; border-radius:11px;
+    background:rgba(20,23,50,.78); border:1px solid rgba(140,150,240,.28);
+    font-size:12px;
+  }
+  .campaign-row{ display:flex; align-items:center; justify-content:space-between; gap:8px }
+  .campaign-row .lv{ color:#eef1ff; font-weight:700 }
+  .campaign-row .hearts{ color:#ff6aa8; letter-spacing:2px; font-size:15px }
+  .level-pick{ padding-top:3px; border-top:1px solid rgba(140,150,240,.18) }
+  .level-pick label{ color:#9ba4d0; white-space:nowrap }
+  #levelSelect{
+    flex:1; min-width:0; max-width:220px;
+    appearance:none; padding:5px 26px 5px 10px; border-radius:8px;
+    color:#eef1ff; font-size:12px; font-family:inherit; cursor:pointer;
+    background:rgba(14,18,44,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a9b4e8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+    border:1px solid rgba(150,140,255,.35);
+  }
+  #levelSelect:hover, #levelSelect:focus{ border-color:rgba(255,120,190,.65); outline:none }
+  #levelSelect option{ background:#141833; color:#eef1ff }
+  @media (max-width:740px){
+    .stage{ width:min(92vw,340px); flex:none }
+  }
+  @media (max-width:560px){
+    .help-grid{ grid-template-columns:1fr }
+  }
+
+  /* Google 广告位（与其他游戏同账号同广告位） */
+  .ad-container{margin-top:24px; width:100%; display:flex; justify-content:center; z-index:10; position:relative; min-height:90px}
+  .ad-container ins{display:block; width:728px; max-width:100%; min-height:90px}
+  .ad-sidebar{position:fixed; top:50%; transform:translateY(-50%); width:160px; height:600px; z-index:5}
+  .ad-sidebar.ad-left{ left:calc((100vw - 960px) / 2 - 170px); }
+  .ad-sidebar.ad-right{ right:calc((100vw - 960px) / 2 - 170px); }
+  @media (max-width: 1280px){ .ad-sidebar{ display:none; } }
+</style>
+</head>
+<body>
+<a class="nav-back" href="../">← 返回游戏合集</a>
+
+<div class="hero">
+  <h1>打砖块</h1>
+</div>
+
+<div class="arena">
+  <div class="stage juice" id="stageJuice">
+    <div class="stage-head"><span>关卡挑战 · 12 关 + 无限模式</span></div>
+    <div class="frame">
+      <canvas id="canvasJuice" width="320" height="410"></canvas>
+      <div class="hud">
+        <div class="hud-top"><div class="hud-status" id="juiceStatus"></div><div class="combo" id="comboHud">COMBO<b id="comboJuice">×0</b></div></div>
+      </div>
+      <div class="pause-mask" id="pauseMask"><span>已暂停</span></div>
+    </div>
+    <div class="campaign-bar">
+      <div class="campaign-row"><span class="lv" id="hudLevel">第 1 / 12 关</span><span class="hearts" id="hudLives">♥♥♥</span></div>
+      <div class="campaign-row level-pick"><label for="levelSelect">选择地图</label><select id="levelSelect" aria-label="选择地图"></select></div>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button class="btn primary" id="btnStart" title="暂停 / 继续" aria-label="暂停 / 继续">▶</button>
+  <button class="btn" id="btnRestart" title="重新开始" aria-label="重新开始">🔄</button>
+  <button class="btn" id="btnSound" title="音效开关" aria-label="音效开关">🔊</button>
+  <button class="btn" id="btnHelp" title="游戏说明" aria-label="游戏说明">📖</button>
+</div>
+
+<div class="modal" id="helpModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <h2 id="helpTitle">游戏说明</h2>
+      <button class="modal-close" id="btnHelpClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="helpBody"></div>
+  </div>
+</div>
+
+<div class="ad-container">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-2924816368457956"
+       data-ad-slot="1214720725"
+       data-ad-format="horizontal"
+       data-full-width-responsive="true"></ins>
+</div>
+<div class="ad-sidebar ad-left">
+  <ins class="adsbygoogle"
+       style="display:block;width:160px;height:600px"
+       data-ad-client="ca-pub-2924816368457956"
+       data-ad-slot="1762299452"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+</div>
+<div class="ad-sidebar ad-right">
+  <ins class="adsbygoogle"
+       style="display:block;width:160px;height:600px"
+       data-ad-client="ca-pub-2924816368457956"
+       data-ad-slot="7345798624"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+</div>
+
+<script src="breakout-feel.js"></script>
+<script>
+/* 初始化 Google 广告位（与其他游戏同账号同广告位） */
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+</script>
+</body>
+</html>
