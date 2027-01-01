@@ -5,7 +5,7 @@
   var VIDEO_MAP = window.GO_QUIZ_VIDEO_MAP || {};
   var optMap = window.GO_QUIZ_CLASSIC_OPTION_SOURCES || {};
   var missMap = window.GO_QUIZ_CLASSIC_OPTION_MISSING || {};
-  // 所有题目合并为一个题库，统一随机抽题；ID 全局唯一（1–1000、1001–1100）
+  // 所有题目合并为一个题库，统一随机抽题；ID 全局唯一（1–999、1001–1087），删题后 ID 不复用、保留题沿用原 ID
   var ALL = (window.GO_QUIZ_BANK_1000 || []).concat(
     (window.GO_QUIZ_QUESTIONS || []).map(function (q, i) {
       var src = q.source;
@@ -143,7 +143,7 @@
   }
 
   var MISSING_TEXT = '2026 年未发布此视频';
-  var MISSING_TIP = '在「围棋思想家」2026 年 560 条视频中未找到对应视频';
+  var MISSING_TIP = '在「围棋思想家」2026 年 571 条视频中未找到对应视频';
 
   function optInfo(q, i) {
     if (q.optionSources && q.optionSources[i]) {

@@ -17,7 +17,7 @@ DUMP_JS = r"""
 global.window = {};
 %s
 const all = (window.GO_QUIZ_BANK_1000 || []).concat(
-  (window.GO_QUIZ_QUESTIONS || []).map((q, i) => Object.assign({}, q, {id: 1001 + i}))
+  (window.GO_QUIZ_QUESTIONS || []).map((q, i) => Object.assign({}, q, {id: q.runtimeId || (1001 + i)}))
 );
 process.stdout.write(JSON.stringify(all));
 """

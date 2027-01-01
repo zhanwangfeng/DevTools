@@ -13,7 +13,7 @@
         src = Object.assign({ title: VIDEO_MAP[src.bvid].title }, src);
       }
       return Object.assign({}, q, {
-        id: 1001 + i, source: src,
+        id: q.runtimeId || (1001 + i), source: src,
         optionSources: optMap[String(q.id)] || null,
         optionMissing: missMap[String(q.id)] || null
       });
