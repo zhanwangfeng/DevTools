@@ -11,6 +11,9 @@
  * 新增题目（2027-01-01）：ID 2001–2100 共 100 道棋理口诀题（前半句→后半句 30、
  *   后半句→前半句 30、使用场景或目标 40），均基于同音纠错后的字幕连写与词频；
  *   同步修正 46 道旧题（其中 9 道答案/选项失效，其余为解析中的字幕次数过时）。
+ * 删除商业宣传相关经典题（2027-01-01）：10 道，其运行时 ID 永久作废、不再复用：
+ *   1003, 1004, 1013, 1019, 1043, 1062, 1075, 1083, 1085, 1087；
+ *   其余经典题 77 道以 runtimeId 字段固定原运行时 ID，quiz.js 优先读取，确保不错位。
  * 已删除的 142 个 ID（永久禁用，不再复用）：5, 6, 23, 28, 29, 32, 33, 37, 38, 42, 120, 124, 233, 234, 237, 238, 240, 242, 267, 309, 312, 313, 315, 318, 319, 320, 321, 378, 395, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 440, 441, 442, 443, 444, 445, 446, 447, 448, 505, 506, 507, 508, 509, 510, 513, 515, 516, 518, 519, 520, 521, 522, 523, 524, 525, 526, 528, 529, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 544, 545, 547, 548, 549, 550, 552, 556, 561, 562, 563, 574, 703, 818, 820, 821, 823, 825, 828, 830, 832, 834, 836, 838, 850, 857, 860, 862, 863, 880, 884, 898, 900, 923, 939, 940, 953, 959, 969, 989 */
 window.GO_QUIZ_QUESTIONS = [
   {
@@ -30,7 +33,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「哎」是绝对第一的语气口头禅，讲棋时几乎每隔几句就会冒出来。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1001
   },
   {
     "id": 2,
@@ -49,45 +53,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "绝大多数视频的第一句字幕就是「大家好」，是雷打不动的开场。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
-  },
-  {
-    "id": 3,
-    "type": "single",
-    "category": "口头禅",
-    "difficulty": "趣味",
-    "question": "视频快结束时，字幕里几乎固定出现的最后一句是？",
-    "options": [
-      "下期再见拜拜",
-      "想要参加直播课和训练营的同学私信我",
-      "记得一键三连哦",
-      "我们明天同一时间不见不散"
-    ],
-    "answer": [
-      1
-    ],
-    "explanation": "「想要参加直播课和训练营的同学私信我」是片尾固定收束语，几乎每期都有。",
-    "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
-  },
-  {
-    "id": 4,
-    "type": "single",
-    "category": "口头禅",
-    "difficulty": "趣味",
-    "question": "「下方链接」「第一节可以试听」这类推广口播，一般出现在视频的什么位置？",
-    "options": [
-      "接近片尾处",
-      "只在评论区",
-      "视频正中间",
-      "刚开场的几秒钟"
-    ],
-    "answer": [
-      0
-    ],
-    "explanation": "按字幕时间戳看，这些推广语都集中在全片约 98%～99% 的位置，是标准片尾口播。",
-    "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1002
   },
   {
     "id": 5,
@@ -106,7 +73,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「这把我们是白棋」比「这把我们是黑棋」更多，UP 主复盘时常执白后手应对。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1005
   },
   {
     "id": 6,
@@ -125,7 +93,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "虽然开场自称执白更多，但整份字幕里「黑棋」出现得比「白棋」更频繁，形成有趣反差。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1006
   },
   {
     "id": 7,
@@ -144,7 +113,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「注意啊」远比「记住啊」频繁，是讲棋时最典型的提醒口头禅。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1007
   },
   {
     "id": 8,
@@ -163,7 +133,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「是吧」是高频口头禅，而「对吧」用得少得多。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1008
   },
   {
     "id": 9,
@@ -182,7 +153,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「哎」出现得远远多于「嗯」，是 UP 主最具辨识度的口癖。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1009
   },
   {
     "id": 10,
@@ -201,7 +173,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "腾讯级位冲段对局常用「好我们继续腾讯 X 级冲向一段」开场，直接点明当前冲段目标。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1010
   },
   {
     "id": 11,
@@ -220,7 +193,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "这是应对「无理手」的固定句式：对方该补的没补，你就抢占那个要点让他再也没机会下。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1011
   },
   {
     "id": 12,
@@ -239,28 +213,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「立二拆三」是出现频率最高的口诀之一，几乎成了讲拆边时的条件反射。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
-  },
-  {
-    "id": 14,
-    "type": "multiple",
-    "category": "口头禅",
-    "difficulty": "趣味",
-    "question": "下列哪些属于视频片尾反复出现的固定推广话术？",
-    "options": [
-      "第一节可以试听",
-      "下方链接",
-      "记得点亮小红心哟",
-      "想要参加直播课和训练营的同学私信我"
-    ],
-    "answer": [
-      0,
-      1,
-      3
-    ],
-    "explanation": "前三句都是片尾固定口播；「记得点亮小红心哟」在字幕里并未出现。",
-    "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1012
   },
   {
     "id": 15,
@@ -281,7 +235,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「没关系」「注意啊」「记住啊」都是讲棋时高频出现的课堂提醒；「打星际争霸」不是 UP 主的内容。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1014
   },
   {
     "id": 16,
@@ -302,7 +257,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三句都是常挂嘴边的核心口诀；「一子两用」出现得很少。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1015
   },
   {
     "id": 17,
@@ -323,7 +279,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三句都符合字幕统计；「哎」贯穿全年各类视频，并非只出现在某一条里。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1016
   },
   {
     "id": 18,
@@ -344,7 +301,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「没关系」及其加长版都是安抚学员的高频语；最后一句是收尾语而非安抚语。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1017
   },
   {
     "id": 19,
@@ -363,28 +321,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "局部下完立刻抽身判断全局、抢占大场，是 UP 主反复强调的大局意识。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
-  },
-  {
-    "id": 20,
-    "type": "multiple",
-    "category": "口头禅",
-    "difficulty": "趣味",
-    "question": "关于 UP 主的口播风格，下列说法正确的有？",
-    "options": [
-      "爱说「哎」",
-      "片尾有固定推广口播",
-      "每期开场都唱一首歌",
-      "爱说「是吧」"
-    ],
-    "answer": [
-      0,
-      1,
-      3
-    ],
-    "explanation": "前三句都被字幕证实；没有任何唱歌环节。",
-    "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1018
   },
   {
     "id": 21,
@@ -403,7 +341,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "20 点档是雷打不动的主更新时段，接近全年一半的视频都在这个小时发出。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1020
   },
   {
     "id": 23,
@@ -422,7 +361,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "14 点档是发布量第二集中的时段，主要承担直播课发布。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1021
   },
   {
     "id": 24,
@@ -441,7 +381,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "直播课系列几乎都放在下午 14 点档，与晚间实战对局档形成明确分工。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1022
   },
   {
     "id": 25,
@@ -460,7 +401,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "晚间档以连载实战复盘为主，直播课在 20 点档很少。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1023
   },
   {
     "id": 26,
@@ -479,7 +421,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "下午档以直播课为主，和晚上的实战对局档正好错开。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1024
   },
   {
     "id": 27,
@@ -498,7 +441,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "凌晨 0～5 点一条都没有，作息非常规律。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1025
   },
   {
     "id": 28,
@@ -517,7 +461,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "7 月是全年更新最密集的月份，也是月均播放最高的月份。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1026
   },
   {
     "id": 31,
@@ -536,7 +481,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "7 月既是发布最密的月份，也是月均播放最高的月份，12 月因新视频尚未发酵而偏低。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1027
   },
   {
     "id": 32,
@@ -555,7 +501,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "1 月 1 日至 12 月 31 日共 365 天，其中 364 天都有发布，几乎是日更机器。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1028
   },
   {
     "id": 33,
@@ -574,7 +521,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "最长连续更新纪录达 325 天，超过十个月，一天没断。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1029
   },
   {
     "id": 35,
@@ -593,7 +541,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "最早一条是 09:25 发布的【围棋直播课】；凌晨则一条都没有。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1030
   },
   {
     "id": 36,
@@ -612,7 +561,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "最晚一条是 23:22:59 的《腾讯8级第九局 打入》，偶尔会熬到深夜。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1031
   },
   {
     "id": 37,
@@ -631,7 +581,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "首条发布于 1 月 1 日 21:10，标题是《【野狐1段力大如牛】第三百二十七局 缠绕杀棋》。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1032
   },
   {
     "id": 38,
@@ -652,7 +603,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都符合统计；周日也发了不少视频，并没有停更。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1033
   },
   {
     "id": 39,
@@ -673,7 +625,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "晚间档以野狐、腾讯、马到成功三大实战连载为主，直播课主要放在下午 14 点。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1034
   },
   {
     "id": 40,
@@ -692,7 +645,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「马到成功」是全年出现频率最高的系列名，紧随其后的是「【野狐」系列。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1035
   },
   {
     "id": 41,
@@ -711,7 +665,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「马到成功」合集规模最大，其次是「【野狐3段弃子争先】」。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1036
   },
   {
     "id": 42,
@@ -730,7 +685,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「【野狐3段弃子争先】」是第二大合集，也是最长视频所属的系列。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1037
   },
   {
     "id": 43,
@@ -749,7 +705,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「腾讯18级到腾讯1段」是第三大合集，记录从腾讯 18 级一路冲到 1 段。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1038
   },
   {
     "id": 44,
@@ -768,7 +725,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。》是全年最长标题。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1039
   },
   {
     "id": 45,
@@ -787,7 +745,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《试应手》只有三个字，简洁到极致，而且全年出现了两期同名标题。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1040
   },
   {
     "id": 46,
@@ -806,7 +765,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「顺势围空」是最常见的标题收尾，反映实战中「进攻顺带围空」的主题。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1041
   },
   {
     "id": 47,
@@ -825,26 +785,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「没杀掉」直接把没杀成的棋摆出来复盘，很真实、不藏拙。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
-  },
-  {
-    "id": 49,
-    "type": "single",
-    "category": "标题系列",
-    "difficulty": "趣味",
-    "question": "有几条极短的视频，是在推广 UP 主自己编著的什么？",
-    "options": [
-      "线上会员卡",
-      "围棋布局谱书",
-      "围棋棋盘",
-      "围棋教材光碟"
-    ],
-    "answer": [
-      1
-    ],
-    "explanation": "《我亲自编著的围棋布局谱书……》这类短片是在推广自己写的布局谱书。",
-    "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1042
   },
   {
     "id": 50,
@@ -863,7 +805,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《春兰杯：柯洁缠绕进攻拿下日本棋手》是提到柯洁的标题之一。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1044
   },
   {
     "id": 51,
@@ -882,7 +825,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《试应手》出现了两次，另外《【马到成功】野狐7级第五十五局 二路拆三》也重名。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1045
   },
   {
     "id": 52,
@@ -903,7 +847,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「马到成功」「金蛇狂舞」「力大如牛」都是真实连载系列；没有「吃鸡大战」。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1046
   },
   {
     "id": 53,
@@ -924,7 +869,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三者是知识教学系列；「马到成功」是野狐级位实战连载。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1047
   },
   {
     "id": 54,
@@ -945,7 +891,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都对；大多数标题是简洁的「系列 + 局号 + 主题」，并非都很长。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1048
   },
   {
     "id": 55,
@@ -964,7 +911,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "20:35 发的基本都是实战连载对局，以腾讯冲段、野狐实战和马到成功为主。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1049
   },
   {
     "id": 56,
@@ -983,7 +931,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "如「腾讯5级冲向一段」「腾讯4级第七局」，标题直接写明级位与冲段进度。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1050
   },
   {
     "id": 57,
@@ -1002,7 +951,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "绝大多数是「一盘棋讲一集」的实战复盘，教学小系列只占很小一部分。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1051
   },
   {
     "id": 58,
@@ -1021,7 +971,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「第 X 局」是同一系列按对局顺序累加的连载编号，连载已推进到三百多局。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1052
   },
   {
     "id": 59,
@@ -1042,7 +993,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条标题都带「柯洁」；「马到成功」是业余级位实战连载，不涉及柯洁。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1053
   },
   {
     "id": 60,
@@ -1061,7 +1013,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "如「【围棋直播课】5级-1级，挂角守角」「3-5段班，棋子效率」，是按水平分班的直播课。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1054
   },
   {
     "id": 62,
@@ -1083,7 +1036,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1055
   },
   {
     "id": 63,
@@ -1105,7 +1059,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1056
   },
   {
     "id": 64,
@@ -1127,7 +1082,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1057
   },
   {
     "id": 65,
@@ -1149,7 +1105,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1058
   },
   {
     "id": 66,
@@ -1171,7 +1128,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Hk8b6wErU",
       "bvid": "BV1Hk8b6wErU"
-    }
+    },
+    "runtimeId": 1059
   },
   {
     "id": 67,
@@ -1190,7 +1148,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "弹幕冠军换人了：《【野狐5段登峰造极】第一局 最后的失误》以 81 条弹幕居首，不再是两条并列。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1060
   },
   {
     "id": 68,
@@ -1212,29 +1171,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
-  },
-  {
-    "id": 69,
-    "type": "single",
-    "category": "人气之最",
-    "difficulty": "趣味",
-    "question": "被观众「投币」最积极的是哪一类内容？",
-    "options": [
-      "高段位硬核对局",
-      "推广短片",
-      "节日日常",
-      "知识科普短视频"
-    ],
-    "answer": [
-      0
-    ],
-    "explanation": "投币榜前列都是「【野狐5段登峰造极】」这类高段位硬核对局，与播放榜形成反差。",
-    "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": {
-      "url": "https://www.bilibili.com/video/BV1Hk8b6wErU",
-      "bvid": "BV1Hk8b6wErU"
-    }
+    },
+    "runtimeId": 1061
   },
   {
     "id": 70,
@@ -1256,7 +1194,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1063
   },
   {
     "id": 72,
@@ -1278,7 +1217,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1064
   },
   {
     "id": 76,
@@ -1302,7 +1242,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1065
   },
   {
     "id": 77,
@@ -1323,7 +1264,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条成立；投币榜和弹幕榜的冠军并不是《小知识》，所以第四条错。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1066
   },
   {
     "id": 78,
@@ -1345,7 +1287,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Hk8b6wErU",
       "bvid": "BV1Hk8b6wErU"
-    }
+    },
+    "runtimeId": 1067
   },
   {
     "id": 79,
@@ -1367,7 +1310,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1068
   },
   {
     "id": 80,
@@ -1386,7 +1330,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "第二名是《【野狐3段弃子争先】第一百六十五局 二路跳入》（76 条），冠军是《【野狐5段登峰造极】第一局 最后的失误》（81 条）。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1069
   },
   {
     "id": 81,
@@ -1408,7 +1353,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
       "bvid": "BV1Nfg66HE41"
-    }
+    },
+    "runtimeId": 1070
   },
   {
     "id": 82,
@@ -1429,7 +1375,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都是真实反差；播放冠军点赞、收藏同样高居第一，所以第四条错。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1071
   },
   {
     "id": 83,
@@ -1448,7 +1395,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "有趣的反差：UP 主开场更常说「这把我们是白棋」，但整份字幕里「黑棋」出现得更多。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1072
   },
   {
     "id": 84,
@@ -1467,7 +1415,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「柯洁」被多次提及，标题里还有柯洁对局与春兰杯相关视频；其余名将只是偶尔出现。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1073
   },
   {
     "id": 87,
@@ -1489,26 +1438,8 @@ window.GO_QUIZ_QUESTIONS = [
     "source": {
       "url": "https://www.bilibili.com/video/BV19y7H6YE5a",
       "bvid": "BV19y7H6YE5a"
-    }
-  },
-  {
-    "id": 88,
-    "type": "single",
-    "category": "趣味混搭",
-    "difficulty": "趣味",
-    "question": "全年最短的那类视频，其实是在做什么？",
-    "options": [
-      "直播课预告",
-      "推广自己编著的围棋布局谱书",
-      "做开场片头",
-      "讲一局快棋"
-    ],
-    "answer": [
-      1
-    ],
-    "explanation": "最短的几条都是十几秒的图书推广短片，介绍 UP 主亲自编著的围棋布局谱书。",
-    "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    },
+    "runtimeId": 1074
   },
   {
     "id": 89,
@@ -1527,7 +1458,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「金角银边」是天天挂在嘴边的大方向口诀，「一子两用」只是偶尔提到。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1076
   },
   {
     "id": 90,
@@ -1546,7 +1478,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「立二拆三」出现频率明显更高，几乎贯穿各类定式讲解。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1077
   },
   {
     "id": 91,
@@ -1565,7 +1498,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「哎」是出现最多的语气口头禅，比「这个棋」还要多得多。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1078
   },
   {
     "id": 92,
@@ -1584,7 +1518,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "晚 8 点与下午 2 点两个档期合计占全年约六成，是最核心的更新时段。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1079
   },
   {
     "id": 93,
@@ -1603,7 +1538,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "2026 年 1 月 1 日到 12 月 31 日约 365 天，365 条 < 571 条，能看完一大半（约 64%），还差 206 条。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1080
   },
   {
     "id": 94,
@@ -1622,7 +1558,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "全部视频累计 86 小时以上，连着放要三天多。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1081
   },
   {
     "id": 95,
@@ -1641,28 +1578,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "三个教学小系列合计规模远小于实战连载，实战对局才是账号绝对主力。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
-  },
-  {
-    "id": 96,
-    "type": "multiple",
-    "category": "趣味混搭",
-    "difficulty": "趣味",
-    "question": "下列哪些说法符合 2026 年的真实情况？",
-    "options": [
-      "几乎全年日更，只空过一天",
-      "20 点档最集中",
-      "每条视频都配了中文字幕",
-      "片尾有固定推广口播"
-    ],
-    "answer": [
-      0,
-      1,
-      3
-    ],
-    "explanation": "前三条都对；有少数视频没有 AI 字幕，所以第四条错。",
-    "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
+    "source": null,
+    "runtimeId": 1082
   },
   {
     "id": 97,
@@ -1683,28 +1600,8 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都成立；「白棋」同样大量出现，第四条明显错误。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
-  },
-  {
-    "id": 98,
-    "type": "multiple",
-    "category": "趣味混搭",
-    "difficulty": "趣味",
-    "question": "下列哪些属于 UP 主视频里反复出现的「固定套路」？",
-    "options": [
-      "片尾「私信我」口播",
-      "腾讯系列「好我们继续……冲向一段」",
-      "每期开头先唱一首歌",
-      "开场「大家好」"
-    ],
-    "answer": [
-      0,
-      1,
-      3
-    ],
-    "explanation": "前三条都是真实固定套路；没有任何唱歌环节。",
-    "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1084
   },
   {
     "id": 99,
@@ -1725,31 +1622,13 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都对；播放冠军是知识短视频《小知识：星位挂角，无理手》，并非实战长局。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null
-  },
-  {
-    "id": 100,
-    "type": "single",
-    "category": "趣味混搭",
-    "difficulty": "趣味",
-    "question": "「好我们继续腾讯五级冲向一段」这句话，最可能出现在视频的哪个位置？",
-    "options": [
-      "正中间的广告",
-      "片尾推广之后",
-      "评论区",
-      "开场"
-    ],
-    "answer": [
-      3
-    ],
-    "explanation": "这是腾讯冲段系列固定的开场白，直接交代本期视频的级位和目标。",
-    "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null
+    "source": null,
+    "runtimeId": 1086
   }
 ];
 
-window.GO_QUIZ_VIDEO_MAP = {"BV1zQiMBjEE7":{"url":"https://www.bilibili.com/video/BV1zQiMBjEE7","title":"【野狐1段力大如牛】第三百二十七局 缠绕杀棋"},"BV1XDvUBLE7r":{"url":"https://www.bilibili.com/video/BV1XDvUBLE7r","title":"【金蛇狂舞】野狐5级第四十二局 知道在哪杀"},"BV1KTvQBVE9C":{"url":"https://www.bilibili.com/video/BV1KTvQBVE9C","title":"【金蛇狂舞】野狐5级第四十三局 计算的深度"},"BV1sJirB7ERp":{"url":"https://www.bilibili.com/video/BV1sJirB7ERp","title":"【金蛇狂舞】野狐5级第四十四局 围空杀大龙"},"BV1ZUi4BcEc9":{"url":"https://www.bilibili.com/video/BV1ZUi4BcEc9","title":"【野狐1段力大如牛】第三百二十八局 是谁不活"},"BV1NLqwBrEn3":{"url":"https://www.bilibili.com/video/BV1NLqwBrEn3","title":"【野狐1段力大如牛】第三百二十九局 中央杀棋"},"BV1BdikBrEWD":{"url":"https://www.bilibili.com/video/BV1BdikBrEWD","title":"【野狐1段力大如牛】第三百三十局 右边不占"},"BV17di9B3EfJ":{"url":"https://www.bilibili.com/video/BV17di9B3EfJ","title":"【金蛇狂舞】野狐5级第四十五局 吃棋的计算"},"BV1NRrPB4ELa":{"url":"https://www.bilibili.com/video/BV1NRrPB4ELa","title":"【金蛇狂舞】野狐5级第四十六局 草肚皮"},"BV1WarGB5Ek3":{"url":"https://www.bilibili.com/video/BV1WarGB5Ek3","title":"【野狐2段缠绕进攻】第二百零一局 掉以轻心"},"BV11brGBjEnt":{"url":"https://www.bilibili.com/video/BV11brGBjEnt","title":"【野狐2段缠绕进攻】第二百零二局 还是能征掉"},"BV1k4rhB8Eai":{"url":"https://www.bilibili.com/video/BV1k4rhB8Eai","title":"【野狐2段缠绕进攻】第二百零三局 缠绕围空"},"BV14jrhBKE81":{"url":"https://www.bilibili.com/video/BV14jrhBKE81","title":"【野狐2段缠绕进攻】第二百零四局 实战死活题"},"BV1JfrpBiEt2":{"url":"https://www.bilibili.com/video/BV1JfrpBiEt2","title":"【野狐2段缠绕进攻】第二百零五局 破眼别着急"},"BV198rpBxE4X":{"url":"https://www.bilibili.com/video/BV198rpBxE4X","title":"【野狐2段缠绕进攻】第二百零六局 拆三打入"},"BV1FokKBoEcZ":{"url":"https://www.bilibili.com/video/BV1FokKBoEcZ","title":"【野狐2段缠绕进攻】第二百零七局 其人之道"},"BV1RHrrBCEHT":{"url":"https://www.bilibili.com/video/BV1RHrrBCEHT","title":"【野狐2段缠绕进攻】第二百零八局 声东击西"},"BV1eAkxBvEJ9":{"url":"https://www.bilibili.com/video/BV1eAkxBvEJ9","title":"【野狐2段缠绕进攻】第二百零九局 中央吃子"},"BV1wokMBvEGf":{"url":"https://www.bilibili.com/video/BV1wokMBvEGf","title":"【野狐2段缠绕进攻】第二百一十局 顺手吃棋"},"BV1L6k5B6ETo":{"url":"https://www.bilibili.com/video/BV1L6k5B6ETo","title":"【野狐2段缠绕进攻】第二百一十一局 小飞宽枷"},"BV1XBzGBpEWx":{"url":"https://www.bilibili.com/video/BV1XBzGBpEWx","title":"【野狐2段缠绕进攻】第二百一十二局 提前打入"},"BV184zLBtEzT":{"url":"https://www.bilibili.com/video/BV184zLBtEzT","title":"学围棋不是单纯的学知识，是要经过大量练习，锻炼专注和思考！"},"BV1YGzFBQEns":{"url":"https://www.bilibili.com/video/BV1YGzFBQEns","title":"【野狐2段缠绕进攻】第二百一十三局 中央小心"},"BV1xzzKBtEm9":{"url":"https://www.bilibili.com/video/BV1xzzKBtEm9","title":"棋从宽处行"},"BV1rMzKBUEKU":{"url":"https://www.bilibili.com/video/BV1rMzKBUEKU","title":"【野狐2段缠绕进攻】第二百一十四局 想要吃掉"},"BV152zrB6EAH":{"url":"https://www.bilibili.com/video/BV152zrB6EAH","title":"张老师围棋部分学员案例"},"BV1mnzrBtEgZ":{"url":"https://www.bilibili.com/video/BV1mnzrBtEgZ","title":"【金蛇狂舞】野狐5级第四十七局 不是打劫"},"BV1jZzSBNE43":{"url":"https://www.bilibili.com/video/BV1jZzSBNE43","title":"围棋升级升段政策"},"BV19KzXBiEfQ":{"url":"https://www.bilibili.com/video/BV19KzXBiEfQ","title":"【金蛇狂舞】野狐5级第四十八局 布局三路四路"},"BV1CRzYBwEJx":{"url":"https://www.bilibili.com/video/BV1CRzYBwEJx","title":"棋形的要点"},"BV1oszYBQEVX":{"url":"https://www.bilibili.com/video/BV1oszYBQEVX","title":"【野狐2段缠绕进攻】第二百一十五局 瞬间的杀"},"BV1e56MBjETZ":{"url":"https://www.bilibili.com/video/BV1e56MBjETZ","title":"实战死活型"},"BV1E4zvBFEuf":{"url":"https://www.bilibili.com/video/BV1E4zvBFEuf","title":"【野狐2段缠绕进攻】第二百一十六局 二路破眼"},"BV1isz9BVEkt":{"url":"https://www.bilibili.com/video/BV1isz9BVEkt","title":"【金蛇狂舞】第四十九局 中央杀龙"},"BV1vYzZBWEdR":{"url":"https://www.bilibili.com/video/BV1vYzZBWEdR","title":"补断的反抗"},"BV1EszZBfERK":{"url":"https://www.bilibili.com/video/BV1EszZBfERK","title":"【金蛇狂舞】第五十局 赢棋不闹事"},"BV1NP6qB2Ejp":{"url":"https://www.bilibili.com/video/BV1NP6qB2Ejp","title":"【金蛇狂舞】野狐5级第五十一局 突破封锁"},"BV1hH6kBzEBg":{"url":"https://www.bilibili.com/video/BV1hH6kBzEBg","title":"围棋直播课（高级班5级-1级）：补断要离远"},"BV18g61ByEjs":{"url":"https://www.bilibili.com/video/BV18g61ByEjs","title":"【金蛇狂舞】野狐5级第五十二局 中央大空"},"BV1HG6tBJEoS":{"url":"https://www.bilibili.com/video/BV1HG6tBJEoS","title":"围棋直播课（高级班5级-1级）：敌之要点"},"BV18c68BvE42":{"url":"https://www.bilibili.com/video/BV18c68BvE42","title":"【金蛇狂舞】野狐5级第五十三局 提醒杀棋"},"BV1qxFMzqESK":{"url":"https://www.bilibili.com/video/BV1qxFMzqESK","title":"【野狐2段缠绕进攻】第二百一十七局 打劫赢了也输"},"BV1e9FTz8EP1":{"url":"https://www.bilibili.com/video/BV1e9FTz8EP1","title":"围棋直播课（高级班5级-1级）：两边同形"},"BV19sFVzCEcb":{"url":"https://www.bilibili.com/video/BV19sFVzCEcb","title":"【野狐2段缠绕进攻】第二百一十八局 逆转奇迹"},"BV12wFLzTEjm":{"url":"https://www.bilibili.com/video/BV12wFLzTEjm","title":"围棋小知识：缠绕进攻"},"BV12CfRBmEQx":{"url":"https://www.bilibili.com/video/BV12CfRBmEQx","title":"【野狐2段缠绕进攻】第二百一十九局 逆转奇迹"},"BV1mQFYzdEWU":{"url":"https://www.bilibili.com/video/BV1mQFYzdEWU","title":"我亲自编著的围棋布局谱书，里面都是古今中外经典棋局讲解。"},"BV1QTFvzvEGJ":{"url":"https://www.bilibili.com/video/BV1QTFvzvEGJ","title":"【金蛇狂舞】野狐5级第五十四局 征子有利"},"BV1aqF6zJEgY":{"url":"https://www.bilibili.com/video/BV1aqF6zJEgY","title":"【金蛇狂舞】野狐5级第五十五局 对手10连胜"},"BV17GFpzCEme":{"url":"https://www.bilibili.com/video/BV17GFpzCEme","title":"围棋做题和下棋哪个更重要？"},"BV1m5FWzcEmj":{"url":"https://www.bilibili.com/video/BV1m5FWzcEmj","title":"【金蛇狂舞】野狐5级第五十六局 破眼"},"BV14xcwzTEh9":{"url":"https://www.bilibili.com/video/BV14xcwzTEh9","title":"【金蛇狂舞】野狐5级第五十七局 最后关头"},"BV1EhcTzuExQ":{"url":"https://www.bilibili.com/video/BV1EhcTzuExQ","title":"【金蛇狂舞】野狐5级第五十八局 破眼封锁"},"BV1uiFmzPEAe":{"url":"https://www.bilibili.com/video/BV1uiFmzPEAe","title":"围棋直播课：两者必得其一"},"BV1suFQzMEqD":{"url":"https://www.bilibili.com/video/BV1suFQzMEqD","title":"【金蛇狂舞】野狐5级第五十九局 弃子逃跑"},"BV1KDcxzME8q":{"url":"https://www.bilibili.com/video/BV1KDcxzME8q","title":"【金蛇狂舞】野狐5级第六十局 杀棋失败"},"BV1KKcvzFECg":{"url":"https://www.bilibili.com/video/BV1KKcvzFECg","title":"围棋直播课：退之后的计算"},"BV1FHcqzoEKx":{"url":"https://www.bilibili.com/video/BV1FHcqzoEKx","title":"【野狐2段缠绕进攻】第二百二十局 冲成裂形"},"BV1uQcEzsEFL":{"url":"https://www.bilibili.com/video/BV1uQcEzsEFL","title":"【野狐2段缠绕进攻】第二百二十一局 形势判断"},"BV13cZEBmEJT":{"url":"https://www.bilibili.com/video/BV13cZEBmEJT","title":"野狐级别多少可以考业3"},"BV1m2ZjBMEpe":{"url":"https://www.bilibili.com/video/BV1m2ZjBMEpe","title":"【野狐2段缠绕进攻】第二百二十二局 杀另一块"},"BV1r2ZHBCEWB":{"url":"https://www.bilibili.com/video/BV1r2ZHBCEWB","title":"抽出身来判断全局，脱先占大场"},"BV1sCZWBWEnm":{"url":"https://www.bilibili.com/video/BV1sCZWBWEnm","title":"【野狐2段缠绕进攻】第二百二十三局 转换思路"},"BV1pHZuBGEtk":{"url":"https://www.bilibili.com/video/BV1pHZuBGEtk","title":"【野狐2段缠绕进攻】第二百二十四局 破空太晚"},"BV1eoZMBbE3x":{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},"BV1JNZkBAEXZ":{"url":"https://www.bilibili.com/video/BV1JNZkBAEXZ","title":"【马到成功】野狐10级第二局 跨断"},"BV1RcZ1BaEhd":{"url":"https://www.bilibili.com/video/BV1RcZ1BaEhd","title":"【马到成功】野狐10级第三局 形势判断"},"BV1Wgf3BHENU":{"url":"https://www.bilibili.com/video/BV1Wgf3BHENU","title":"【马到成功】野狐10级第四局 小飞有跨"},"BV1BRfEBeEkW":{"url":"https://www.bilibili.com/video/BV1BRfEBeEkW","title":"【马到成功】野狐10级第五局 围空赢棋"},"BV113fwBfEND":{"url":"https://www.bilibili.com/video/BV113fwBfEND","title":"【马到成功】野狐10级第六局 开局死活"},"BV1sCfTBVEpR":{"url":"https://www.bilibili.com/video/BV1sCfTBVEpR","title":"【马到成功】野狐10级第七局 战斗力"},"BV1fkfyBBE3c":{"url":"https://www.bilibili.com/video/BV1fkfyBBE3c","title":"【马到成功】野狐10级第八局 脱先占大场"},"BV1XqfsBgEra":{"url":"https://www.bilibili.com/video/BV1XqfsBgEra","title":"【马到成功】野狐10级第九局 赢棋不闹事"},"BV1kJA6zkEvF":{"url":"https://www.bilibili.com/video/BV1kJA6zkEvF","title":"【马到成功】野狐10级第十局 检查自己"},"BV14KASzVE24":{"url":"https://www.bilibili.com/video/BV14KASzVE24","title":"【马到成功】野狐10级第十一局 手筋死活"},"BV1wCA8zjEnE":{"url":"https://www.bilibili.com/video/BV1wCA8zjEnE","title":"【马到成功】野狐10级第十二局 吃子手段"},"BV1LMAqzWEhR":{"url":"https://www.bilibili.com/video/BV1LMAqzWEhR","title":"围棋小知识—两番收腹成尤小（1）"},"BV1MxAzzSERP":{"url":"https://www.bilibili.com/video/BV1MxAzzSERP","title":"【马到成功】野狐10级第十三局 紧贴二路"},"BV1K1AizuEaa":{"url":"https://www.bilibili.com/video/BV1K1AizuEaa","title":"围棋小知识—两番收腹成尤小（2）"},"BV14mABz1EVu":{"url":"https://www.bilibili.com/video/BV14mABz1EVu","title":"【马到成功】野狐10级第十四局 脱先占大场"},"BV1N2AozFEso":{"url":"https://www.bilibili.com/video/BV1N2AozFEso","title":"【马到成功】野狐10级第十五局 收官贴边"},"BV11TAfzYEHv":{"url":"https://www.bilibili.com/video/BV11TAfzYEHv","title":"正月十五元宵节，山西的传统闹元宵"},"BV1WAPKzJETk":{"url":"https://www.bilibili.com/video/BV1WAPKzJETk","title":"【马到成功】野狐10级第十六局 预判计算"},"BV1XgPrzhEFJ":{"url":"https://www.bilibili.com/video/BV1XgPrzhEFJ","title":"【马到成功】野狐10级第十七局 靠完连扳"},"BV1EmPszwEo7":{"url":"https://www.bilibili.com/video/BV1EmPszwEo7","title":"【马到成功】野狐10级第十八局 二子头必扳"},"BV1frPazEEb1":{"url":"https://www.bilibili.com/video/BV1frPazEEb1","title":"【马到成功】野狐10级第十九局 先手补断"},"BV1q4NTz1ESz":{"url":"https://www.bilibili.com/video/BV1q4NTz1ESz","title":"围棋直播课（高级班5级-1级）：棋从宽处行"},"BV1XZNMzVEdz":{"url":"https://www.bilibili.com/video/BV1XZNMzVEdz","title":"【马到成功】野狐10级第二十局 放了再杀"},"BV1cXPQzCEnL":{"url":"https://www.bilibili.com/video/BV1cXPQzCEnL","title":"【马到成功】野狐10级第二十一局 没做成眼"},"BV1vnNczxENb":{"url":"https://www.bilibili.com/video/BV1vnNczxENb","title":"【马到成功】野狐10级第二十二局 自查自纠"},"BV1yVwFzhEda":{"url":"https://www.bilibili.com/video/BV1yVwFzhEda","title":"【马到成功】野狐10级第二十三局 扭断长一方"},"BV1gtwAzUEwp":{"url":"https://www.bilibili.com/video/BV1gtwAzUEwp","title":"【马到成功】野狐10级第二十四局 找到缺陷"},"BV1pewJzUEuw":{"url":"https://www.bilibili.com/video/BV1pewJzUEuw","title":"【马到成功】野狐10级第二十五局 脱先宽处行"},"BV1AywxzKEYA":{"url":"https://www.bilibili.com/video/BV1AywxzKEYA","title":"【马到成功】野狐10级第二十六局 猴子脸"},"BV1hZwMzYE58":{"url":"https://www.bilibili.com/video/BV1hZwMzYE58","title":"【马到成功】野狐10级第二十七局 注意断点"},"BV1HbwLziELj":{"url":"https://www.bilibili.com/video/BV1HbwLziELj","title":"【马到成功】野狐10级第二十八局 二路收官"},"BV1piw9zLEiH":{"url":"https://www.bilibili.com/video/BV1piw9zLEiH","title":"【马到成功】野狐10级第二十九局 杀棋补自己"},"BV1yzwvz8EFb":{"url":"https://www.bilibili.com/video/BV1yzwvz8EFb","title":"【马到成功】野狐10级第三十局 瞬间围大空"},"BV1h7wkzZExn":{"url":"https://www.bilibili.com/video/BV1h7wkzZExn","title":"提升布局和大局观这本围棋布局谱书，我亲自著作有100盘棋局"},"BV1RgwkzYEir":{"url":"https://www.bilibili.com/video/BV1RgwkzYEir","title":"【马到成功】野狐9级第一局 逢靠必扳"},"BV1HiAjzCEDE":{"url":"https://www.bilibili.com/video/BV1HiAjzCEDE","title":"【马到成功】野狐9级第二局 围大空"},"BV1twAPzEED5":{"url":"https://www.bilibili.com/video/BV1twAPzEED5","title":"【马到成功】野狐9级第三局 封锁起来-竖屏"},"BV1h3AGz5EaN":{"url":"https://www.bilibili.com/video/BV1h3AGz5EaN","title":"【马到成功】野狐9级第四局 成功渡过"},"BV1RaQoBEE2D":{"url":"https://www.bilibili.com/video/BV1RaQoBEE2D","title":"【马到成功】野狐9级第五局 中央战斗"},"BV1fRQzBzEPt":{"url":"https://www.bilibili.com/video/BV1fRQzBzEPt","title":"【马到成功】野狐9级第六局 白棋能活"},"BV1oaQmB4E6g":{"url":"https://www.bilibili.com/video/BV1oaQmB4E6g","title":"【马到成功】野狐9级第七局 顺势围空"},"BV1ZiXWB8EGr":{"url":"https://www.bilibili.com/video/BV1ZiXWB8EGr","title":"【马到成功】野狐9级第八局 我比他大"},"BV1gkXMB3Er4":{"url":"https://www.bilibili.com/video/BV1gkXMB3Er4","title":"【马到成功】野狐9级第九局 围空赢棋"},"BV1q1XjB3E7X":{"url":"https://www.bilibili.com/video/BV1q1XjB3E7X","title":"【马到成功】野狐9级第十局 打入做活"},"BV17CXDB6EXw":{"url":"https://www.bilibili.com/video/BV17CXDB6EXw","title":"【马到成功】野狐9级第十一局 小飞跨断"},"BV1s7XYBvEEw":{"url":"https://www.bilibili.com/video/BV1s7XYBvEEw","title":"【马到成功】野狐9级第十二局 杀大龙"},"BV1ccXrBEEAW":{"url":"https://www.bilibili.com/video/BV1ccXrBEEAW","title":"【马到成功】野狐9级第十三局 顺势围空"},"BV1Lg9VBaEcP":{"url":"https://www.bilibili.com/video/BV1Lg9VBaEcP","title":"【马到成功】野狐9级第十四局 围空破空"},"BV1gZ9pBnE1e":{"url":"https://www.bilibili.com/video/BV1gZ9pBnE1e","title":"【马到成功】野狐9级第十五局 进攻不杀"},"BV1sc9MBAEBP":{"url":"https://www.bilibili.com/video/BV1sc9MBAEBP","title":"【马到成功】野狐9级第十六局 五招计算"},"BV1wsDuBREgL":{"url":"https://www.bilibili.com/video/BV1wsDuBREgL","title":"【马到成功】野狐9级第十七局 看不到吃子"},"BV1XmSUBEEEK":{"url":"https://www.bilibili.com/video/BV1XmSUBEEEK","title":"【马到成功】野狐9级第十八局 点三三吃掉"},"BV1scSSBzEos":{"url":"https://www.bilibili.com/video/BV1scSSBzEos","title":"【马到成功】野狐9级第十九局 悄悄围空"},"BV1MRDaBYEAc":{"url":"https://www.bilibili.com/video/BV1MRDaBYEAc","title":"【野狐4段以柔克刚】第三十局 小技巧"},"BV1r7DjBkErx":{"url":"https://www.bilibili.com/video/BV1r7DjBkErx","title":"【马到成功】野狐9级第二十局 本能打劫活"},"BV1wQDWBYEtT":{"url":"https://www.bilibili.com/video/BV1wQDWBYEtT","title":"【马到成功】野狐9级第二十一局 杀完再杀"},"BV1AQDxB3EoC":{"url":"https://www.bilibili.com/video/BV1AQDxB3EoC","title":"【马到成功】野狐9级第二十二局 实战常形"},"BV1gGD1BzE2F":{"url":"https://www.bilibili.com/video/BV1gGD1BzE2F","title":"【马到成功】野狐9级第二十三局 不可以"},"BV175D9BgE7A":{"url":"https://www.bilibili.com/video/BV175D9BgE7A","title":"【马到成功】野狐9级第二十四局 养肥了杀"},"BV1XKQbBaEG7":{"url":"https://www.bilibili.com/video/BV1XKQbBaEG7","title":"【马到成功】野狐9级第二十五局 收气吃子"},"BV1BFQgB9EVo":{"url":"https://www.bilibili.com/video/BV1BFQgB9EVo","title":"【马到成功】野狐9级第二十六局 先吃一半"},"BV1EfQEBjEAC":{"url":"https://www.bilibili.com/video/BV1EfQEBjEAC","title":"【马到成功】野狐9级第二十七局 杀棋补自己"},"BV18BQnBBEFP":{"url":"https://www.bilibili.com/video/BV18BQnBBEFP","title":"【马到成功】野狐9级第二十八局 宽处行"},"BV1x2QnBAEvb":{"url":"https://www.bilibili.com/video/BV1x2QnBAEvb","title":"【马到成功】野狐9级第二十九局 杀不掉没事"},"BV1yNdpBCEij":{"url":"https://www.bilibili.com/video/BV1yNdpBCEij","title":"【马到成功】野狐9级第三十局 围上大空"},"BV1CeoFBEEoq":{"url":"https://www.bilibili.com/video/BV1CeoFBEEoq","title":"【马到成功】野狐8级第一局 吃子不对"},"BV177oKBsEZa":{"url":"https://www.bilibili.com/video/BV177oKBsEZa","title":"【马到成功】野狐8级第二局 吃子方式"},"BV1ZpdmBMEfV":{"url":"https://www.bilibili.com/video/BV1ZpdmBMEfV","title":"【马到成功】野狐8级第三局 简单赢棋"},"BV1DNoxBPEvd":{"url":"https://www.bilibili.com/video/BV1DNoxBPEvd","title":"【马到成功】野狐8级第四局 杀棋活棋"},"BV1XhoMBpEbn":{"url":"https://www.bilibili.com/video/BV1XhoMBpEbn","title":"【马到成功】野狐8级第五局 贴边贴角"},"BV1G1o5BMEK5":{"url":"https://www.bilibili.com/video/BV1G1o5BMEK5","title":"【马到成功】野狐8级第六局 保住优势"},"BV1MioSBwEyc":{"url":"https://www.bilibili.com/video/BV1MioSBwEyc","title":"【马到成功】野狐8级第七局 对方无理"},"BV1pcoiBmEuo":{"url":"https://www.bilibili.com/video/BV1pcoiBmEuo","title":"【马到成功】野狐8级第八局 吃掉它"},"BV1hEoCBEEeM":{"url":"https://www.bilibili.com/video/BV1hEoCBEEeM","title":"【马到成功】野狐8级第九局 猴子脸做眼"},"BV1779kBJEeb":{"url":"https://www.bilibili.com/video/BV1779kBJEeb","title":"【马到成功】野狐8级第十局 进攻围大空"},"BV15c9DBPENf":{"url":"https://www.bilibili.com/video/BV15c9DBPENf","title":"【马到成功】野狐8级第十一局 死活计算"},"BV1CM9YBeETw":{"url":"https://www.bilibili.com/video/BV1CM9YBeETw","title":"【马到成功】野狐8级第十二局 跳枷吃子"},"BV1gnRMBVEVy":{"url":"https://www.bilibili.com/video/BV1gnRMBVEVy","title":"【马到成功】野狐8级第十三局 吃子手筋-横屏"},"BV1ytR7BbEQn":{"url":"https://www.bilibili.com/video/BV1ytR7BbEQn","title":"【马到成功】野狐8级第十四局 草肚皮"},"BV1XY9dB1EME":{"url":"https://www.bilibili.com/video/BV1XY9dB1EME","title":"【马到成功】野狐8级第十五局 进攻你不跑"},"BV1BjRqBBEFe":{"url":"https://www.bilibili.com/video/BV1BjRqBBEFe","title":"【马到成功】野狐8级第十六局 乱下杀掉他"},"BV1dDRkBDE9h":{"url":"https://www.bilibili.com/video/BV1dDRkBDE9h","title":"【马到成功】野狐8级第十七局 布局占宽处"},"BV1XGRbBuEb6":{"url":"https://www.bilibili.com/video/BV1XGRbBuEb6","title":"【马到成功】野狐8级第十八局 收官贴边路"},"BV15YdPBkETS":{"url":"https://www.bilibili.com/video/BV15YdPBkETS","title":"【马到成功】野狐8级第十九局 猴子脸做眼"},"BV1NHdgB5EWE":{"url":"https://www.bilibili.com/video/BV1NHdgB5EWE","title":"【马到成功】野狐8级第二十局 拖刀计"},"BV1mWRQBFEtm":{"url":"https://www.bilibili.com/video/BV1mWRQBFEtm","title":"【马到成功】野狐8级第二十一局 预判补断"},"BV1fP5E6pETf":{"url":"https://www.bilibili.com/video/BV1fP5E6pETf","title":"【马到成功】野狐8级第二十二局 先围起来"},"BV1R4546zEA5":{"url":"https://www.bilibili.com/video/BV1R4546zEA5","title":"梦百合杯：战鹰（黑）VS 崔精（白）"},"BV1vA5x6TE17":{"url":"https://www.bilibili.com/video/BV1vA5x6TE17","title":"【马到成功】野狐8级第二十三局 围的比他大"},"BV1oQ5u6bEzx":{"url":"https://www.bilibili.com/video/BV1oQ5u6bEzx","title":"【野狐3段弃子争先】第一百零二局 顺势围空"},"BV1tR5y65EAq":{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},"BV1TQ596MEvp":{"url":"https://www.bilibili.com/video/BV1TQ596MEvp","title":"【马到成功】野狐8级第二十五局 吃子不着急"},"BV1qo5e6AEUu":{"url":"https://www.bilibili.com/video/BV1qo5e6AEUu","title":"【野狐3段弃子争先】第一百零三局 转换判断"},"BV1f15r6XEPi":{"url":"https://www.bilibili.com/video/BV1f15r6XEPi","title":"【马到成功】野狐8级第二十六局 吃子训练"},"BV1nRLg6gEXf":{"url":"https://www.bilibili.com/video/BV1nRLg6gEXf","title":"【野狐3段弃子争先】第一百零四局 缠绕进攻"},"BV1HTLJ6PEXV":{"url":"https://www.bilibili.com/video/BV1HTLJ6PEXV","title":"【马到成功】野狐8级第二十七局 外势围大空"},"BV1BKLP6UEeo":{"url":"https://www.bilibili.com/video/BV1BKLP6UEeo","title":"【野狐3段弃子争先】第一百零五局 提前限制"},"BV1H6LP6xE2z":{"url":"https://www.bilibili.com/video/BV1H6LP6xE2z","title":"【马到成功】野狐8级第二十八局 补断点"},"BV1quLB6yEbL":{"url":"https://www.bilibili.com/video/BV1quLB6yEbL","title":"【马到成功】野狐8级第二十九局 对方乱下"},"BV145Lz6cE3A":{"url":"https://www.bilibili.com/video/BV145Lz6cE3A","title":"【野狐3段弃子争先】第一百零六局 棋型要点"},"BV19DL16fEys":{"url":"https://www.bilibili.com/video/BV19DL16fEys","title":"【野狐3段弃子争先】第一百零七局 进攻围空"},"BV1HfL26VE5L":{"url":"https://www.bilibili.com/video/BV1HfL26VE5L","title":"【马到成功】野狐8级第三十局 十秒计算"},"BV1SxL46PEa5":{"url":"https://www.bilibili.com/video/BV1SxL46PEa5","title":"【野狐3段弃子争先】第一百零八局 不凑他好型"},"BV1S8Lb6uEDF":{"url":"https://www.bilibili.com/video/BV1S8Lb6uEDF","title":"【马到成功】野狐8级第三十一局 宽枷封锁"},"BV1KQGt6xE3h":{"url":"https://www.bilibili.com/video/BV1KQGt6xE3h","title":"【马到成功】野狐7级第一局 吃个尾巴"},"BV178G86EEZA":{"url":"https://www.bilibili.com/video/BV178G86EEZA","title":"【野狐3段弃子争先】第一百零九局 逃过一劫"},"BV1WgGq65Eik":{"url":"https://www.bilibili.com/video/BV1WgGq65Eik","title":"【马到成功】野狐7级第二局 赶快脱先"},"BV1N4Gi6yEzP":{"url":"https://www.bilibili.com/video/BV1N4Gi6yEzP","title":"【野狐3段弃子争先】第一百一十局 围杀大龙"},"BV1zAG767EtZ":{"url":"https://www.bilibili.com/video/BV1zAG767EtZ","title":"【马到成功】野狐7级第三局 慢慢围起来"},"BV17QGJ6pE1M":{"url":"https://www.bilibili.com/video/BV17QGJ6pE1M","title":"【野狐3段弃子争先】第一百一十一局 精确计算"},"BV1ZHGx6TECk":{"url":"https://www.bilibili.com/video/BV1ZHGx6TECk","title":"【野狐3段弃子争先】第一百一十二局 外势围不成"},"BV1beGd66EpT":{"url":"https://www.bilibili.com/video/BV1beGd66EpT","title":"【马到成功】野狐7级第四局 不跑就杀"},"BV1w3GZ6NEoS":{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},"BV1QwVP6eEsb":{"url":"https://www.bilibili.com/video/BV1QwVP6eEsb","title":"【马到成功】野狐7级第五局 舍小就大"},"BV1cCVA6mE7m":{"url":"https://www.bilibili.com/video/BV1cCVA6mE7m","title":"【野狐3段弃子争先】第一百一十三局 三块缠绕"},"BV1SaGy6GEoE":{"url":"https://www.bilibili.com/video/BV1SaGy6GEoE","title":"【马到成功】野狐7级第六局 不怕犯错"},"BV1uRG16jEkV":{"url":"https://www.bilibili.com/video/BV1uRG16jEkV","title":"【野狐3段弃子争先】第一百一十四局 心态调整"},"BV1xMVp6VECi":{"url":"https://www.bilibili.com/video/BV1xMVp6VECi","title":"【马到成功】野狐7级第七局 定式封锁"},"BV1Y3VH6HEQT":{"url":"https://www.bilibili.com/video/BV1Y3VH6HEQT","title":"【野狐3段弃子争先】第一百一十五局 高段手筋"},"BV1whVh68E9X":{"url":"https://www.bilibili.com/video/BV1whVh68E9X","title":"【马到成功】野狐7级第八局 七招计算"},"BV1y1V86cEqb":{"url":"https://www.bilibili.com/video/BV1y1V86cEqb","title":"【野狐3段弃子争先】第一百一十六局 杀大龙计算"},"BV1gCVV6tE2K":{"url":"https://www.bilibili.com/video/BV1gCVV6tE2K","title":"【野狐3段弃子争先】第一百一十七局 计算清楚"},"BV1QfVG6tEBa":{"url":"https://www.bilibili.com/video/BV1QfVG6tEBa","title":"【马到成功】野狐7级第九局 吃子手筋"},"BV1PMVn6vEvy":{"url":"https://www.bilibili.com/video/BV1PMVn6vEvy","title":"【野狐3段弃子争先】第一百一十八局 外势太厚"},"BV1BzVJ6sEkF":{"url":"https://www.bilibili.com/video/BV1BzVJ6sEkF","title":"【马到成功】野狐7级第十局 收官贴边"},"BV18wVo6LE5g":{"url":"https://www.bilibili.com/video/BV18wVo6LE5g","title":"【野狐3段弃子争先】第一百一十九局 学会脱先"},"BV1shVd6iEF9":{"url":"https://www.bilibili.com/video/BV1shVd6iEF9","title":"【马到成功】野狐7级第十一局 拆二拆三"},"BV1beVz68Eu2":{"url":"https://www.bilibili.com/video/BV1beVz68Eu2","title":"【马到成功】野狐7级第十二局 乱冲一气"},"BV1FuVz6mE9s":{"url":"https://www.bilibili.com/video/BV1FuVz6mE9s","title":"【野狐3段弃子争先】第一百二十局 不肯放弃"},"BV1ETV26wEna":{"url":"https://www.bilibili.com/video/BV1ETV26wEna","title":"【马到成功】野狐7级第十三局 真正的弱点"},"BV1VeV169Ebs":{"url":"https://www.bilibili.com/video/BV1VeV169Ebs","title":"【野狐3段弃子争先】第一百二十一局 意外的吃子"},"BV1Jo7o6GE2G":{"url":"https://www.bilibili.com/video/BV1Jo7o6GE2G","title":"【野狐3段弃子争先】第一百二十二局 弃子杀棋"},"BV1QcEc6KETe":{"url":"https://www.bilibili.com/video/BV1QcEc6KETe","title":"【马到成功】野狐7级第十四局 不跑就杀"},"BV1Kf7k6yE5o":{"url":"https://www.bilibili.com/video/BV1Kf7k6yE5o","title":"【马到成功】野狐7级第十五局 开局爬二路"},"BV1BY7k6aEYA":{"url":"https://www.bilibili.com/video/BV1BY7k6aEYA","title":"【野狐3段弃子争先】第一百二十三局 稳健杀棋"},"BV1Hz7D68EfW":{"url":"https://www.bilibili.com/video/BV1Hz7D68EfW","title":"【马到成功】野狐7级第十六局 慢慢赢棋"},"BV1Rd7D6UEhk":{"url":"https://www.bilibili.com/video/BV1Rd7D6UEhk","title":"【野狐3段弃子争先】第一百二十四局 看准脱先"},"BV1V8EJ6FEHA":{"url":"https://www.bilibili.com/video/BV1V8EJ6FEHA","title":"【马到成功】野狐7级第十七局 实战计算"},"BV1ziET6iEKx":{"url":"https://www.bilibili.com/video/BV1ziET6iEKx","title":"【野狐3段弃子争先】第一百二十六局 乱战求生"},"BV1XeEg6vEdY":{"url":"https://www.bilibili.com/video/BV1XeEg6vEdY","title":"【马到成功】野狐7级第十八局 只围一边"},"BV1zSEL6fEva":{"url":"https://www.bilibili.com/video/BV1zSEL6fEva","title":"【野狐3段弃子争先】第一百二十七局 被吃不可怕"},"BV15EEm63EFU":{"url":"https://www.bilibili.com/video/BV15EEm63EFU","title":"【马到成功】野狐7级第十九局 对围杀棋"},"BV17sE96hEwF":{"url":"https://www.bilibili.com/video/BV17sE96hEwF","title":"【野狐3段弃子争先】第一百二十八局 桥豆麻袋"},"BV19DEX69Ej5":{"url":"https://www.bilibili.com/video/BV19DEX69Ej5","title":"【马到成功】野狐7级第二十局 比他大"},"BV1RXEe6zEmt":{"url":"https://www.bilibili.com/video/BV1RXEe6zEmt","title":"【野狐3段弃子争先】第一百二十九局 看准死活"},"BV1QfEe6vEr3":{"url":"https://www.bilibili.com/video/BV1QfEe6vEr3","title":"【马到成功】野狐7级第二十一局 多算几步"},"BV1ziEr6eEkF":{"url":"https://www.bilibili.com/video/BV1ziEr6eEkF","title":"【马到成功】野狐7级第二十二局 法国选手"},"BV1ECEC6BEkZ":{"url":"https://www.bilibili.com/video/BV1ECEC6BEkZ","title":"【野狐3段弃子争先】第一百三十局 跳断吃大龙"},"BV1KoJn6WEu3":{"url":"https://www.bilibili.com/video/BV1KoJn6WEu3","title":"【马到成功】野狐7级第二十三局 破眼做眼"},"BV1eBJn6iECA":{"url":"https://www.bilibili.com/video/BV1eBJn6iECA","title":"【野狐3段弃子争先】第一百三十一局 大龙缠斗"},"BV1eFJp6gE9p":{"url":"https://www.bilibili.com/video/BV1eFJp6gE9p","title":"LG杯半决赛：王星昊先捞后洗耍大龙拿下申真谞"},"BV1U7Jw6MET1":{"url":"https://www.bilibili.com/video/BV1U7Jw6MET1","title":"【马到成功】野狐7级第二十四局 棋形手筋"},"BV1gLJP67Ep3":{"url":"https://www.bilibili.com/video/BV1gLJP67Ep3","title":"【野狐3段弃子争先】第一百三十二局 三连星打入"},"BV1VWJg6KEFK":{"url":"https://www.bilibili.com/video/BV1VWJg6KEFK","title":"【马到成功】野狐7级第二十五局 小心被吃"},"BV1SDJ36iEau":{"url":"https://www.bilibili.com/video/BV1SDJ36iEau","title":"【野狐3段弃子争先】第一百三十三局 草帽四"},"BV1CEj36mEAk":{"url":"https://www.bilibili.com/video/BV1CEj36mEAk","title":"LG杯决赛：王星昊缓四气劫拖垮申旻俊夺冠"},"BV1ZejV65E4D":{"url":"https://www.bilibili.com/video/BV1ZejV65E4D","title":"【野狐3段弃子争先】第一百三十四局 计算深度"},"BV1LojG66EHR":{"url":"https://www.bilibili.com/video/BV1LojG66EHR","title":"【马到成功】野狐7级第二十六局 妙手一挤"},"BV1S3LX6zE4k":{"url":"https://www.bilibili.com/video/BV1S3LX6zE4k","title":"【马到成功】野狐7级第二十七局 定式无理手"},"BV1dfLQ6mE7Y":{"url":"https://www.bilibili.com/video/BV1dfLQ6mE7Y","title":"【野狐3段弃子争先】第一百三十五局 立二拆四"},"BV1Xwjw6qEqR":{"url":"https://www.bilibili.com/video/BV1Xwjw6qEqR","title":"【野狐3段弃子争先】第一百三十六局 跳罩定式"},"BV1U8jc6bENM":{"url":"https://www.bilibili.com/video/BV1U8jc6bENM","title":"【马到成功】野狐7级第二十八局 破眼手段"},"BV1Vkjw6gEHv":{"url":"https://www.bilibili.com/video/BV1Vkjw6gEHv","title":"【野狐3段弃子争先】第一百三十七局 顺势围空"},"BV1G1jw6MEK8":{"url":"https://www.bilibili.com/video/BV1G1jw6MEK8","title":"【马到成功】野狐7级第二十九局 贴边杀棋"},"BV11pjB6fErw":{"url":"https://www.bilibili.com/video/BV11pjB6fErw","title":"【马到成功】野狐7级第三十局 八口收气"},"BV1vwjB6VEeA":{"url":"https://www.bilibili.com/video/BV1vwjB6VEeA","title":"【野狐3段弃子争先】第一百三十八局 反抗无理手"},"BV1jwjb6pE9y":{"url":"https://www.bilibili.com/video/BV1jwjb6pE9y","title":"【马到成功】野狐7级第三十一局 向后退让"},"BV154jt6jEgQ":{"url":"https://www.bilibili.com/video/BV154jt6jEgQ","title":"【野狐3段弃子争先】第一百三十九局 一脚深一脚浅"},"BV1wv7A6ZEwv":{"url":"https://www.bilibili.com/video/BV1wv7A6ZEwv","title":"【野狐3段弃子争先】第一百四十局 无理手"},"BV1Er7A69Ep6":{"url":"https://www.bilibili.com/video/BV1Er7A69Ep6","title":"【马到成功】野狐7级第三十二局 已经杀掉"},"BV1Zejm6GED2":{"url":"https://www.bilibili.com/video/BV1Zejm6GED2","title":"【马到成功】野狐7级第三十三局 守住断点"},"BV1jFjS65Ejy":{"url":"https://www.bilibili.com/video/BV1jFjS65Ejy","title":"【野狐3段弃子争先】第一百四十一局 主战场"},"BV1VEjd6xEKz":{"url":"https://www.bilibili.com/video/BV1VEjd6xEKz","title":"【野狐3段弃子争先】第一百四十二局 不听劝"},"BV14SjR6LEyQ":{"url":"https://www.bilibili.com/video/BV14SjR6LEyQ","title":"【马到成功】野狐7级第三十四局 马上破空"},"BV1gx786UEZr":{"url":"https://www.bilibili.com/video/BV1gx786UEZr","title":"【马到成功】野狐7级第三十五局 缓慢破空"},"BV1oh7b6xERk":{"url":"https://www.bilibili.com/video/BV1oh7b6xERk","title":"【野狐3段弃子争先】第一百四十三局 点方死活"},"BV1qB7Y6TEqs":{"url":"https://www.bilibili.com/video/BV1qB7Y6TEqs","title":"【野狐3段弃子争先】第一百四十四局 二路漏"},"BV1Xk7h6dE69":{"url":"https://www.bilibili.com/video/BV1Xk7h6dE69","title":"【马到成功】野狐7级第三十六局 三路托"},"BV1oJ7p6zEZp":{"url":"https://www.bilibili.com/video/BV1oJ7p6zEZp","title":"【马到成功】野狐7级第三十七局 标准死活题"},"BV19y7H6YE5a":{"url":"https://www.bilibili.com/video/BV19y7H6YE5a","title":"【野狐3段弃子争先】第一百四十五局 有眼杀无眼"},"BV1hvTP6nEbG":{"url":"https://www.bilibili.com/video/BV1hvTP6nEbG","title":"【马到成功】野狐7级第三十八局 妙手一扑"},"BV11hTT6SEz5":{"url":"https://www.bilibili.com/video/BV11hTT6SEz5","title":"【野狐3段弃子争先】第一百四十六局 声东击西"},"BV1UXKS6rEQf":{"url":"https://www.bilibili.com/video/BV1UXKS6rEQf","title":"【马到成功】野狐7级第三十九局 打入方式"},"BV1NpKS6AEAH":{"url":"https://www.bilibili.com/video/BV1NpKS6AEAH","title":"【野狐3段弃子争先】第一百四十七局 压迫拆二"},"BV1vWKD6nEAz":{"url":"https://www.bilibili.com/video/BV1vWKD6nEAz","title":"【马到成功】野狐7级第四十局 大飞围空"},"BV1atKD6mEsr":{"url":"https://www.bilibili.com/video/BV1atKD6mEsr","title":"【野狐3段弃子争先】第一百四十八局 走厚外围"},"BV1xoTY6ZEhB":{"url":"https://www.bilibili.com/video/BV1xoTY6ZEhB","title":"【马到成功】野狐7级第四十一局 找劫材"},"BV1jHTi6JEWz":{"url":"https://www.bilibili.com/video/BV1jHTi6JEWz","title":"【野狐3段弃子争先】第一百四十九局 妙手杀棋"},"BV1eUTq6SEmg":{"url":"https://www.bilibili.com/video/BV1eUTq6SEmg","title":"【马到成功】野狐7级第四十二局 挖要点"},"BV1piTj6ME3F":{"url":"https://www.bilibili.com/video/BV1piTj6ME3F","title":"【野狐3段弃子争先】第一百五十局 窄处挂角"},"BV1VvT76ZEWL":{"url":"https://www.bilibili.com/video/BV1VvT76ZEWL","title":"【马到成功】野狐7级第四十三局 棋从断处生"},"BV1aqT764EXa":{"url":"https://www.bilibili.com/video/BV1aqT764EXa","title":"【野狐3段弃子争先】第一百五十一局 一定杀掉"},"BV1vJTp6VE8J":{"url":"https://www.bilibili.com/video/BV1vJTp6VE8J","title":"【马到成功】野狐7级第四十四局 冲 断"},"BV1iATx6QEZm":{"url":"https://www.bilibili.com/video/BV1iATx6QEZm","title":"【野狐3段弃子争先】第一百五十二局 立二拆四"},"BV1DMTy6cE6z":{"url":"https://www.bilibili.com/video/BV1DMTy6cE6z","title":"【马到成功】野狐7级第四十五局 围住角空"},"BV1ykT16dEne":{"url":"https://www.bilibili.com/video/BV1ykT16dEne","title":"【野狐3段弃子争先】第一百五十三局 大转换"},"BV1HrTX66E7d":{"url":"https://www.bilibili.com/video/BV1HrTX66E7d","title":"【马到成功】野狐7级第四十六局 活不了"},"BV1ReTQ6xEgm":{"url":"https://www.bilibili.com/video/BV1ReTQ6xEgm","title":"【野狐3段弃子争先】第一百五十四局 小飞宽枷"},"BV1gKT96WEzo":{"url":"https://www.bilibili.com/video/BV1gKT96WEzo","title":"【马到成功】野狐7级第四十七局 不能接"},"BV1uuMt6JE5w":{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},"BV1N1Mh6pEWN":{"url":"https://www.bilibili.com/video/BV1N1Mh6pEWN","title":"【马到成功】野狐7级第四十八局 三眼两做"},"BV1bHMe6vEHM":{"url":"https://www.bilibili.com/video/BV1bHMe6vEHM","title":"【野狐3段弃子争先】第一百五十六局 经典定式"},"BV11DMv6eE9E":{"url":"https://www.bilibili.com/video/BV11DMv6eE9E","title":"【马到成功】野狐7级第四十九局 窄处挂角"},"BV1juMi6HESt":{"url":"https://www.bilibili.com/video/BV1juMi6HESt","title":"【野狐3段弃子争先】第一百五十七局 惩罚不拆三"},"BV1mTNj6gEMH":{"url":"https://www.bilibili.com/video/BV1mTNj6gEMH","title":"【马到成功】野狐7级第五十局 找断点"},"BV1DcNj65EGd":{"url":"https://www.bilibili.com/video/BV1DcNj65EGd","title":"【野狐3段弃子争先】第一百五十八局 瞄着托过"},"BV16iNs6pEkL":{"url":"https://www.bilibili.com/video/BV16iNs6pEkL","title":"日本第66届NHK杯赵治勋VS芝野虎丸"},"BV1iSN46HEVS":{"url":"https://www.bilibili.com/video/BV1iSN46HEVS","title":"【马到成功】野狐7级第五十一局 声东击西"},"BV1jMN46nEL2":{"url":"https://www.bilibili.com/video/BV1jMN46nEL2","title":"【野狐3段弃子争先】第一百五十九局 妙手一弯"},"BV1c3Nc6pEJ7":{"url":"https://www.bilibili.com/video/BV1c3Nc6pEJ7","title":"【马到成功】野狐7级第五十二局 可以打穿"},"BV1SaNg6fEH7":{"url":"https://www.bilibili.com/video/BV1SaNg6fEH7","title":"【野狐3段弃子争先】第一百六十局 棋形缺陷"},"BV1uoN168EEo":{"url":"https://www.bilibili.com/video/BV1uoN168EEo","title":"【马到成功】野狐7级第五十三局 三路打入"},"BV1WyNy6UEde":{"url":"https://www.bilibili.com/video/BV1WyNy6UEde","title":"【野狐3段弃子争先】第一百六十一局 高目占角"},"BV1TqN96LE4k":{"url":"https://www.bilibili.com/video/BV1TqN96LE4k","title":"【马到成功】野狐7级第五十四局 突破手段"},"BV1AoNt6iEWs":{"url":"https://www.bilibili.com/video/BV1AoNt6iEWs","title":"【野狐3段弃子争先】第一百六十二局 小飞宽枷"},"BV1ErNi6UEbg":{"url":"https://www.bilibili.com/video/BV1ErNi6UEbg","title":"【马到成功】野狐7级第五十五局 二路拆三"},"BV1hLNi6iEh1":{"url":"https://www.bilibili.com/video/BV1hLNi6iEh1","title":"【马到成功】野狐7级第五十五局 二路拆三"},"BV1z6Kg67EU8":{"url":"https://www.bilibili.com/video/BV1z6Kg67EU8","title":"【野狐3段弃子争先】第一百六十四局 开局二路"},"BV1hpKG6BEVv":{"url":"https://www.bilibili.com/video/BV1hpKG6BEVv","title":"【马到成功】野狐7级第五十六局 围住右边"},"BV1MBNd6pEjN":{"url":"https://www.bilibili.com/video/BV1MBNd6pEjN","title":"【野狐3段弃子争先】第一百六十五局 二路跳入"},"BV1vsNd6wEcs":{"url":"https://www.bilibili.com/video/BV1vsNd6wEcs","title":"【马到成功】野狐7级第五十七局 打入进攻"},"BV1oDKc6UExH":{"url":"https://www.bilibili.com/video/BV1oDKc6UExH","title":"【野狐3段弃子争先】第一百六十六局 小飞出头"},"BV1VkKP6QE4Y":{"url":"https://www.bilibili.com/video/BV1VkKP6QE4Y","title":"【马到成功】野狐7级第五十八局 拐棍带弯"},"BV1D3K66UEvC":{"url":"https://www.bilibili.com/video/BV1D3K66UEvC","title":"【马到成功】野狐7级第五十九局 二路扳出"},"BV1TkKr67Eu8":{"url":"https://www.bilibili.com/video/BV1TkKr67Eu8","title":"【野狐3段弃子争先】第一百六十七局 不是双活"},"BV1fWKp62Emz":{"url":"https://www.bilibili.com/video/BV1fWKp62Emz","title":"【野狐3段弃子争先】第一百六十八局 二路挤过"},"BV1piKH6SEge":{"url":"https://www.bilibili.com/video/BV1piKH6SEge","title":"【马到成功】野狐7级第六十局 直接点杀"},"BV1qFKb6tEVT":{"url":"https://www.bilibili.com/video/BV1qFKb6tEVT","title":"【马到成功】野狐7级第六十一局 想要扳过"},"BV15UKh6YEBe":{"url":"https://www.bilibili.com/video/BV15UKh6YEBe","title":"【野狐3段弃子争先】第一百六十九局 反攻号角"},"BV1Nfg66HE41":{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},"BV16ggC6DEdR":{"url":"https://www.bilibili.com/video/BV16ggC6DEdR","title":"【马到成功】野狐7级第六十二局 不能挤"},"BV15Cgk6gEKC":{"url":"https://www.bilibili.com/video/BV15Cgk6gEKC","title":"【野狐3段弃子争先】第一百七十局 直接夹攻"},"BV1zKgD6qE1A":{"url":"https://www.bilibili.com/video/BV1zKgD6qE1A","title":"【马到成功】野狐7级第六十三局 不要大飞"},"BV1UKgS6mECU":{"url":"https://www.bilibili.com/video/BV1UKgS6mECU","title":"【野狐3段弃子争先】第一百七十一局 多算几步"},"BV1ptgY6bEUZ":{"url":"https://www.bilibili.com/video/BV1ptgY6bEUZ","title":"【马到成功】野狐7级第六十四局 打入应对"},"BV1Kxgv6zEWu":{"url":"https://www.bilibili.com/video/BV1Kxgv6zEWu","title":"【野狐3段弃子争先】第一百七十二局 两头龙"},"BV1yu3M6bEPa":{"url":"https://www.bilibili.com/video/BV1yu3M6bEPa","title":"【马到成功】野狐7级第六十五局 黑不能断"},"BV13z3g62Ezr":{"url":"https://www.bilibili.com/video/BV13z3g62Ezr","title":"【野狐3段弃子争先】第一百七十三局 打入选点"},"BV1r53J69Eig":{"url":"https://www.bilibili.com/video/BV1r53J69Eig","title":"【野狐3段弃子争先】第一百七十四局 紧追不舍"},"BV1QV3E6iE8e":{"url":"https://www.bilibili.com/video/BV1QV3E6iE8e","title":"【马到成功】野狐7级第六十六局 慢慢破空"},"BV1hA3c6JELi":{"url":"https://www.bilibili.com/video/BV1hA3c6JELi","title":"柯洁紧抓两条大龙不放，终成屠龙少年！"},"BV1vo3w6wE9R":{"url":"https://www.bilibili.com/video/BV1vo3w6wE9R","title":"【马到成功】野狐7级第六十七局 二五侵分"},"BV1NR3c6yEE3":{"url":"https://www.bilibili.com/video/BV1NR3c6yEE3","title":"【野狐3段弃子争先】第一百七十五局 二路宽枷"},"BV1Dm3v67Ew4":{"url":"https://www.bilibili.com/video/BV1Dm3v67Ew4","title":"【马到成功】野狐7级第六十八局 先占角"},"BV1pW3q6rESy":{"url":"https://www.bilibili.com/video/BV1pW3q6rESy","title":"【野狐3段弃子争先】第一百七十六局 两打同情不打"},"BV1Ey3C6HEed":{"url":"https://www.bilibili.com/video/BV1Ey3C6HEed","title":"【马到成功】野狐7级第六十九局 不跑就吃"},"BV11j326MEgV":{"url":"https://www.bilibili.com/video/BV11j326MEgV","title":"【野狐3段弃子争先】第一百七十七局 挺过分"},"BV1LX3p6xEoJ":{"url":"https://www.bilibili.com/video/BV1LX3p6xEoJ","title":"【马到成功】野狐7级第七十局 进攻方向"},"BV12L3x67Eqz":{"url":"https://www.bilibili.com/video/BV12L3x67Eqz","title":"【野狐3段弃子争先】第一百七十八局 棋形感觉"},"BV1EjGc6eEJf":{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"},"BV19c3x6oEij":{"url":"https://www.bilibili.com/video/BV19c3x6oEij","title":"【马到成功】野狐7级第七十一局 尖顶不长"},"BV1ap3s69EZw":{"url":"https://www.bilibili.com/video/BV1ap3s69EZw","title":"【野狐3段弃子争先】第一百七十九局 定式少一招"},"BV1JaG36PE2U":{"url":"https://www.bilibili.com/video/BV1JaG36PE2U","title":"【马到成功】野狐7级第七十二局 定式无理手"},"BV1WyGg6TETS":{"url":"https://www.bilibili.com/video/BV1WyGg6TETS","title":"【野狐3段弃子争先】第一百八十局 棋形感觉"},"BV1T43R6YEQr":{"url":"https://www.bilibili.com/video/BV1T43R6YEQr","title":"【马到成功】野狐7级第七十三局 逢靠必扳"},"BV1nc3R6nEPT":{"url":"https://www.bilibili.com/video/BV1nc3R6nEPT","title":"【野狐3段弃子争先】第一百八十一局 顺势围空"},"BV1uoMX6WEAv":{"url":"https://www.bilibili.com/video/BV1uoMX6WEAv","title":"【野狐3段弃子争先】第一百八十二局 棋形细节"},"BV1whMX6GE3a":{"url":"https://www.bilibili.com/video/BV1whMX6GE3a","title":"【马到成功】野狐7级第七十四局 不能扳"},"BV19kuw69E5o":{"url":"https://www.bilibili.com/video/BV19kuw69E5o","title":"【马到成功】野狐7级第七十五局 扭羊头"},"BV1rmuc6aEwJ":{"url":"https://www.bilibili.com/video/BV1rmuc6aEwJ","title":"【野狐3段弃子争先】第一百八十三局 压东击西"},"BV1dKMC6qEuT":{"url":"https://www.bilibili.com/video/BV1dKMC6qEuT","title":"【马到成功】野狐7级第七十六局 小尖慢慢吃"},"BV1eDMC6iEFQ":{"url":"https://www.bilibili.com/video/BV1eDMC6iEFQ","title":"【野狐3段弃子争先】第一百八十四局 试应手"},"BV14uun6FEHV":{"url":"https://www.bilibili.com/video/BV14uun6FEHV","title":"【野狐3段弃子争先】第一百八十五局 不让弃子"},"BV1XjuJ6vExk":{"url":"https://www.bilibili.com/video/BV1XjuJ6vExk","title":"【马到成功】野狐7级第七十七局 反手吃大龙"},"BV1YTu46REsJ":{"url":"https://www.bilibili.com/video/BV1YTu46REsJ","title":"腾讯18级第一局 收气吃子"},"BV1Xaut64EjD":{"url":"https://www.bilibili.com/video/BV1Xaut64EjD","title":"【马到成功】野狐7级第七十八局 双刺"},"BV1rfu862EJW":{"url":"https://www.bilibili.com/video/BV1rfu862EJW","title":"【野狐3段弃子争先】第一百八十六局 直接夹攻"},"BV1Fpuu6QE3T":{"url":"https://www.bilibili.com/video/BV1Fpuu6QE3T","title":"腾讯17级第一局 跑向宽处"},"BV1aWuG6mERF":{"url":"https://www.bilibili.com/video/BV1aWuG6mERF","title":"【野狐3段弃子争先】第一百八十七局 先退再扳"},"BV1hSum62E6T":{"url":"https://www.bilibili.com/video/BV1hSum62E6T","title":"腾讯16级第一局 扭羊头"},"BV1hbu26GEuc":{"url":"https://www.bilibili.com/video/BV1hbu26GEuc","title":"【野狐3段弃子争先】第一百八十八局 声东击西"},"BV1JSud6SEpG":{"url":"https://www.bilibili.com/video/BV1JSud6SEpG","title":"【野狐3段弃子争先】第一百八十九局 弃子整形"},"BV14Zuo6AEE6":{"url":"https://www.bilibili.com/video/BV14Zuo6AEE6","title":"腾讯15级第一局  脱  先"},"BV1eTuB6sE5n":{"url":"https://www.bilibili.com/video/BV1eTuB6sE5n","title":"腾讯14级第一局     小 尖"},"BV1vrui6WEmQ":{"url":"https://www.bilibili.com/video/BV1vrui6WEmQ","title":"腾讯13级第一局 棋从断处生"},"BV1HUgn64EUn":{"url":"https://www.bilibili.com/video/BV1HUgn64EUn","title":"腾讯12级第一局 慢慢的围"},"BV1pTgn6sEF2":{"url":"https://www.bilibili.com/video/BV1pTgn6sEF2","title":"腾讯11级第一局 深入计算"},"BV1xabC6GE7j":{"url":"https://www.bilibili.com/video/BV1xabC6GE7j","title":"腾讯10级第一局 假  眼"},"BV1hrbk6jE5N":{"url":"https://www.bilibili.com/video/BV1hrbk6jE5N","title":"【野狐3段弃子争先】第一百九十局 棋形缺陷"},"BV17JbS6yEbK":{"url":"https://www.bilibili.com/video/BV17JbS6yEbK","title":"腾讯9级第一局 拒之门外"},"BV1RebY6FEo8":{"url":"https://www.bilibili.com/video/BV1RebY6FEo8","title":"梦百合杯：申真谞（黑）VS 芈昱廷（白）铺地板不是芈刀的强项"},"BV18obD6MEYk":{"url":"https://www.bilibili.com/video/BV18obD6MEYk","title":"腾讯8级第一局 小飞有断"},"BV1msbr6MEHq":{"url":"https://www.bilibili.com/video/BV1msbr6MEHq","title":"腾讯8级第二局 打入技巧"},"BV1fcbr69EgZ":{"url":"https://www.bilibili.com/video/BV1fcbr69EgZ","title":"腾讯8级第三局 中央围空"},"BV1bvbf6sEF1":{"url":"https://www.bilibili.com/video/BV1bvbf6sEF1","title":"腾讯8级第四局   两边同形走中间"},"BV1EA8P6QETy":{"url":"https://www.bilibili.com/video/BV1EA8P6QETy","title":"腾讯8级第五局   乌龟不出头"},"BV1D9816ZEJ4":{"url":"https://www.bilibili.com/video/BV1D9816ZEJ4","title":"腾讯8级第六局    防止被吃"},"BV1Hk8b6wErU":{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},"BV1EhhP64EmN":{"url":"https://www.bilibili.com/video/BV1EhhP64EmN","title":"【野狐5段登峰造极】第二局 反抗对杀"},"BV1LMhg6iEXu":{"url":"https://www.bilibili.com/video/BV1LMhg6iEXu","title":"【野狐3段弃子争先】第一百九十一局 引诱跳下"},"BV1fG896ZEg7":{"url":"https://www.bilibili.com/video/BV1fG896ZEg7","title":"【野狐3段弃子争先】第一百九十二局 声东击西"},"BV1nWhw6WER9":{"url":"https://www.bilibili.com/video/BV1nWhw6WER9","title":"腾讯8级第七局   二子头必扳"},"BV1cRtF6CECB":{"url":"https://www.bilibili.com/video/BV1cRtF6CECB","title":"腾讯8级第八局      逢点必挡"},"BV1iG4k6EEpu":{"url":"https://www.bilibili.com/video/BV1iG4k6EEpu","title":"【野狐3段弃子争先】第一百九十三局 弃子杀大龙"},"BV1av4D6vEMv":{"url":"https://www.bilibili.com/video/BV1av4D6vEMv","title":"【野狐3段弃子争先】第一百九十四局 直接点眼"},"BV1p6tt6oEvj":{"url":"https://www.bilibili.com/video/BV1p6tt6oEvj","title":"【野狐3段弃子争先】第一百九十五局   逢方必点"},"BV13ftG6bEPQ":{"url":"https://www.bilibili.com/video/BV13ftG6bEPQ","title":"腾讯8级第九局    打入"},"BV15ctJ6HESn":{"url":"https://www.bilibili.com/video/BV15ctJ6HESn","title":"腾讯8级第十局     莫爬一路"},"BV1ehto6xEVg":{"url":"https://www.bilibili.com/video/BV1ehto6xEVg","title":"【野狐3段弃子争先】第一百九十六局 金柜角"},"BV1jYtB6GEMt":{"url":"https://www.bilibili.com/video/BV1jYtB6GEMt","title":"【野狐3段弃子争先】第一百九十七局 藏着一只眼"},"BV1Wwtr6cEdF":{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","title":"试应手"},"BV1FWtm6gEPc":{"url":"https://www.bilibili.com/video/BV1FWtm6gEPc","title":"【野狐3段弃子争先】第一百九十八局 小飞宽枷"},"BV1gdty6DE1b":{"url":"https://www.bilibili.com/video/BV1gdty6DE1b","title":"试应手"},"BV1HCbp6VEas":{"url":"https://www.bilibili.com/video/BV1HCbp6VEas","title":"腾讯8级第十一局 小跳出头"},"BV1rwbp63EHh":{"url":"https://www.bilibili.com/video/BV1rwbp63EHh","title":"腾讯8级第十二局   跳枷吃子"},"BV1QKb56iE14":{"url":"https://www.bilibili.com/video/BV1QKb56iE14","title":"腾讯8级第十三局    封锁想杀"},"BV1q8Yx6WEfv":{"url":"https://www.bilibili.com/video/BV1q8Yx6WEfv","title":"【野狐3段弃子争先】第一百九十九局 无忧劫"},"BV1ggYT6xE52":{"url":"https://www.bilibili.com/video/BV1ggYT6xE52","title":"【野狐3段弃子争先】第二百局   二路夹过"},"BV18SYj6SE3R":{"url":"https://www.bilibili.com/video/BV18SYj6SE3R","title":"腾讯8级第十四局   断开吃棋"},"BV1XCYD6DEHP":{"url":"https://www.bilibili.com/video/BV1XCYD6DEHP","title":"【野狐3段弃子争先】第二百零一局   缠绕进攻"},"BV12PYd6XEL7":{"url":"https://www.bilibili.com/video/BV12PYd6XEL7","title":"腾讯8级第十五局    真实断点"},"BV1ikYa6zEZx":{"url":"https://www.bilibili.com/video/BV1ikYa6zEZx","title":"AI定式到底要不要下"},"BV1DHYi6zEzj":{"url":"https://www.bilibili.com/video/BV1DHYi6zEzj","title":"腾讯8级第十六局   凌空罩"},"BV1x5Yq6PEsQ":{"url":"https://www.bilibili.com/video/BV1x5Yq6PEsQ","title":"围棋占角方式"},"BV1zqYC6kEqx":{"url":"https://www.bilibili.com/video/BV1zqYC6kEqx","title":"腾讯6级第一局 第三块棋"},"BV1PuYy6DEbt":{"url":"https://www.bilibili.com/video/BV1PuYy6DEbt","title":"孩子下棋为什么会输输赢赢发挥不稳定"},"BV17pej6wEVE":{"url":"https://www.bilibili.com/video/BV17pej6wEVE","title":"腾讯6级第二局   靠单"},"BV1BKeJ6zEAx":{"url":"https://www.bilibili.com/video/BV1BKeJ6zEAx","title":"围棋进步速度怎么判断"},"BV1Gsec6yEwa":{"url":"https://www.bilibili.com/video/BV1Gsec6yEwa","title":"【野狐3段弃子争先】第二百零二局   拼搏一下"},"BV1eGeJ6vEQ4":{"url":"https://www.bilibili.com/video/BV1eGeJ6vEQ4","title":"学围棋时合理规划当前的学习重点"},"BV1WEe36bE1K":{"url":"https://www.bilibili.com/video/BV1WEe36bE1K","title":"【野狐3段弃子争先】第二百零三局   激烈战斗"},"BV1YeeE6aEme":{"url":"https://www.bilibili.com/video/BV1YeeE6aEme","title":"线下段位怎么申请野狐段位"},"BV1vfey6gELg":{"url":"https://www.bilibili.com/video/BV1vfey6gELg","title":"腾讯6级第三局    直接封锁"},"BV12qe26AExd":{"url":"https://www.bilibili.com/video/BV12qe26AExd","title":"腾讯6级第四局     双  活"},"BV189ei6rEtp":{"url":"https://www.bilibili.com/video/BV189ei6rEtp","title":"黑先做活到底怎么才能活"},"BV1ADez63ECG":{"url":"https://www.bilibili.com/video/BV1ADez63ECG","title":"【野狐3段弃子争先】第二百零四局    打劫转换"},"BV1Mghi6cEDo":{"url":"https://www.bilibili.com/video/BV1Mghi6cEDo","title":"需要注意的一路倒虎"},"BV1Q2hB6VEzj":{"url":"https://www.bilibili.com/video/BV1Q2hB6VEzj","title":"【野狐3段弃子争先】第二百零五局 逼迫吃子"},"BV1AVhC6GEMZ":{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},"BV1Pkhj6qE4j":{"url":"https://www.bilibili.com/video/BV1Pkhj6qE4j","title":"腾讯6级第五局    吃子计算"},"BV13dhk69E6j":{"url":"https://www.bilibili.com/video/BV13dhk69E6j","title":"围棋十大定式：双枪定式"},"BV1qUhW61E9n":{"url":"https://www.bilibili.com/video/BV1qUhW61E9n","title":"腾讯6级第六局   金鸡独立"},"BV1f5aw6pEC2":{"url":"https://www.bilibili.com/video/BV1f5aw6pEC2","title":"围棋十大定式：星位尖顶定式"},"BV14naA6ME4Z":{"url":"https://www.bilibili.com/video/BV14naA6ME4Z","title":"腾讯6级第七局    赶快逃跑"},"BV1J6aN6AEVN":{"url":"https://www.bilibili.com/video/BV1J6aN6AEVN","title":"腾讯6级第八局    中圈套"},"BV1o4hR6wEhF":{"url":"https://www.bilibili.com/video/BV1o4hR6wEhF","title":"腾讯6级第九局   阻止逃跑"},"BV18Pah6XEmr":{"url":"https://www.bilibili.com/video/BV18Pah6XEmr","title":"腾讯6级第十局   对杀收气"},"BV1qCh96hEYe":{"url":"https://www.bilibili.com/video/BV1qCh96hEYe","title":"围棋十大定式：星位小飞挂角夹攻定式"},"BV1JeaG6nE8R":{"url":"https://www.bilibili.com/video/BV1JeaG6nE8R","title":"腾讯5级第一局    整体进攻"},"BV1YBho6aEgk":{"url":"https://www.bilibili.com/video/BV1YBho6aEgk","title":"围棋十大定式：小目小飞挂角尖顶定式"},"BV1qhaJ6vEEt":{"url":"https://www.bilibili.com/video/BV1qhaJ6vEEt","title":"腾讯5级第二局   小飞来封锁"},"BV1LHao6TE2r":{"url":"https://www.bilibili.com/video/BV1LHao6TE2r","title":"腾讯5级第三局   再次杀大龙"},"BV1kya369Ef3":{"url":"https://www.bilibili.com/video/BV1kya369Ef3","title":"围棋十大定式：小目小飞挂角一间低夹定式"},"BV1DBaB6kEqN":{"url":"https://www.bilibili.com/video/BV1DBaB6kEqN","title":"腾讯5级第四局    先封锁"},"BV1vHap6uEGR":{"url":"https://www.bilibili.com/video/BV1vHap6uEGR","title":"围棋十大定式：小目托退定式"},"BV1X9aU6GEUt":{"url":"https://www.bilibili.com/video/BV1X9aU6GEUt","title":"腾讯5级第五局     打  劫"},"BV1XBa66nETT":{"url":"https://www.bilibili.com/video/BV1XBa66nETT","title":"围棋十大定式：小目高挂一间低夹定式"},"BV1MQak6nEBd":{"url":"https://www.bilibili.com/video/BV1MQak6nEBd","title":"围棋十大定式：小目高挂小飞定式"},"BV1vTaU6yE4u":{"url":"https://www.bilibili.com/video/BV1vTaU6yE4u","title":"围棋常见棋型：拆二"},"BV1xCHL6yEqu":{"url":"https://www.bilibili.com/video/BV1xCHL6yEqu","title":"围棋常见棋型：二子头必扳"},"BV1Djpw6UEWH":{"url":"https://www.bilibili.com/video/BV1Djpw6UEWH","title":"2026年国庆围棋思想家杯比赛，同学们从容对弈，突破自我"},"BV1LhHk6BEQd":{"url":"https://www.bilibili.com/video/BV1LhHk6BEQd","title":"围棋输半目是什么感觉？见证小棋手的心态成长"},"BV1XPp86hEg9":{"url":"https://www.bilibili.com/video/BV1XPp86hEg9","title":"围棋业余4段的对阵，小高手的大思维"},"BV1zRpg6RExk":{"url":"https://www.bilibili.com/video/BV1zRpg6RExk","title":"围棋十大定式：秀策小尖"},"BV15Epb6AEEt":{"url":"https://www.bilibili.com/video/BV15Epb6AEEt","title":"围棋常见棋型：星位小飞守角"},"BV1N1pY6cEpR":{"url":"https://www.bilibili.com/video/BV1N1pY6cEpR","title":"围棋常见棋型：无忧角"},"BV1k5pv6FE4d":{"url":"https://www.bilibili.com/video/BV1k5pv6FE4d","title":"围棋3段必会知识点：拐棍带弯（上）"},"BV1GNpX6FEqo":{"url":"https://www.bilibili.com/video/BV1GNpX6FEqo","title":"腾讯5级第六局   杀棋贴边"},"BV13KpE6hEWP":{"url":"https://www.bilibili.com/video/BV13KpE6hEWP","title":"围棋3段必会知识点：拐棍带弯（中）"},"BV1esp96NEc2":{"url":"https://www.bilibili.com/video/BV1esp96NEc2","title":"腾讯5级第七局    忘了断点"},"BV1JNWc6wEBx":{"url":"https://www.bilibili.com/video/BV1JNWc6wEBx","title":"围棋3段必会知识点：拐棍带弯（下）"},"BV1MNpU6CEB3":{"url":"https://www.bilibili.com/video/BV1MNpU6CEB3","title":"腾讯5级第八局   不能挖"},"BV172pm6dEq5":{"url":"https://www.bilibili.com/video/BV172pm6dEq5","title":"围棋让两子对局是怎么算胜负？"},"BV1u4Jk6WEDw":{"url":"https://www.bilibili.com/video/BV1u4Jk6WEDw","title":"腾讯5级第九局   实战死活题"},"BV1ccJQ6AEGj":{"url":"https://www.bilibili.com/video/BV1ccJQ6AEGj","title":"腾讯5级第十局   接不归"},"BV1biJv6PEJu":{"url":"https://www.bilibili.com/video/BV1biJv6PEJu","title":"围棋小知识：1级冲1段的思路转变"},"BV1NHJe6RE5A":{"url":"https://www.bilibili.com/video/BV1NHJe6RE5A","title":"腾讯5级第十一局   没吃掉"},"BV176Ji6nEzr":{"url":"https://www.bilibili.com/video/BV176Ji6nEzr","title":"成长路上家长不要给太多自主权"},"BV18Bn36BEdz":{"url":"https://www.bilibili.com/video/BV18Bn36BEdz","title":"围棋和学业如何选择？"},"BV1CTnn6DEv2":{"url":"https://www.bilibili.com/video/BV1CTnn6DEv2","title":"国情不同，围棋的发展不同（横屏版）"},"BV1z2nA6cEBM":{"url":"https://www.bilibili.com/video/BV1z2nA6cEBM","title":"腾讯5级第十二局    挖  断"},"BV1yAJd67Ecx":{"url":"https://www.bilibili.com/video/BV1yAJd67Ecx","title":"围棋和学业要不要二选一？"},"BV1Ubnq66EjT":{"url":"https://www.bilibili.com/video/BV1Ubnq66EjT","title":"腾讯5级第十三局  顺势围空"},"BV15Sny6gEhq":{"url":"https://www.bilibili.com/video/BV15Sny6gEhq","title":"腾讯5级第十四局  大飞守角点三三"},"BV1AFnU6cE7w":{"url":"https://www.bilibili.com/video/BV1AFnU6cE7w","title":"围棋1-2段班课程，杀大龙后要补断"},"BV1B4nm6QESu":{"url":"https://www.bilibili.com/video/BV1B4nm6QESu","title":"腾讯5级第十五局   打在宽处"},"BV1ePnh6YEDv":{"url":"https://www.bilibili.com/video/BV1ePnh6YEDv","title":"围棋各国师徒氛围大不同！"},"BV1uLHA6jEwV":{"url":"https://www.bilibili.com/video/BV1uLHA6jEwV","title":"腾讯5级第十六局   顺势围空"},"BV1oJHP6hEQN":{"url":"https://www.bilibili.com/video/BV1oJHP6hEQN","title":"腾讯5级第十七局   逃跑做眼"},"BV17dHV6ZE4z":{"url":"https://www.bilibili.com/video/BV17dHV6ZE4z","title":"腾讯5级第十八局   上窜下跳"},"BV1FCnZ6QEiE":{"url":"https://www.bilibili.com/video/BV1FCnZ6QEiE","title":"围棋4段比赛复盘，布局棋从宽处行。"},"BV1TFxM6iEYH":{"url":"https://www.bilibili.com/video/BV1TFxM6iEYH","title":"腾讯5级第十九局   进攻围空"},"BV1yExj6sEUZ":{"url":"https://www.bilibili.com/video/BV1yExj6sEUZ","title":"围棋4段比赛复盘，遇到刺不接。"},"BV1Z9xL6rELF":{"url":"https://www.bilibili.com/video/BV1Z9xL6rELF","title":"腾讯5级第二十局    大局方向"},"BV1MjxE6vEyP":{"url":"https://www.bilibili.com/video/BV1MjxE6vEyP","title":"围棋4段比赛复盘，注意补断点。"},"BV1Vhsf6WE3C":{"url":"https://www.bilibili.com/video/BV1Vhsf6WE3C","title":"【野狐1段力大如牛】第三百二十八局  镇头进攻"},"BV1YnxP6vEjW":{"url":"https://www.bilibili.com/video/BV1YnxP6vEjW","title":"围棋4段比赛复盘，一招补干净。"},"BV1uFxY6kECR":{"url":"https://www.bilibili.com/video/BV1uFxY6kECR","title":"【野狐1段力大如牛】第三百二十九局 小飞宽枷"},"BV1dKxC6EEKc":{"url":"https://www.bilibili.com/video/BV1dKxC6EEKc","title":"围棋4段比赛复盘，不要强杀。"},"BV1PYx16BEqM":{"url":"https://www.bilibili.com/video/BV1PYx16BEqM","title":"【野狐1段力大如牛】第三百三十局 做活要点"},"BV18px16LEbQ":{"url":"https://www.bilibili.com/video/BV18px16LEbQ","title":"围棋4段比赛复盘，星位小飞守角的侵分。"},"BV13yxx6bEjE":{"url":"https://www.bilibili.com/video/BV13yxx6bEjE","title":"【野狐1段力大如牛】第三百三十一局 直接封锁"},"BV1ZL4c6NEKb":{"url":"https://www.bilibili.com/video/BV1ZL4c6NEKb","title":"围棋4段比赛复盘，声东击西的计算。"},"BV13b4c64Eu8":{"url":"https://www.bilibili.com/video/BV13b4c64Eu8","title":"【围棋直播课】1-2段班，被压先长出。"},"BV1uU4F69EDH":{"url":"https://www.bilibili.com/video/BV1uU4F69EDH","title":"【野狐1段力大如牛】第三百三十二局 中腹开花"},"BV1C84P6pENC":{"url":"https://www.bilibili.com/video/BV1C84P6pENC","title":"围棋业余3段指导棋（横屏版）"},"BV1Rv4u6WEa5":{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},"BV1cp4u6YEyV":{"url":"https://www.bilibili.com/video/BV1cp4u6YEyV","title":"【野狐1段力大如牛】第三百三十三局 中央太大"},"BV1Bg4g68EbZ":{"url":"https://www.bilibili.com/video/BV1Bg4g68EbZ","title":"成年棋友和小朋友学围棋的区别"},"BV1X2xD6PEaX":{"url":"https://www.bilibili.com/video/BV1X2xD6PEaX","title":"【围棋直播课】3-5段班，进攻顺势围空"},"BV1ACxS67Edv":{"url":"https://www.bilibili.com/video/BV1ACxS67Edv","title":"【野狐1段力大如牛】第三百三十四局 不怕挖断"},"BV1d74G6YEtP":{"url":"https://www.bilibili.com/video/BV1d74G6YEtP","title":"围棋做题训练，关键在于提升子效"},"BV1SLxX6AEWQ":{"url":"https://www.bilibili.com/video/BV1SLxX6AEWQ","title":"【围棋直播课】3-5段班，做活要点"},"BV1mW4b6YEav":{"url":"https://www.bilibili.com/video/BV1mW4b6YEav","title":"【野狐1段力大如牛】第三百三十五局 收拾心情"},"BV1xWxX6ZEu6":{"url":"https://www.bilibili.com/video/BV1xWxX6ZEu6","title":"学围棋的关键是补齐短板。"},"BV1jcxX6CEH7":{"url":"https://www.bilibili.com/video/BV1jcxX6CEH7","title":"【围棋直播课】5级-1级班，攻防兼备。"},"BV1934b6rE6T":{"url":"https://www.bilibili.com/video/BV1934b6rE6T","title":"【野狐1段力大如牛】第三百三十六局 打入反杀"},"BV1QbxQ6vEhD":{"url":"https://www.bilibili.com/video/BV1QbxQ6vEhD","title":"【围棋直播课】5级-1级班，死活题。"},"BV1pQ4q67EJX":{"url":"https://www.bilibili.com/video/BV1pQ4q67EJX","title":"腾讯5级第二十一局 大猪嘴"},"BV1mU4E6iEM5":{"url":"https://www.bilibili.com/video/BV1mU4E6iEM5","title":"腾讯5级第二十二局 不为吃子"},"BV1PTWE69EpY":{"url":"https://www.bilibili.com/video/BV1PTWE69EpY","title":"【围棋直播课】1-2段班，弃子整形"},"BV1sd4n6zEUJ":{"url":"https://www.bilibili.com/video/BV1sd4n6zEUJ","title":"腾讯5级第二十三局 被迫打入"},"BV1JqW765EMv":{"url":"https://www.bilibili.com/video/BV1JqW765EMv","title":"【围棋直播课】1-2段班，舍小就大"},"BV1KDW363Eyf":{"url":"https://www.bilibili.com/video/BV1KDW363Eyf","title":"【野狐1段力大如牛】第三百三十七局 封锁杀棋"},"BV16vW761E4c":{"url":"https://www.bilibili.com/video/BV16vW761E4c","title":"【围棋直播课】3-5段班，大局方向（横屏版）"},"BV1YBW36JEnx":{"url":"https://www.bilibili.com/video/BV1YBW36JEnx","title":"【野狐1段力大如牛】第三百三十八局 中央挖断"},"BV1nSWx6MEvh":{"url":"https://www.bilibili.com/video/BV1nSWx6MEvh","title":"【围棋直播课】3-5段班，滚打包收"},"BV1ASWD6LEnC":{"url":"https://www.bilibili.com/video/BV1ASWD6LEnC","title":"【野狐1段力大如牛】第三百三十九局 紧气三子头"},"BV1eJWx6ZE8G":{"url":"https://www.bilibili.com/video/BV1eJWx6ZE8G","title":"【围棋直播课】5级-1级班，横跳做眼"},"BV1ogWd6jED6":{"url":"https://www.bilibili.com/video/BV1ogWd6jED6","title":"【野狐1段力大如牛】第三百四十局 黑棋危险"},"BV1s2W86dEh7":{"url":"https://www.bilibili.com/video/BV1s2W86dEh7","title":"【围棋直播课】5级-1级班，有眼杀无眼"},"BV1adWk6MEJe":{"url":"https://www.bilibili.com/video/BV1adWk6MEJe","title":"【野狐1段力大如牛】第三百四十一局 直接点杀"},"BV1P8s56jE69":{"url":"https://www.bilibili.com/video/BV1P8s56jE69","title":"【野狐3段弃子争先】第二百零六局 宽处进攻"},"BV1UjsG6jE8o":{"url":"https://www.bilibili.com/video/BV1UjsG6jE8o","title":"一个月从腾讯2段升到3段该如何正确学习"},"BV1cNsn6oEa7":{"url":"https://www.bilibili.com/video/BV1cNsn6oEa7","title":"【围棋直播课】1-2段，出头手段"},"BV1MTsK6FEAS":{"url":"https://www.bilibili.com/video/BV1MTsK6FEAS","title":"【野狐3段弃子争先】第二百零七局 破三连星"},"BV1FTsn6xEQk":{"url":"https://www.bilibili.com/video/BV1FTsn6xEQk","title":"【围棋直播课】1-2段，二间高跳冲击手段"},"BV1utsr6aEHT":{"url":"https://www.bilibili.com/video/BV1utsr6aEHT","title":"腾讯5级第二十四局 见合手筋"},"BV1E8sJ6DE1s":{"url":"https://www.bilibili.com/video/BV1E8sJ6DE1s","title":"【围棋直播课】3-5段，破三连星"},"BV1cysr6DEb7":{"url":"https://www.bilibili.com/video/BV1cysr6DEb7","title":"腾讯5级第二十五局 破三连星"},"BV1Sgsg6kE4B":{"url":"https://www.bilibili.com/video/BV1Sgsg6kE4B","title":"【围棋直播课】3-5段，入腹争正面"},"BV1FWsb62EMX":{"url":"https://www.bilibili.com/video/BV1FWsb62EMX","title":"【野狐3段弃子争先】第二百零八局 脱离主战场"},"BV1Ugsg6kEyg":{"url":"https://www.bilibili.com/video/BV1Ugsg6kEyg","title":"【围棋直播课】5级-1级，小飞做活"},"BV1LQst6BET5":{"url":"https://www.bilibili.com/video/BV1LQst6BET5","title":"【野狐3段弃子争先】第二百零九局 关键抉择"},"BV1JHsS6BEhY":{"url":"https://www.bilibili.com/video/BV1JHsS6BEhY","title":"围棋大局观再好，不做题也不行。"},"BV1Axsg6YEuw":{"url":"https://www.bilibili.com/video/BV1Axsg6YEuw","title":"【围棋直播课】5级-1级，预判做眼"},"BV1CDyDzjE6q":{"url":"https://www.bilibili.com/video/BV1CDyDzjE6q","title":"【围棋直播课】1-2段，尖可顾两方"},"BV1mFyDznEYo":{"url":"https://www.bilibili.com/video/BV1mFyDznEYo","title":"【围棋直播课】1-2段，棋从断处生"},"BV1rsyoztEzw":{"url":"https://www.bilibili.com/video/BV1rsyoztEzw","title":"腾讯5级第二十六局 定式没下完"},"BV1yuyDz5ETC":{"url":"https://www.bilibili.com/video/BV1yuyDz5ETC","title":"【围棋直播课】3-5段，声东击西"},"BV1yP1FzzEmR":{"url":"https://www.bilibili.com/video/BV1yP1FzzEmR","title":"腾讯5级第二十七局 罩住进攻"},"BV1GQySzoEPQ":{"url":"https://www.bilibili.com/video/BV1GQySzoEPQ","title":"【围棋直播课】3-5段，小尖进攻"},"BV1qV1EzLEMB":{"url":"https://www.bilibili.com/video/BV1qV1EzLEMB","title":"【野狐3段弃子争先】第二百一十局 镇头进攻"},"BV1Dgyfz1Eu3":{"url":"https://www.bilibili.com/video/BV1Dgyfz1Eu3","title":"【围棋直播课】5级-1级，杀棋贴边角"},"BV1AG1sz3E95":{"url":"https://www.bilibili.com/video/BV1AG1sz3E95","title":"【野狐3段弃子争先】第二百一十一局 大吃中央"},"BV12EyfzgEsQ":{"url":"https://www.bilibili.com/video/BV12EyfzgEsQ","title":"【围棋直播课】5级-1级，勇敢向前冲"},"BV1v91Nz6EzP":{"url":"https://www.bilibili.com/video/BV1v91Nz6EzP","title":"腾讯5级第二十八局 没杀掉"},"BV18H15zWELF":{"url":"https://www.bilibili.com/video/BV18H15zWELF","title":"腾讯5级第二十九局 拆三打入"},"BV1eF1QzPEGS":{"url":"https://www.bilibili.com/video/BV1eF1QzPEGS","title":"【野狐3段弃子争先】第二百一十二局 挖断围大空"},"BV1fD18zUEh9":{"url":"https://www.bilibili.com/video/BV1fD18zUEh9","title":"【围棋直播课】1-2段，刺断点"},"BV1jp1ezsEs6":{"url":"https://www.bilibili.com/video/BV1jp1ezsEs6","title":"【野狐3段弃子争先】第二百一十三局 开局天元"},"BV1e11YzSExu":{"url":"https://www.bilibili.com/video/BV1e11YzSExu","title":"【围棋直播课】1-2段，见合"},"BV1AxkvzhEqD":{"url":"https://www.bilibili.com/video/BV1AxkvzhEqD","title":"【野狐3段弃子争先】第二百一十四局 打入选点"},"BV1zi1YzdEJE":{"url":"https://www.bilibili.com/video/BV1zi1YzdEJE","title":"【围棋直播课】3-5段，尖顶还是盖住"},"BV1snkyzdEFt":{"url":"https://www.bilibili.com/video/BV1snkyzdEFt","title":"腾讯5级第三十局 脱先占大场"},"BV1YU1YzmEWG":{"url":"https://www.bilibili.com/video/BV1YU1YzmEWG","title":"【围棋直播课】3-5段，七子沿边"},"BV1dAkxzsERL":{"url":"https://www.bilibili.com/video/BV1dAkxzsERL","title":"腾讯5级第三十一局 打入方式"},"BV1kU1azfEM3":{"url":"https://www.bilibili.com/video/BV1kU1azfEM3","title":"【围棋直播课】5级-1级，二路托过"},"BV1jdkazVExa":{"url":"https://www.bilibili.com/video/BV1jdkazVExa","title":"腾讯5级第三十二局     宽 攻"},"BV1oF1YznEHB":{"url":"https://www.bilibili.com/video/BV1oF1YznEHB","title":"【围棋直播课】5级-1级，声东击西"},"BV1rAkazUEvY":{"url":"https://www.bilibili.com/video/BV1rAkazUEvY","title":"腾讯5级第三十三局 小飞头畅"},"BV1eQkDzZEZr":{"url":"https://www.bilibili.com/video/BV1eQkDzZEZr","title":"【围棋直播课】1-2段，回马枪"},"BV1FPkXzzEJ9":{"url":"https://www.bilibili.com/video/BV1FPkXzzEJ9","title":"【野狐3段弃子争先】第二百一十五局 镇头进攻"},"BV1GLkDzWEtJ":{"url":"https://www.bilibili.com/video/BV1GLkDzWEtJ","title":"【围棋直播课】1-2段，浅消中腹"},"BV1ZLkoz2Eyr":{"url":"https://www.bilibili.com/video/BV1ZLkoz2Eyr","title":"【野狐3段弃子争先】第二百一十六局 稳守自身"},"BV12ukQzjELU":{"url":"https://www.bilibili.com/video/BV12ukQzjELU","title":"【围棋直播课】3-5段，保护棋形"},"BV1HCCBzzE7f":{"url":"https://www.bilibili.com/video/BV1HCCBzzE7f","title":"【野狐3段弃子争先】第二百一十七局 三块不活"},"BV1kgkfzfEWr":{"url":"https://www.bilibili.com/video/BV1kgkfzfEWr","title":"【围棋直播课】5级-1级，脱先占大场"},"BV1pAC7zjELa":{"url":"https://www.bilibili.com/video/BV1pAC7zjELa","title":"【野狐3段弃子争先】第二百一十八局 先手活"},"BV1bRCEz8Ei1":{"url":"https://www.bilibili.com/video/BV1bRCEz8Ei1","title":"吴清源杯决赛，小鱼儿超强大局观引领全局"},"BV1xSCWzuEzy":{"url":"https://www.bilibili.com/video/BV1xSCWzuEzy","title":"腾讯4级第一局  挖断"},"BV1wAC4zMEL8":{"url":"https://www.bilibili.com/video/BV1wAC4zMEL8","title":"【围棋直播课】5级-1级，准备工作"},"BV1N9Cxz5EQf":{"url":"https://www.bilibili.com/video/BV1N9Cxz5EQf","title":"腾讯4级第二局 找到断点"},"BV11UCyz8Ego":{"url":"https://www.bilibili.com/video/BV11UCyz8Ego","title":"腾讯4级第三局 杀棋要点"},"BV1mjCXzWEyW":{"url":"https://www.bilibili.com/video/BV1mjCXzWEyW","title":"【围棋直播课】1-2段，小飞定型"},"BV1qZCQzvEcm":{"url":"https://www.bilibili.com/video/BV1qZCQzvEcm","title":"腾讯4级第四局   两活勿断"},"BV1UJCRzFEh6":{"url":"https://www.bilibili.com/video/BV1UJCRzFEh6","title":"【围棋直播课】1-2段，小飞封锁"},"BV1qGUNzJEy2":{"url":"https://www.bilibili.com/video/BV1qGUNzJEy2","title":"【野狐3段弃子争先】第二百一十九局 两边兼顾"},"BV1JdC9z2EwP":{"url":"https://www.bilibili.com/video/BV1JdC9z2EwP","title":"【围棋直播课】3-5段，进攻不后退"},"BV1GGmmz4ECk":{"url":"https://www.bilibili.com/video/BV1GGmmz4ECk","title":"【野狐3段弃子争先】第二百二十局 不均衡"},"BV1ZfC9zCEtw":{"url":"https://www.bilibili.com/video/BV1ZfC9zCEtw","title":"【围棋直播课】3-5段，弃子争先"},"BV1qZmdzoEbj":{"url":"https://www.bilibili.com/video/BV1qZmdzoEbj","title":"腾讯4级第五局   没杀掉"},"BV19TCRzME61":{"url":"https://www.bilibili.com/video/BV19TCRzME61","title":"【围棋直播课】5级-1级，挨个断"},"BV1fymSzGEJY":{"url":"https://www.bilibili.com/video/BV1fymSzGEJY","title":"【围棋直播课】5级-1级，补断"},"BV1r4U7ztEQz":{"url":"https://www.bilibili.com/video/BV1r4U7ztEQz","title":"腾讯4级第六局  大吃围空"},"BV1x3UszQE6h":{"url":"https://www.bilibili.com/video/BV1x3UszQE6h","title":"腾讯4级第七局  定式无理手"},"BV12YUxzxEmS":{"url":"https://www.bilibili.com/video/BV12YUxzxEmS","title":"【围棋直播课】1-2段班，棋从宽处行"},"BV1mhSFzREyQ":{"url":"https://www.bilibili.com/video/BV1mhSFzREyQ","title":"腾讯4级第八局  远远包围"},"BV1mhUxzoE6b":{"url":"https://www.bilibili.com/video/BV1mhUxzoE6b","title":"【围棋直播课】1-2段班，优先挂角"},"BV1mzUrzqEum":{"url":"https://www.bilibili.com/video/BV1mzUrzqEum","title":"腾讯4级第九局  枷吃两子"},"BV1LiUfzYEHD":{"url":"https://www.bilibili.com/video/BV1LiUfzYEHD","title":"【围棋直播课】3-5段班，拆二"},"BV1RcUQzVEZS":{"url":"https://www.bilibili.com/video/BV1RcUQzVEZS","title":"【野狐3段弃子争先】第二百二十一局 饿虎扑食"},"BV1vvUfzPE2h":{"url":"https://www.bilibili.com/video/BV1vvUfzPE2h","title":"【围棋直播课】3-5段班，棋子效率"},"BV1VzUfzhECY":{"url":"https://www.bilibili.com/video/BV1VzUfzhECY","title":"【围棋直播课】5级-1级，挂角守角"},"BV1DHSuzXErP":{"url":"https://www.bilibili.com/video/BV1DHSuzXErP","title":"腾讯4级第十局   不拆二"},"BV1VzUfzhEyM":{"url":"https://www.bilibili.com/video/BV1VzUfzhEyM","title":"【围棋直播课】5级-1级，四角定式"},"BV1ZHS7zREUN":{"url":"https://www.bilibili.com/video/BV1ZHS7zREUN","title":"腾讯4级第十一局 可以断"},"BV1MY2LzfEQm":{"url":"https://www.bilibili.com/video/BV1MY2LzfEQm","title":"腾讯4级第十二局  双 刺"},"BV1CV1fzqEWG":{"url":"https://www.bilibili.com/video/BV1CV1fzqEWG","title":"【围棋直播课】1-2段，紧住气"},"BV1Ck2LzQEki":{"url":"https://www.bilibili.com/video/BV1Ck2LzQEki","title":"腾讯4级第十三局   精华已竭多堪弃"},"BV1Nb1ZzBErz":{"url":"https://www.bilibili.com/video/BV1Nb1ZzBErz","title":"【围棋直播课】1-2段，马不停蹄去挂角"},"BV15T2TzyETX":{"url":"https://www.bilibili.com/video/BV15T2TzyETX","title":"腾讯4级第十四局 三三尖冲"},"BV1zr1Zz8ENR":{"url":"https://www.bilibili.com/video/BV1zr1Zz8ENR","title":"【围棋直播课】3-5段，宽处进攻"},"BV19V2CzLEaQ":{"url":"https://www.bilibili.com/video/BV19V2CzLEaQ","title":"腾讯4级第十五局 打入盖住"},"BV1MT2cznEnx":{"url":"https://www.bilibili.com/video/BV1MT2cznEnx","title":"【围棋直播课】3-5段，扭断弃子"},"BV1yr2sz5Ecp":{"url":"https://www.bilibili.com/video/BV1yr2sz5Ecp","title":"【野狐3段弃子争先】第二百二十二局 拆的太大"}};
-window.GO_QUIZ_CLASSIC_OPTION_SOURCES = {"1":[{"url":"https://www.bilibili.com/video/BV1xSCWzuEzy","bvid":"BV1xSCWzuEzy","title":"腾讯4级第一局  挖断"},null,{"url":"https://www.bilibili.com/video/BV1hEoCBEEeM","bvid":"BV1hEoCBEEeM","title":"【马到成功】野狐8级第九局 猴子脸做眼"},null],"5":[null,{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1juMi6HESt","bvid":"BV1juMi6HESt","title":"【野狐3段弃子争先】第一百五十七局 惩罚不拆三"},null],"6":[null,null,{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","bvid":"BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},{"url":"https://www.bilibili.com/video/BV19y7H6YE5a","bvid":"BV19y7H6YE5a","title":"【野狐3段弃子争先】第一百四十五局 有眼杀无眼"}],"10":[null,null,{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},null],"13":[null,null,null,{"url":"https://www.bilibili.com/video/BV1xzzKBtEm9","bvid":"BV1xzzKBtEm9","title":"棋从宽处行"}],"16":[{"url":"https://www.bilibili.com/video/BV1fG896ZEg7","bvid":"BV1fG896ZEg7","title":"【野狐3段弃子争先】第一百九十二局 声东击西"},null,null,{"url":"https://www.bilibili.com/video/BV14mABz1EVu","bvid":"BV14mABz1EVu","title":"【马到成功】野狐10级第十四局 脱先占大场"}],"25":[{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},null,{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"}],"26":[null,{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},null,null],"39":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV13b4c64Eu8","bvid":"BV13b4c64Eu8","title":"【围棋直播课】1-2段班，被压先长出。"},null,null],"40":[{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},{"url":"https://www.bilibili.com/video/BV1nWhw6WER9","bvid":"BV1nWhw6WER9","title":"腾讯8级第七局   二子头必扳"},null,{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"}],"41":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},null,{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},null],"42":[{"url":"https://www.bilibili.com/video/BV1aqF6zJEgY","bvid":"BV1aqF6zJEgY","title":"【金蛇狂舞】野狐5级第五十五局 对手10连胜"},{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},null,{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"}],"43":[{"url":"https://www.bilibili.com/video/BV1pHZuBGEtk","bvid":"BV1pHZuBGEtk","title":"【野狐2段缠绕进攻】第二百二十四局 破空太晚"},null,{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},null],"44":[{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},{"url":"https://www.bilibili.com/video/BV1zRpg6RExk","bvid":"BV1zRpg6RExk","title":"围棋十大定式：秀策小尖"},null,{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","bvid":"BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"}],"45":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},null,null,null],"46":[{"url":"https://www.bilibili.com/video/BV1uFxY6kECR","bvid":"BV1uFxY6kECR","title":"【野狐1段力大如牛】第三百二十九局 小飞宽枷"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1nc3R6nEPT","bvid":"BV1nc3R6nEPT","title":"【野狐3段弃子争先】第一百八十一局 顺势围空"},{"url":"https://www.bilibili.com/video/BV1fG896ZEg7","bvid":"BV1fG896ZEg7","title":"【野狐3段弃子争先】第一百九十二局 声东击西"}],"48":[null,null,{"url":"https://www.bilibili.com/video/BV11TAfzYEHv","bvid":"BV11TAfzYEHv","title":"正月十五元宵节，山西的传统闹元宵"},null],"49":[null,{"url":"https://www.bilibili.com/video/BV1h7wkzZExn","bvid":"BV1h7wkzZExn","title":"提升布局和大局观这本围棋布局谱书，我亲自著作有100盘棋局"},null,null],"52":[null,{"url":"https://www.bilibili.com/video/BV1ASWD6LEnC","bvid":"BV1ASWD6LEnC","title":"【野狐1段力大如牛】第三百三十九局 紧气三子头"},{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV1aqF6zJEgY","bvid":"BV1aqF6zJEgY","title":"【金蛇狂舞】野狐5级第五十五局 对手10连胜"}],"53":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},null,{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1N1pY6cEpR","bvid":"BV1N1pY6cEpR","title":"围棋常见棋型：无忧角"}],"55":[{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},null,null],"59":[{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","bvid":"BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"},{"url":"https://www.bilibili.com/video/BV1hA3c6JELi","bvid":"BV1hA3c6JELi","title":"柯洁紧抓两条大龙不放，终成屠龙少年！"},{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","bvid":"BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},{"url":"https://www.bilibili.com/video/BV1KQGt6xE3h","bvid":"BV1KQGt6xE3h","title":"【马到成功】野狐7级第一局 吃个尾巴"}],"61":[{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"}],"62":[{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"}],"63":[{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"}],"64":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1YeeE6aEme","bvid":"BV1YeeE6aEme","title":"线下段位怎么申请野狐段位"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"}],"65":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Fpuu6QE3T","bvid":"BV1Fpuu6QE3T","title":"腾讯17级第一局 跑向宽处"},{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"}],"66":[{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","bvid":"BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"}],"67":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1Fpuu6QE3T","bvid":"BV1Fpuu6QE3T","title":"腾讯17级第一局 跑向宽处"}],"77":[null,null,{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},null],"78":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"}],"80":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},null],"81":[{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1zRpg6RExk","bvid":"BV1zRpg6RExk","title":"围棋十大定式：秀策小尖"},null,{"url":"https://www.bilibili.com/video/BV1EmPszwEo7","bvid":"BV1EmPszwEo7","title":"【马到成功】野狐10级第十八局 二子头必扳"}],"82":[null,null,{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},null],"84":[null,{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","bvid":"BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"},null,null],"87":[{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},null,{"url":"https://www.bilibili.com/video/BV19y7H6YE5a","bvid":"BV19y7H6YE5a","title":"【野狐3段弃子争先】第一百四十五局 有眼杀无眼"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"}],"88":[null,{"url":"https://www.bilibili.com/video/BV1h7wkzZExn","bvid":"BV1h7wkzZExn","title":"提升布局和大局观这本围棋布局谱书，我亲自著作有100盘棋局"},null,null],"90":[null,{"url":"https://www.bilibili.com/video/BV1EmPszwEo7","bvid":"BV1EmPszwEo7","title":"【马到成功】野狐10级第十八局 二子头必扳"},null,null]};
+window.GO_QUIZ_VIDEO_MAP = {"BV1zQiMBjEE7":{"url":"https://www.bilibili.com/video/BV1zQiMBjEE7","title":"【野狐1段力大如牛】第三百二十七局 缠绕杀棋"},"BV1XDvUBLE7r":{"url":"https://www.bilibili.com/video/BV1XDvUBLE7r","title":"【金蛇狂舞】野狐5级第四十二局 知道在哪杀"},"BV1KTvQBVE9C":{"url":"https://www.bilibili.com/video/BV1KTvQBVE9C","title":"【金蛇狂舞】野狐5级第四十三局 计算的深度"},"BV1sJirB7ERp":{"url":"https://www.bilibili.com/video/BV1sJirB7ERp","title":"【金蛇狂舞】野狐5级第四十四局 围空杀大龙"},"BV1ZUi4BcEc9":{"url":"https://www.bilibili.com/video/BV1ZUi4BcEc9","title":"【野狐1段力大如牛】第三百二十八局 是谁不活"},"BV1NLqwBrEn3":{"url":"https://www.bilibili.com/video/BV1NLqwBrEn3","title":"【野狐1段力大如牛】第三百二十九局 中央杀棋"},"BV1BdikBrEWD":{"url":"https://www.bilibili.com/video/BV1BdikBrEWD","title":"【野狐1段力大如牛】第三百三十局 右边不占"},"BV17di9B3EfJ":{"url":"https://www.bilibili.com/video/BV17di9B3EfJ","title":"【金蛇狂舞】野狐5级第四十五局 吃棋的计算"},"BV1NRrPB4ELa":{"url":"https://www.bilibili.com/video/BV1NRrPB4ELa","title":"【金蛇狂舞】野狐5级第四十六局 草肚皮"},"BV1WarGB5Ek3":{"url":"https://www.bilibili.com/video/BV1WarGB5Ek3","title":"【野狐2段缠绕进攻】第二百零一局 掉以轻心"},"BV11brGBjEnt":{"url":"https://www.bilibili.com/video/BV11brGBjEnt","title":"【野狐2段缠绕进攻】第二百零二局 还是能征掉"},"BV1k4rhB8Eai":{"url":"https://www.bilibili.com/video/BV1k4rhB8Eai","title":"【野狐2段缠绕进攻】第二百零三局 缠绕围空"},"BV14jrhBKE81":{"url":"https://www.bilibili.com/video/BV14jrhBKE81","title":"【野狐2段缠绕进攻】第二百零四局 实战死活题"},"BV1JfrpBiEt2":{"url":"https://www.bilibili.com/video/BV1JfrpBiEt2","title":"【野狐2段缠绕进攻】第二百零五局 破眼别着急"},"BV198rpBxE4X":{"url":"https://www.bilibili.com/video/BV198rpBxE4X","title":"【野狐2段缠绕进攻】第二百零六局 拆三打入"},"BV1FokKBoEcZ":{"url":"https://www.bilibili.com/video/BV1FokKBoEcZ","title":"【野狐2段缠绕进攻】第二百零七局 其人之道"},"BV1RHrrBCEHT":{"url":"https://www.bilibili.com/video/BV1RHrrBCEHT","title":"【野狐2段缠绕进攻】第二百零八局 声东击西"},"BV1eAkxBvEJ9":{"url":"https://www.bilibili.com/video/BV1eAkxBvEJ9","title":"【野狐2段缠绕进攻】第二百零九局 中央吃子"},"BV1wokMBvEGf":{"url":"https://www.bilibili.com/video/BV1wokMBvEGf","title":"【野狐2段缠绕进攻】第二百一十局 顺手吃棋"},"BV1L6k5B6ETo":{"url":"https://www.bilibili.com/video/BV1L6k5B6ETo","title":"【野狐2段缠绕进攻】第二百一十一局 小飞宽枷"},"BV1XBzGBpEWx":{"url":"https://www.bilibili.com/video/BV1XBzGBpEWx","title":"【野狐2段缠绕进攻】第二百一十二局 提前打入"},"BV184zLBtEzT":{"url":"https://www.bilibili.com/video/BV184zLBtEzT","title":"学围棋不是单纯的学知识，是要经过大量练习，锻炼专注和思考！"},"BV1YGzFBQEns":{"url":"https://www.bilibili.com/video/BV1YGzFBQEns","title":"【野狐2段缠绕进攻】第二百一十三局 中央小心"},"BV1xzzKBtEm9":{"url":"https://www.bilibili.com/video/BV1xzzKBtEm9","title":"棋从宽处行"},"BV1rMzKBUEKU":{"url":"https://www.bilibili.com/video/BV1rMzKBUEKU","title":"【野狐2段缠绕进攻】第二百一十四局 想要吃掉"},"BV152zrB6EAH":{"url":"https://www.bilibili.com/video/BV152zrB6EAH","title":"张老师围棋部分学员案例"},"BV1mnzrBtEgZ":{"url":"https://www.bilibili.com/video/BV1mnzrBtEgZ","title":"【金蛇狂舞】野狐5级第四十七局 不是打劫"},"BV1jZzSBNE43":{"url":"https://www.bilibili.com/video/BV1jZzSBNE43","title":"围棋升级升段政策"},"BV19KzXBiEfQ":{"url":"https://www.bilibili.com/video/BV19KzXBiEfQ","title":"【金蛇狂舞】野狐5级第四十八局 布局三路四路"},"BV1CRzYBwEJx":{"url":"https://www.bilibili.com/video/BV1CRzYBwEJx","title":"棋形的要点"},"BV1oszYBQEVX":{"url":"https://www.bilibili.com/video/BV1oszYBQEVX","title":"【野狐2段缠绕进攻】第二百一十五局 瞬间的杀"},"BV1e56MBjETZ":{"url":"https://www.bilibili.com/video/BV1e56MBjETZ","title":"实战死活型"},"BV1E4zvBFEuf":{"url":"https://www.bilibili.com/video/BV1E4zvBFEuf","title":"【野狐2段缠绕进攻】第二百一十六局 二路破眼"},"BV1isz9BVEkt":{"url":"https://www.bilibili.com/video/BV1isz9BVEkt","title":"【金蛇狂舞】第四十九局 中央杀龙"},"BV1vYzZBWEdR":{"url":"https://www.bilibili.com/video/BV1vYzZBWEdR","title":"补断的反抗"},"BV1EszZBfERK":{"url":"https://www.bilibili.com/video/BV1EszZBfERK","title":"【金蛇狂舞】第五十局 赢棋不闹事"},"BV1NP6qB2Ejp":{"url":"https://www.bilibili.com/video/BV1NP6qB2Ejp","title":"【金蛇狂舞】野狐5级第五十一局 突破封锁"},"BV1hH6kBzEBg":{"url":"https://www.bilibili.com/video/BV1hH6kBzEBg","title":"围棋直播课（高级班5级-1级）：补断要离远"},"BV18g61ByEjs":{"url":"https://www.bilibili.com/video/BV18g61ByEjs","title":"【金蛇狂舞】野狐5级第五十二局 中央大空"},"BV1HG6tBJEoS":{"url":"https://www.bilibili.com/video/BV1HG6tBJEoS","title":"围棋直播课（高级班5级-1级）：敌之要点"},"BV18c68BvE42":{"url":"https://www.bilibili.com/video/BV18c68BvE42","title":"【金蛇狂舞】野狐5级第五十三局 提醒杀棋"},"BV1qxFMzqESK":{"url":"https://www.bilibili.com/video/BV1qxFMzqESK","title":"【野狐2段缠绕进攻】第二百一十七局 打劫赢了也输"},"BV1e9FTz8EP1":{"url":"https://www.bilibili.com/video/BV1e9FTz8EP1","title":"围棋直播课（高级班5级-1级）：两边同形"},"BV19sFVzCEcb":{"url":"https://www.bilibili.com/video/BV19sFVzCEcb","title":"【野狐2段缠绕进攻】第二百一十八局 逆转奇迹"},"BV12wFLzTEjm":{"url":"https://www.bilibili.com/video/BV12wFLzTEjm","title":"围棋小知识：缠绕进攻"},"BV12CfRBmEQx":{"url":"https://www.bilibili.com/video/BV12CfRBmEQx","title":"【野狐2段缠绕进攻】第二百一十九局 逆转奇迹"},"BV1QTFvzvEGJ":{"url":"https://www.bilibili.com/video/BV1QTFvzvEGJ","title":"【金蛇狂舞】野狐5级第五十四局 征子有利"},"BV1aqF6zJEgY":{"url":"https://www.bilibili.com/video/BV1aqF6zJEgY","title":"【金蛇狂舞】野狐5级第五十五局 对手10连胜"},"BV17GFpzCEme":{"url":"https://www.bilibili.com/video/BV17GFpzCEme","title":"围棋做题和下棋哪个更重要？"},"BV1m5FWzcEmj":{"url":"https://www.bilibili.com/video/BV1m5FWzcEmj","title":"【金蛇狂舞】野狐5级第五十六局 破眼"},"BV14xcwzTEh9":{"url":"https://www.bilibili.com/video/BV14xcwzTEh9","title":"【金蛇狂舞】野狐5级第五十七局 最后关头"},"BV1EhcTzuExQ":{"url":"https://www.bilibili.com/video/BV1EhcTzuExQ","title":"【金蛇狂舞】野狐5级第五十八局 破眼封锁"},"BV1uiFmzPEAe":{"url":"https://www.bilibili.com/video/BV1uiFmzPEAe","title":"围棋直播课：两者必得其一"},"BV1suFQzMEqD":{"url":"https://www.bilibili.com/video/BV1suFQzMEqD","title":"【金蛇狂舞】野狐5级第五十九局 弃子逃跑"},"BV1KDcxzME8q":{"url":"https://www.bilibili.com/video/BV1KDcxzME8q","title":"【金蛇狂舞】野狐5级第六十局 杀棋失败"},"BV1KKcvzFECg":{"url":"https://www.bilibili.com/video/BV1KKcvzFECg","title":"围棋直播课：退之后的计算"},"BV1FHcqzoEKx":{"url":"https://www.bilibili.com/video/BV1FHcqzoEKx","title":"【野狐2段缠绕进攻】第二百二十局 冲成裂形"},"BV1uQcEzsEFL":{"url":"https://www.bilibili.com/video/BV1uQcEzsEFL","title":"【野狐2段缠绕进攻】第二百二十一局 形势判断"},"BV13cZEBmEJT":{"url":"https://www.bilibili.com/video/BV13cZEBmEJT","title":"野狐级别多少可以考业3"},"BV1m2ZjBMEpe":{"url":"https://www.bilibili.com/video/BV1m2ZjBMEpe","title":"【野狐2段缠绕进攻】第二百二十二局 杀另一块"},"BV1r2ZHBCEWB":{"url":"https://www.bilibili.com/video/BV1r2ZHBCEWB","title":"抽出身来判断全局，脱先占大场"},"BV1sCZWBWEnm":{"url":"https://www.bilibili.com/video/BV1sCZWBWEnm","title":"【野狐2段缠绕进攻】第二百二十三局 转换思路"},"BV1pHZuBGEtk":{"url":"https://www.bilibili.com/video/BV1pHZuBGEtk","title":"【野狐2段缠绕进攻】第二百二十四局 破空太晚"},"BV1eoZMBbE3x":{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},"BV1JNZkBAEXZ":{"url":"https://www.bilibili.com/video/BV1JNZkBAEXZ","title":"【马到成功】野狐10级第二局 跨断"},"BV1RcZ1BaEhd":{"url":"https://www.bilibili.com/video/BV1RcZ1BaEhd","title":"【马到成功】野狐10级第三局 形势判断"},"BV1Wgf3BHENU":{"url":"https://www.bilibili.com/video/BV1Wgf3BHENU","title":"【马到成功】野狐10级第四局 小飞有跨"},"BV1BRfEBeEkW":{"url":"https://www.bilibili.com/video/BV1BRfEBeEkW","title":"【马到成功】野狐10级第五局 围空赢棋"},"BV113fwBfEND":{"url":"https://www.bilibili.com/video/BV113fwBfEND","title":"【马到成功】野狐10级第六局 开局死活"},"BV1sCfTBVEpR":{"url":"https://www.bilibili.com/video/BV1sCfTBVEpR","title":"【马到成功】野狐10级第七局 战斗力"},"BV1fkfyBBE3c":{"url":"https://www.bilibili.com/video/BV1fkfyBBE3c","title":"【马到成功】野狐10级第八局 脱先占大场"},"BV1XqfsBgEra":{"url":"https://www.bilibili.com/video/BV1XqfsBgEra","title":"【马到成功】野狐10级第九局 赢棋不闹事"},"BV1kJA6zkEvF":{"url":"https://www.bilibili.com/video/BV1kJA6zkEvF","title":"【马到成功】野狐10级第十局 检查自己"},"BV14KASzVE24":{"url":"https://www.bilibili.com/video/BV14KASzVE24","title":"【马到成功】野狐10级第十一局 手筋死活"},"BV1wCA8zjEnE":{"url":"https://www.bilibili.com/video/BV1wCA8zjEnE","title":"【马到成功】野狐10级第十二局 吃子手段"},"BV1LMAqzWEhR":{"url":"https://www.bilibili.com/video/BV1LMAqzWEhR","title":"围棋小知识—两番收腹成尤小（1）"},"BV1MxAzzSERP":{"url":"https://www.bilibili.com/video/BV1MxAzzSERP","title":"【马到成功】野狐10级第十三局 紧贴二路"},"BV1K1AizuEaa":{"url":"https://www.bilibili.com/video/BV1K1AizuEaa","title":"围棋小知识—两番收腹成尤小（2）"},"BV14mABz1EVu":{"url":"https://www.bilibili.com/video/BV14mABz1EVu","title":"【马到成功】野狐10级第十四局 脱先占大场"},"BV1N2AozFEso":{"url":"https://www.bilibili.com/video/BV1N2AozFEso","title":"【马到成功】野狐10级第十五局 收官贴边"},"BV11TAfzYEHv":{"url":"https://www.bilibili.com/video/BV11TAfzYEHv","title":"正月十五元宵节，山西的传统闹元宵"},"BV1WAPKzJETk":{"url":"https://www.bilibili.com/video/BV1WAPKzJETk","title":"【马到成功】野狐10级第十六局 预判计算"},"BV1XgPrzhEFJ":{"url":"https://www.bilibili.com/video/BV1XgPrzhEFJ","title":"【马到成功】野狐10级第十七局 靠完连扳"},"BV1EmPszwEo7":{"url":"https://www.bilibili.com/video/BV1EmPszwEo7","title":"【马到成功】野狐10级第十八局 二子头必扳"},"BV1frPazEEb1":{"url":"https://www.bilibili.com/video/BV1frPazEEb1","title":"【马到成功】野狐10级第十九局 先手补断"},"BV1q4NTz1ESz":{"url":"https://www.bilibili.com/video/BV1q4NTz1ESz","title":"围棋直播课（高级班5级-1级）：棋从宽处行"},"BV1XZNMzVEdz":{"url":"https://www.bilibili.com/video/BV1XZNMzVEdz","title":"【马到成功】野狐10级第二十局 放了再杀"},"BV1cXPQzCEnL":{"url":"https://www.bilibili.com/video/BV1cXPQzCEnL","title":"【马到成功】野狐10级第二十一局 没做成眼"},"BV1vnNczxENb":{"url":"https://www.bilibili.com/video/BV1vnNczxENb","title":"【马到成功】野狐10级第二十二局 自查自纠"},"BV1yVwFzhEda":{"url":"https://www.bilibili.com/video/BV1yVwFzhEda","title":"【马到成功】野狐10级第二十三局 扭断长一方"},"BV1gtwAzUEwp":{"url":"https://www.bilibili.com/video/BV1gtwAzUEwp","title":"【马到成功】野狐10级第二十四局 找到缺陷"},"BV1pewJzUEuw":{"url":"https://www.bilibili.com/video/BV1pewJzUEuw","title":"【马到成功】野狐10级第二十五局 脱先宽处行"},"BV1AywxzKEYA":{"url":"https://www.bilibili.com/video/BV1AywxzKEYA","title":"【马到成功】野狐10级第二十六局 猴子脸"},"BV1hZwMzYE58":{"url":"https://www.bilibili.com/video/BV1hZwMzYE58","title":"【马到成功】野狐10级第二十七局 注意断点"},"BV1HbwLziELj":{"url":"https://www.bilibili.com/video/BV1HbwLziELj","title":"【马到成功】野狐10级第二十八局 二路收官"},"BV1piw9zLEiH":{"url":"https://www.bilibili.com/video/BV1piw9zLEiH","title":"【马到成功】野狐10级第二十九局 杀棋补自己"},"BV1yzwvz8EFb":{"url":"https://www.bilibili.com/video/BV1yzwvz8EFb","title":"【马到成功】野狐10级第三十局 瞬间围大空"},"BV1RgwkzYEir":{"url":"https://www.bilibili.com/video/BV1RgwkzYEir","title":"【马到成功】野狐9级第一局 逢靠必扳"},"BV1HiAjzCEDE":{"url":"https://www.bilibili.com/video/BV1HiAjzCEDE","title":"【马到成功】野狐9级第二局 围大空"},"BV1twAPzEED5":{"url":"https://www.bilibili.com/video/BV1twAPzEED5","title":"【马到成功】野狐9级第三局 封锁起来-竖屏"},"BV1h3AGz5EaN":{"url":"https://www.bilibili.com/video/BV1h3AGz5EaN","title":"【马到成功】野狐9级第四局 成功渡过"},"BV1RaQoBEE2D":{"url":"https://www.bilibili.com/video/BV1RaQoBEE2D","title":"【马到成功】野狐9级第五局 中央战斗"},"BV1fRQzBzEPt":{"url":"https://www.bilibili.com/video/BV1fRQzBzEPt","title":"【马到成功】野狐9级第六局 白棋能活"},"BV1oaQmB4E6g":{"url":"https://www.bilibili.com/video/BV1oaQmB4E6g","title":"【马到成功】野狐9级第七局 顺势围空"},"BV1ZiXWB8EGr":{"url":"https://www.bilibili.com/video/BV1ZiXWB8EGr","title":"【马到成功】野狐9级第八局 我比他大"},"BV1gkXMB3Er4":{"url":"https://www.bilibili.com/video/BV1gkXMB3Er4","title":"【马到成功】野狐9级第九局 围空赢棋"},"BV1q1XjB3E7X":{"url":"https://www.bilibili.com/video/BV1q1XjB3E7X","title":"【马到成功】野狐9级第十局 打入做活"},"BV17CXDB6EXw":{"url":"https://www.bilibili.com/video/BV17CXDB6EXw","title":"【马到成功】野狐9级第十一局 小飞跨断"},"BV1s7XYBvEEw":{"url":"https://www.bilibili.com/video/BV1s7XYBvEEw","title":"【马到成功】野狐9级第十二局 杀大龙"},"BV1ccXrBEEAW":{"url":"https://www.bilibili.com/video/BV1ccXrBEEAW","title":"【马到成功】野狐9级第十三局 顺势围空"},"BV1Lg9VBaEcP":{"url":"https://www.bilibili.com/video/BV1Lg9VBaEcP","title":"【马到成功】野狐9级第十四局 围空破空"},"BV1gZ9pBnE1e":{"url":"https://www.bilibili.com/video/BV1gZ9pBnE1e","title":"【马到成功】野狐9级第十五局 进攻不杀"},"BV1sc9MBAEBP":{"url":"https://www.bilibili.com/video/BV1sc9MBAEBP","title":"【马到成功】野狐9级第十六局 五招计算"},"BV1wsDuBREgL":{"url":"https://www.bilibili.com/video/BV1wsDuBREgL","title":"【马到成功】野狐9级第十七局 看不到吃子"},"BV1XmSUBEEEK":{"url":"https://www.bilibili.com/video/BV1XmSUBEEEK","title":"【马到成功】野狐9级第十八局 点三三吃掉"},"BV1scSSBzEos":{"url":"https://www.bilibili.com/video/BV1scSSBzEos","title":"【马到成功】野狐9级第十九局 悄悄围空"},"BV1MRDaBYEAc":{"url":"https://www.bilibili.com/video/BV1MRDaBYEAc","title":"【野狐4段以柔克刚】第三十局 小技巧"},"BV1r7DjBkErx":{"url":"https://www.bilibili.com/video/BV1r7DjBkErx","title":"【马到成功】野狐9级第二十局 本能打劫活"},"BV1wQDWBYEtT":{"url":"https://www.bilibili.com/video/BV1wQDWBYEtT","title":"【马到成功】野狐9级第二十一局 杀完再杀"},"BV1AQDxB3EoC":{"url":"https://www.bilibili.com/video/BV1AQDxB3EoC","title":"【马到成功】野狐9级第二十二局 实战常形"},"BV1gGD1BzE2F":{"url":"https://www.bilibili.com/video/BV1gGD1BzE2F","title":"【马到成功】野狐9级第二十三局 不可以"},"BV175D9BgE7A":{"url":"https://www.bilibili.com/video/BV175D9BgE7A","title":"【马到成功】野狐9级第二十四局 养肥了杀"},"BV1XKQbBaEG7":{"url":"https://www.bilibili.com/video/BV1XKQbBaEG7","title":"【马到成功】野狐9级第二十五局 收气吃子"},"BV1BFQgB9EVo":{"url":"https://www.bilibili.com/video/BV1BFQgB9EVo","title":"【马到成功】野狐9级第二十六局 先吃一半"},"BV1EfQEBjEAC":{"url":"https://www.bilibili.com/video/BV1EfQEBjEAC","title":"【马到成功】野狐9级第二十七局 杀棋补自己"},"BV18BQnBBEFP":{"url":"https://www.bilibili.com/video/BV18BQnBBEFP","title":"【马到成功】野狐9级第二十八局 宽处行"},"BV1x2QnBAEvb":{"url":"https://www.bilibili.com/video/BV1x2QnBAEvb","title":"【马到成功】野狐9级第二十九局 杀不掉没事"},"BV1yNdpBCEij":{"url":"https://www.bilibili.com/video/BV1yNdpBCEij","title":"【马到成功】野狐9级第三十局 围上大空"},"BV1CeoFBEEoq":{"url":"https://www.bilibili.com/video/BV1CeoFBEEoq","title":"【马到成功】野狐8级第一局 吃子不对"},"BV177oKBsEZa":{"url":"https://www.bilibili.com/video/BV177oKBsEZa","title":"【马到成功】野狐8级第二局 吃子方式"},"BV1ZpdmBMEfV":{"url":"https://www.bilibili.com/video/BV1ZpdmBMEfV","title":"【马到成功】野狐8级第三局 简单赢棋"},"BV1DNoxBPEvd":{"url":"https://www.bilibili.com/video/BV1DNoxBPEvd","title":"【马到成功】野狐8级第四局 杀棋活棋"},"BV1XhoMBpEbn":{"url":"https://www.bilibili.com/video/BV1XhoMBpEbn","title":"【马到成功】野狐8级第五局 贴边贴角"},"BV1G1o5BMEK5":{"url":"https://www.bilibili.com/video/BV1G1o5BMEK5","title":"【马到成功】野狐8级第六局 保住优势"},"BV1MioSBwEyc":{"url":"https://www.bilibili.com/video/BV1MioSBwEyc","title":"【马到成功】野狐8级第七局 对方无理"},"BV1pcoiBmEuo":{"url":"https://www.bilibili.com/video/BV1pcoiBmEuo","title":"【马到成功】野狐8级第八局 吃掉它"},"BV1hEoCBEEeM":{"url":"https://www.bilibili.com/video/BV1hEoCBEEeM","title":"【马到成功】野狐8级第九局 猴子脸做眼"},"BV1779kBJEeb":{"url":"https://www.bilibili.com/video/BV1779kBJEeb","title":"【马到成功】野狐8级第十局 进攻围大空"},"BV15c9DBPENf":{"url":"https://www.bilibili.com/video/BV15c9DBPENf","title":"【马到成功】野狐8级第十一局 死活计算"},"BV1CM9YBeETw":{"url":"https://www.bilibili.com/video/BV1CM9YBeETw","title":"【马到成功】野狐8级第十二局 跳枷吃子"},"BV1gnRMBVEVy":{"url":"https://www.bilibili.com/video/BV1gnRMBVEVy","title":"【马到成功】野狐8级第十三局 吃子手筋-横屏"},"BV1ytR7BbEQn":{"url":"https://www.bilibili.com/video/BV1ytR7BbEQn","title":"【马到成功】野狐8级第十四局 草肚皮"},"BV1XY9dB1EME":{"url":"https://www.bilibili.com/video/BV1XY9dB1EME","title":"【马到成功】野狐8级第十五局 进攻你不跑"},"BV1BjRqBBEFe":{"url":"https://www.bilibili.com/video/BV1BjRqBBEFe","title":"【马到成功】野狐8级第十六局 乱下杀掉他"},"BV1dDRkBDE9h":{"url":"https://www.bilibili.com/video/BV1dDRkBDE9h","title":"【马到成功】野狐8级第十七局 布局占宽处"},"BV1XGRbBuEb6":{"url":"https://www.bilibili.com/video/BV1XGRbBuEb6","title":"【马到成功】野狐8级第十八局 收官贴边路"},"BV15YdPBkETS":{"url":"https://www.bilibili.com/video/BV15YdPBkETS","title":"【马到成功】野狐8级第十九局 猴子脸做眼"},"BV1NHdgB5EWE":{"url":"https://www.bilibili.com/video/BV1NHdgB5EWE","title":"【马到成功】野狐8级第二十局 拖刀计"},"BV1mWRQBFEtm":{"url":"https://www.bilibili.com/video/BV1mWRQBFEtm","title":"【马到成功】野狐8级第二十一局 预判补断"},"BV1fP5E6pETf":{"url":"https://www.bilibili.com/video/BV1fP5E6pETf","title":"【马到成功】野狐8级第二十二局 先围起来"},"BV1R4546zEA5":{"url":"https://www.bilibili.com/video/BV1R4546zEA5","title":"梦百合杯：战鹰（黑）VS 崔精（白）"},"BV1vA5x6TE17":{"url":"https://www.bilibili.com/video/BV1vA5x6TE17","title":"【马到成功】野狐8级第二十三局 围的比他大"},"BV1oQ5u6bEzx":{"url":"https://www.bilibili.com/video/BV1oQ5u6bEzx","title":"【野狐3段弃子争先】第一百零二局 顺势围空"},"BV1tR5y65EAq":{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},"BV1TQ596MEvp":{"url":"https://www.bilibili.com/video/BV1TQ596MEvp","title":"【马到成功】野狐8级第二十五局 吃子不着急"},"BV1qo5e6AEUu":{"url":"https://www.bilibili.com/video/BV1qo5e6AEUu","title":"【野狐3段弃子争先】第一百零三局 转换判断"},"BV1f15r6XEPi":{"url":"https://www.bilibili.com/video/BV1f15r6XEPi","title":"【马到成功】野狐8级第二十六局 吃子训练"},"BV1nRLg6gEXf":{"url":"https://www.bilibili.com/video/BV1nRLg6gEXf","title":"【野狐3段弃子争先】第一百零四局 缠绕进攻"},"BV1HTLJ6PEXV":{"url":"https://www.bilibili.com/video/BV1HTLJ6PEXV","title":"【马到成功】野狐8级第二十七局 外势围大空"},"BV1BKLP6UEeo":{"url":"https://www.bilibili.com/video/BV1BKLP6UEeo","title":"【野狐3段弃子争先】第一百零五局 提前限制"},"BV1H6LP6xE2z":{"url":"https://www.bilibili.com/video/BV1H6LP6xE2z","title":"【马到成功】野狐8级第二十八局 补断点"},"BV1quLB6yEbL":{"url":"https://www.bilibili.com/video/BV1quLB6yEbL","title":"【马到成功】野狐8级第二十九局 对方乱下"},"BV145Lz6cE3A":{"url":"https://www.bilibili.com/video/BV145Lz6cE3A","title":"【野狐3段弃子争先】第一百零六局 棋型要点"},"BV19DL16fEys":{"url":"https://www.bilibili.com/video/BV19DL16fEys","title":"【野狐3段弃子争先】第一百零七局 进攻围空"},"BV1HfL26VE5L":{"url":"https://www.bilibili.com/video/BV1HfL26VE5L","title":"【马到成功】野狐8级第三十局 十秒计算"},"BV1SxL46PEa5":{"url":"https://www.bilibili.com/video/BV1SxL46PEa5","title":"【野狐3段弃子争先】第一百零八局 不凑他好型"},"BV1S8Lb6uEDF":{"url":"https://www.bilibili.com/video/BV1S8Lb6uEDF","title":"【马到成功】野狐8级第三十一局 宽枷封锁"},"BV1KQGt6xE3h":{"url":"https://www.bilibili.com/video/BV1KQGt6xE3h","title":"【马到成功】野狐7级第一局 吃个尾巴"},"BV178G86EEZA":{"url":"https://www.bilibili.com/video/BV178G86EEZA","title":"【野狐3段弃子争先】第一百零九局 逃过一劫"},"BV1WgGq65Eik":{"url":"https://www.bilibili.com/video/BV1WgGq65Eik","title":"【马到成功】野狐7级第二局 赶快脱先"},"BV1N4Gi6yEzP":{"url":"https://www.bilibili.com/video/BV1N4Gi6yEzP","title":"【野狐3段弃子争先】第一百一十局 围杀大龙"},"BV1zAG767EtZ":{"url":"https://www.bilibili.com/video/BV1zAG767EtZ","title":"【马到成功】野狐7级第三局 慢慢围起来"},"BV17QGJ6pE1M":{"url":"https://www.bilibili.com/video/BV17QGJ6pE1M","title":"【野狐3段弃子争先】第一百一十一局 精确计算"},"BV1ZHGx6TECk":{"url":"https://www.bilibili.com/video/BV1ZHGx6TECk","title":"【野狐3段弃子争先】第一百一十二局 外势围不成"},"BV1beGd66EpT":{"url":"https://www.bilibili.com/video/BV1beGd66EpT","title":"【马到成功】野狐7级第四局 不跑就杀"},"BV1w3GZ6NEoS":{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},"BV1QwVP6eEsb":{"url":"https://www.bilibili.com/video/BV1QwVP6eEsb","title":"【马到成功】野狐7级第五局 舍小就大"},"BV1cCVA6mE7m":{"url":"https://www.bilibili.com/video/BV1cCVA6mE7m","title":"【野狐3段弃子争先】第一百一十三局 三块缠绕"},"BV1SaGy6GEoE":{"url":"https://www.bilibili.com/video/BV1SaGy6GEoE","title":"【马到成功】野狐7级第六局 不怕犯错"},"BV1uRG16jEkV":{"url":"https://www.bilibili.com/video/BV1uRG16jEkV","title":"【野狐3段弃子争先】第一百一十四局 心态调整"},"BV1xMVp6VECi":{"url":"https://www.bilibili.com/video/BV1xMVp6VECi","title":"【马到成功】野狐7级第七局 定式封锁"},"BV1Y3VH6HEQT":{"url":"https://www.bilibili.com/video/BV1Y3VH6HEQT","title":"【野狐3段弃子争先】第一百一十五局 高段手筋"},"BV1whVh68E9X":{"url":"https://www.bilibili.com/video/BV1whVh68E9X","title":"【马到成功】野狐7级第八局 七招计算"},"BV1y1V86cEqb":{"url":"https://www.bilibili.com/video/BV1y1V86cEqb","title":"【野狐3段弃子争先】第一百一十六局 杀大龙计算"},"BV1gCVV6tE2K":{"url":"https://www.bilibili.com/video/BV1gCVV6tE2K","title":"【野狐3段弃子争先】第一百一十七局 计算清楚"},"BV1QfVG6tEBa":{"url":"https://www.bilibili.com/video/BV1QfVG6tEBa","title":"【马到成功】野狐7级第九局 吃子手筋"},"BV1PMVn6vEvy":{"url":"https://www.bilibili.com/video/BV1PMVn6vEvy","title":"【野狐3段弃子争先】第一百一十八局 外势太厚"},"BV1BzVJ6sEkF":{"url":"https://www.bilibili.com/video/BV1BzVJ6sEkF","title":"【马到成功】野狐7级第十局 收官贴边"},"BV18wVo6LE5g":{"url":"https://www.bilibili.com/video/BV18wVo6LE5g","title":"【野狐3段弃子争先】第一百一十九局 学会脱先"},"BV1shVd6iEF9":{"url":"https://www.bilibili.com/video/BV1shVd6iEF9","title":"【马到成功】野狐7级第十一局 拆二拆三"},"BV1beVz68Eu2":{"url":"https://www.bilibili.com/video/BV1beVz68Eu2","title":"【马到成功】野狐7级第十二局 乱冲一气"},"BV1FuVz6mE9s":{"url":"https://www.bilibili.com/video/BV1FuVz6mE9s","title":"【野狐3段弃子争先】第一百二十局 不肯放弃"},"BV1ETV26wEna":{"url":"https://www.bilibili.com/video/BV1ETV26wEna","title":"【马到成功】野狐7级第十三局 真正的弱点"},"BV1VeV169Ebs":{"url":"https://www.bilibili.com/video/BV1VeV169Ebs","title":"【野狐3段弃子争先】第一百二十一局 意外的吃子"},"BV1Jo7o6GE2G":{"url":"https://www.bilibili.com/video/BV1Jo7o6GE2G","title":"【野狐3段弃子争先】第一百二十二局 弃子杀棋"},"BV1QcEc6KETe":{"url":"https://www.bilibili.com/video/BV1QcEc6KETe","title":"【马到成功】野狐7级第十四局 不跑就杀"},"BV1Kf7k6yE5o":{"url":"https://www.bilibili.com/video/BV1Kf7k6yE5o","title":"【马到成功】野狐7级第十五局 开局爬二路"},"BV1BY7k6aEYA":{"url":"https://www.bilibili.com/video/BV1BY7k6aEYA","title":"【野狐3段弃子争先】第一百二十三局 稳健杀棋"},"BV1Hz7D68EfW":{"url":"https://www.bilibili.com/video/BV1Hz7D68EfW","title":"【马到成功】野狐7级第十六局 慢慢赢棋"},"BV1Rd7D6UEhk":{"url":"https://www.bilibili.com/video/BV1Rd7D6UEhk","title":"【野狐3段弃子争先】第一百二十四局 看准脱先"},"BV1V8EJ6FEHA":{"url":"https://www.bilibili.com/video/BV1V8EJ6FEHA","title":"【马到成功】野狐7级第十七局 实战计算"},"BV1ziET6iEKx":{"url":"https://www.bilibili.com/video/BV1ziET6iEKx","title":"【野狐3段弃子争先】第一百二十六局 乱战求生"},"BV1XeEg6vEdY":{"url":"https://www.bilibili.com/video/BV1XeEg6vEdY","title":"【马到成功】野狐7级第十八局 只围一边"},"BV1zSEL6fEva":{"url":"https://www.bilibili.com/video/BV1zSEL6fEva","title":"【野狐3段弃子争先】第一百二十七局 被吃不可怕"},"BV15EEm63EFU":{"url":"https://www.bilibili.com/video/BV15EEm63EFU","title":"【马到成功】野狐7级第十九局 对围杀棋"},"BV17sE96hEwF":{"url":"https://www.bilibili.com/video/BV17sE96hEwF","title":"【野狐3段弃子争先】第一百二十八局 桥豆麻袋"},"BV19DEX69Ej5":{"url":"https://www.bilibili.com/video/BV19DEX69Ej5","title":"【马到成功】野狐7级第二十局 比他大"},"BV1RXEe6zEmt":{"url":"https://www.bilibili.com/video/BV1RXEe6zEmt","title":"【野狐3段弃子争先】第一百二十九局 看准死活"},"BV1QfEe6vEr3":{"url":"https://www.bilibili.com/video/BV1QfEe6vEr3","title":"【马到成功】野狐7级第二十一局 多算几步"},"BV1ziEr6eEkF":{"url":"https://www.bilibili.com/video/BV1ziEr6eEkF","title":"【马到成功】野狐7级第二十二局 法国选手"},"BV1ECEC6BEkZ":{"url":"https://www.bilibili.com/video/BV1ECEC6BEkZ","title":"【野狐3段弃子争先】第一百三十局 跳断吃大龙"},"BV1KoJn6WEu3":{"url":"https://www.bilibili.com/video/BV1KoJn6WEu3","title":"【马到成功】野狐7级第二十三局 破眼做眼"},"BV1eBJn6iECA":{"url":"https://www.bilibili.com/video/BV1eBJn6iECA","title":"【野狐3段弃子争先】第一百三十一局 大龙缠斗"},"BV1eFJp6gE9p":{"url":"https://www.bilibili.com/video/BV1eFJp6gE9p","title":"LG杯半决赛：王星昊先捞后洗耍大龙拿下申真谞"},"BV1U7Jw6MET1":{"url":"https://www.bilibili.com/video/BV1U7Jw6MET1","title":"【马到成功】野狐7级第二十四局 棋形手筋"},"BV1gLJP67Ep3":{"url":"https://www.bilibili.com/video/BV1gLJP67Ep3","title":"【野狐3段弃子争先】第一百三十二局 三连星打入"},"BV1VWJg6KEFK":{"url":"https://www.bilibili.com/video/BV1VWJg6KEFK","title":"【马到成功】野狐7级第二十五局 小心被吃"},"BV1SDJ36iEau":{"url":"https://www.bilibili.com/video/BV1SDJ36iEau","title":"【野狐3段弃子争先】第一百三十三局 草帽四"},"BV1CEj36mEAk":{"url":"https://www.bilibili.com/video/BV1CEj36mEAk","title":"LG杯决赛：王星昊缓四气劫拖垮申旻俊夺冠"},"BV1ZejV65E4D":{"url":"https://www.bilibili.com/video/BV1ZejV65E4D","title":"【野狐3段弃子争先】第一百三十四局 计算深度"},"BV1LojG66EHR":{"url":"https://www.bilibili.com/video/BV1LojG66EHR","title":"【马到成功】野狐7级第二十六局 妙手一挤"},"BV1S3LX6zE4k":{"url":"https://www.bilibili.com/video/BV1S3LX6zE4k","title":"【马到成功】野狐7级第二十七局 定式无理手"},"BV1dfLQ6mE7Y":{"url":"https://www.bilibili.com/video/BV1dfLQ6mE7Y","title":"【野狐3段弃子争先】第一百三十五局 立二拆四"},"BV1Xwjw6qEqR":{"url":"https://www.bilibili.com/video/BV1Xwjw6qEqR","title":"【野狐3段弃子争先】第一百三十六局 跳罩定式"},"BV1U8jc6bENM":{"url":"https://www.bilibili.com/video/BV1U8jc6bENM","title":"【马到成功】野狐7级第二十八局 破眼手段"},"BV1Vkjw6gEHv":{"url":"https://www.bilibili.com/video/BV1Vkjw6gEHv","title":"【野狐3段弃子争先】第一百三十七局 顺势围空"},"BV1G1jw6MEK8":{"url":"https://www.bilibili.com/video/BV1G1jw6MEK8","title":"【马到成功】野狐7级第二十九局 贴边杀棋"},"BV11pjB6fErw":{"url":"https://www.bilibili.com/video/BV11pjB6fErw","title":"【马到成功】野狐7级第三十局 八口收气"},"BV1vwjB6VEeA":{"url":"https://www.bilibili.com/video/BV1vwjB6VEeA","title":"【野狐3段弃子争先】第一百三十八局 反抗无理手"},"BV1jwjb6pE9y":{"url":"https://www.bilibili.com/video/BV1jwjb6pE9y","title":"【马到成功】野狐7级第三十一局 向后退让"},"BV154jt6jEgQ":{"url":"https://www.bilibili.com/video/BV154jt6jEgQ","title":"【野狐3段弃子争先】第一百三十九局 一脚深一脚浅"},"BV1wv7A6ZEwv":{"url":"https://www.bilibili.com/video/BV1wv7A6ZEwv","title":"【野狐3段弃子争先】第一百四十局 无理手"},"BV1Er7A69Ep6":{"url":"https://www.bilibili.com/video/BV1Er7A69Ep6","title":"【马到成功】野狐7级第三十二局 已经杀掉"},"BV1Zejm6GED2":{"url":"https://www.bilibili.com/video/BV1Zejm6GED2","title":"【马到成功】野狐7级第三十三局 守住断点"},"BV1jFjS65Ejy":{"url":"https://www.bilibili.com/video/BV1jFjS65Ejy","title":"【野狐3段弃子争先】第一百四十一局 主战场"},"BV1VEjd6xEKz":{"url":"https://www.bilibili.com/video/BV1VEjd6xEKz","title":"【野狐3段弃子争先】第一百四十二局 不听劝"},"BV14SjR6LEyQ":{"url":"https://www.bilibili.com/video/BV14SjR6LEyQ","title":"【马到成功】野狐7级第三十四局 马上破空"},"BV1gx786UEZr":{"url":"https://www.bilibili.com/video/BV1gx786UEZr","title":"【马到成功】野狐7级第三十五局 缓慢破空"},"BV1oh7b6xERk":{"url":"https://www.bilibili.com/video/BV1oh7b6xERk","title":"【野狐3段弃子争先】第一百四十三局 点方死活"},"BV1qB7Y6TEqs":{"url":"https://www.bilibili.com/video/BV1qB7Y6TEqs","title":"【野狐3段弃子争先】第一百四十四局 二路漏"},"BV1Xk7h6dE69":{"url":"https://www.bilibili.com/video/BV1Xk7h6dE69","title":"【马到成功】野狐7级第三十六局 三路托"},"BV1oJ7p6zEZp":{"url":"https://www.bilibili.com/video/BV1oJ7p6zEZp","title":"【马到成功】野狐7级第三十七局 标准死活题"},"BV19y7H6YE5a":{"url":"https://www.bilibili.com/video/BV19y7H6YE5a","title":"【野狐3段弃子争先】第一百四十五局 有眼杀无眼"},"BV1hvTP6nEbG":{"url":"https://www.bilibili.com/video/BV1hvTP6nEbG","title":"【马到成功】野狐7级第三十八局 妙手一扑"},"BV11hTT6SEz5":{"url":"https://www.bilibili.com/video/BV11hTT6SEz5","title":"【野狐3段弃子争先】第一百四十六局 声东击西"},"BV1UXKS6rEQf":{"url":"https://www.bilibili.com/video/BV1UXKS6rEQf","title":"【马到成功】野狐7级第三十九局 打入方式"},"BV1NpKS6AEAH":{"url":"https://www.bilibili.com/video/BV1NpKS6AEAH","title":"【野狐3段弃子争先】第一百四十七局 压迫拆二"},"BV1vWKD6nEAz":{"url":"https://www.bilibili.com/video/BV1vWKD6nEAz","title":"【马到成功】野狐7级第四十局 大飞围空"},"BV1atKD6mEsr":{"url":"https://www.bilibili.com/video/BV1atKD6mEsr","title":"【野狐3段弃子争先】第一百四十八局 走厚外围"},"BV1xoTY6ZEhB":{"url":"https://www.bilibili.com/video/BV1xoTY6ZEhB","title":"【马到成功】野狐7级第四十一局 找劫材"},"BV1jHTi6JEWz":{"url":"https://www.bilibili.com/video/BV1jHTi6JEWz","title":"【野狐3段弃子争先】第一百四十九局 妙手杀棋"},"BV1eUTq6SEmg":{"url":"https://www.bilibili.com/video/BV1eUTq6SEmg","title":"【马到成功】野狐7级第四十二局 挖要点"},"BV1piTj6ME3F":{"url":"https://www.bilibili.com/video/BV1piTj6ME3F","title":"【野狐3段弃子争先】第一百五十局 窄处挂角"},"BV1VvT76ZEWL":{"url":"https://www.bilibili.com/video/BV1VvT76ZEWL","title":"【马到成功】野狐7级第四十三局 棋从断处生"},"BV1aqT764EXa":{"url":"https://www.bilibili.com/video/BV1aqT764EXa","title":"【野狐3段弃子争先】第一百五十一局 一定杀掉"},"BV1vJTp6VE8J":{"url":"https://www.bilibili.com/video/BV1vJTp6VE8J","title":"【马到成功】野狐7级第四十四局 冲 断"},"BV1iATx6QEZm":{"url":"https://www.bilibili.com/video/BV1iATx6QEZm","title":"【野狐3段弃子争先】第一百五十二局 立二拆四"},"BV1DMTy6cE6z":{"url":"https://www.bilibili.com/video/BV1DMTy6cE6z","title":"【马到成功】野狐7级第四十五局 围住角空"},"BV1ykT16dEne":{"url":"https://www.bilibili.com/video/BV1ykT16dEne","title":"【野狐3段弃子争先】第一百五十三局 大转换"},"BV1HrTX66E7d":{"url":"https://www.bilibili.com/video/BV1HrTX66E7d","title":"【马到成功】野狐7级第四十六局 活不了"},"BV1ReTQ6xEgm":{"url":"https://www.bilibili.com/video/BV1ReTQ6xEgm","title":"【野狐3段弃子争先】第一百五十四局 小飞宽枷"},"BV1gKT96WEzo":{"url":"https://www.bilibili.com/video/BV1gKT96WEzo","title":"【马到成功】野狐7级第四十七局 不能接"},"BV1uuMt6JE5w":{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},"BV1N1Mh6pEWN":{"url":"https://www.bilibili.com/video/BV1N1Mh6pEWN","title":"【马到成功】野狐7级第四十八局 三眼两做"},"BV1bHMe6vEHM":{"url":"https://www.bilibili.com/video/BV1bHMe6vEHM","title":"【野狐3段弃子争先】第一百五十六局 经典定式"},"BV11DMv6eE9E":{"url":"https://www.bilibili.com/video/BV11DMv6eE9E","title":"【马到成功】野狐7级第四十九局 窄处挂角"},"BV1juMi6HESt":{"url":"https://www.bilibili.com/video/BV1juMi6HESt","title":"【野狐3段弃子争先】第一百五十七局 惩罚不拆三"},"BV1mTNj6gEMH":{"url":"https://www.bilibili.com/video/BV1mTNj6gEMH","title":"【马到成功】野狐7级第五十局 找断点"},"BV1DcNj65EGd":{"url":"https://www.bilibili.com/video/BV1DcNj65EGd","title":"【野狐3段弃子争先】第一百五十八局 瞄着托过"},"BV16iNs6pEkL":{"url":"https://www.bilibili.com/video/BV16iNs6pEkL","title":"日本第66届NHK杯赵治勋VS芝野虎丸"},"BV1iSN46HEVS":{"url":"https://www.bilibili.com/video/BV1iSN46HEVS","title":"【马到成功】野狐7级第五十一局 声东击西"},"BV1jMN46nEL2":{"url":"https://www.bilibili.com/video/BV1jMN46nEL2","title":"【野狐3段弃子争先】第一百五十九局 妙手一弯"},"BV1c3Nc6pEJ7":{"url":"https://www.bilibili.com/video/BV1c3Nc6pEJ7","title":"【马到成功】野狐7级第五十二局 可以打穿"},"BV1SaNg6fEH7":{"url":"https://www.bilibili.com/video/BV1SaNg6fEH7","title":"【野狐3段弃子争先】第一百六十局 棋形缺陷"},"BV1uoN168EEo":{"url":"https://www.bilibili.com/video/BV1uoN168EEo","title":"【马到成功】野狐7级第五十三局 三路打入"},"BV1WyNy6UEde":{"url":"https://www.bilibili.com/video/BV1WyNy6UEde","title":"【野狐3段弃子争先】第一百六十一局 高目占角"},"BV1TqN96LE4k":{"url":"https://www.bilibili.com/video/BV1TqN96LE4k","title":"【马到成功】野狐7级第五十四局 突破手段"},"BV1AoNt6iEWs":{"url":"https://www.bilibili.com/video/BV1AoNt6iEWs","title":"【野狐3段弃子争先】第一百六十二局 小飞宽枷"},"BV1ErNi6UEbg":{"url":"https://www.bilibili.com/video/BV1ErNi6UEbg","title":"【马到成功】野狐7级第五十五局 二路拆三"},"BV1hLNi6iEh1":{"url":"https://www.bilibili.com/video/BV1hLNi6iEh1","title":"【马到成功】野狐7级第五十五局 二路拆三"},"BV1z6Kg67EU8":{"url":"https://www.bilibili.com/video/BV1z6Kg67EU8","title":"【野狐3段弃子争先】第一百六十四局 开局二路"},"BV1hpKG6BEVv":{"url":"https://www.bilibili.com/video/BV1hpKG6BEVv","title":"【马到成功】野狐7级第五十六局 围住右边"},"BV1MBNd6pEjN":{"url":"https://www.bilibili.com/video/BV1MBNd6pEjN","title":"【野狐3段弃子争先】第一百六十五局 二路跳入"},"BV1vsNd6wEcs":{"url":"https://www.bilibili.com/video/BV1vsNd6wEcs","title":"【马到成功】野狐7级第五十七局 打入进攻"},"BV1oDKc6UExH":{"url":"https://www.bilibili.com/video/BV1oDKc6UExH","title":"【野狐3段弃子争先】第一百六十六局 小飞出头"},"BV1VkKP6QE4Y":{"url":"https://www.bilibili.com/video/BV1VkKP6QE4Y","title":"【马到成功】野狐7级第五十八局 拐棍带弯"},"BV1D3K66UEvC":{"url":"https://www.bilibili.com/video/BV1D3K66UEvC","title":"【马到成功】野狐7级第五十九局 二路扳出"},"BV1TkKr67Eu8":{"url":"https://www.bilibili.com/video/BV1TkKr67Eu8","title":"【野狐3段弃子争先】第一百六十七局 不是双活"},"BV1fWKp62Emz":{"url":"https://www.bilibili.com/video/BV1fWKp62Emz","title":"【野狐3段弃子争先】第一百六十八局 二路挤过"},"BV1piKH6SEge":{"url":"https://www.bilibili.com/video/BV1piKH6SEge","title":"【马到成功】野狐7级第六十局 直接点杀"},"BV1qFKb6tEVT":{"url":"https://www.bilibili.com/video/BV1qFKb6tEVT","title":"【马到成功】野狐7级第六十一局 想要扳过"},"BV15UKh6YEBe":{"url":"https://www.bilibili.com/video/BV15UKh6YEBe","title":"【野狐3段弃子争先】第一百六十九局 反攻号角"},"BV1Nfg66HE41":{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},"BV16ggC6DEdR":{"url":"https://www.bilibili.com/video/BV16ggC6DEdR","title":"【马到成功】野狐7级第六十二局 不能挤"},"BV15Cgk6gEKC":{"url":"https://www.bilibili.com/video/BV15Cgk6gEKC","title":"【野狐3段弃子争先】第一百七十局 直接夹攻"},"BV1zKgD6qE1A":{"url":"https://www.bilibili.com/video/BV1zKgD6qE1A","title":"【马到成功】野狐7级第六十三局 不要大飞"},"BV1UKgS6mECU":{"url":"https://www.bilibili.com/video/BV1UKgS6mECU","title":"【野狐3段弃子争先】第一百七十一局 多算几步"},"BV1ptgY6bEUZ":{"url":"https://www.bilibili.com/video/BV1ptgY6bEUZ","title":"【马到成功】野狐7级第六十四局 打入应对"},"BV1Kxgv6zEWu":{"url":"https://www.bilibili.com/video/BV1Kxgv6zEWu","title":"【野狐3段弃子争先】第一百七十二局 两头龙"},"BV1yu3M6bEPa":{"url":"https://www.bilibili.com/video/BV1yu3M6bEPa","title":"【马到成功】野狐7级第六十五局 黑不能断"},"BV13z3g62Ezr":{"url":"https://www.bilibili.com/video/BV13z3g62Ezr","title":"【野狐3段弃子争先】第一百七十三局 打入选点"},"BV1r53J69Eig":{"url":"https://www.bilibili.com/video/BV1r53J69Eig","title":"【野狐3段弃子争先】第一百七十四局 紧追不舍"},"BV1QV3E6iE8e":{"url":"https://www.bilibili.com/video/BV1QV3E6iE8e","title":"【马到成功】野狐7级第六十六局 慢慢破空"},"BV1hA3c6JELi":{"url":"https://www.bilibili.com/video/BV1hA3c6JELi","title":"柯洁紧抓两条大龙不放，终成屠龙少年！"},"BV1vo3w6wE9R":{"url":"https://www.bilibili.com/video/BV1vo3w6wE9R","title":"【马到成功】野狐7级第六十七局 二五侵分"},"BV1NR3c6yEE3":{"url":"https://www.bilibili.com/video/BV1NR3c6yEE3","title":"【野狐3段弃子争先】第一百七十五局 二路宽枷"},"BV1Dm3v67Ew4":{"url":"https://www.bilibili.com/video/BV1Dm3v67Ew4","title":"【马到成功】野狐7级第六十八局 先占角"},"BV1pW3q6rESy":{"url":"https://www.bilibili.com/video/BV1pW3q6rESy","title":"【野狐3段弃子争先】第一百七十六局 两打同情不打"},"BV1Ey3C6HEed":{"url":"https://www.bilibili.com/video/BV1Ey3C6HEed","title":"【马到成功】野狐7级第六十九局 不跑就吃"},"BV11j326MEgV":{"url":"https://www.bilibili.com/video/BV11j326MEgV","title":"【野狐3段弃子争先】第一百七十七局 挺过分"},"BV1LX3p6xEoJ":{"url":"https://www.bilibili.com/video/BV1LX3p6xEoJ","title":"【马到成功】野狐7级第七十局 进攻方向"},"BV12L3x67Eqz":{"url":"https://www.bilibili.com/video/BV12L3x67Eqz","title":"【野狐3段弃子争先】第一百七十八局 棋形感觉"},"BV1EjGc6eEJf":{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"},"BV19c3x6oEij":{"url":"https://www.bilibili.com/video/BV19c3x6oEij","title":"【马到成功】野狐7级第七十一局 尖顶不长"},"BV1ap3s69EZw":{"url":"https://www.bilibili.com/video/BV1ap3s69EZw","title":"【野狐3段弃子争先】第一百七十九局 定式少一招"},"BV1JaG36PE2U":{"url":"https://www.bilibili.com/video/BV1JaG36PE2U","title":"【马到成功】野狐7级第七十二局 定式无理手"},"BV1WyGg6TETS":{"url":"https://www.bilibili.com/video/BV1WyGg6TETS","title":"【野狐3段弃子争先】第一百八十局 棋形感觉"},"BV1T43R6YEQr":{"url":"https://www.bilibili.com/video/BV1T43R6YEQr","title":"【马到成功】野狐7级第七十三局 逢靠必扳"},"BV1nc3R6nEPT":{"url":"https://www.bilibili.com/video/BV1nc3R6nEPT","title":"【野狐3段弃子争先】第一百八十一局 顺势围空"},"BV1uoMX6WEAv":{"url":"https://www.bilibili.com/video/BV1uoMX6WEAv","title":"【野狐3段弃子争先】第一百八十二局 棋形细节"},"BV1whMX6GE3a":{"url":"https://www.bilibili.com/video/BV1whMX6GE3a","title":"【马到成功】野狐7级第七十四局 不能扳"},"BV19kuw69E5o":{"url":"https://www.bilibili.com/video/BV19kuw69E5o","title":"【马到成功】野狐7级第七十五局 扭羊头"},"BV1rmuc6aEwJ":{"url":"https://www.bilibili.com/video/BV1rmuc6aEwJ","title":"【野狐3段弃子争先】第一百八十三局 压东击西"},"BV1dKMC6qEuT":{"url":"https://www.bilibili.com/video/BV1dKMC6qEuT","title":"【马到成功】野狐7级第七十六局 小尖慢慢吃"},"BV1eDMC6iEFQ":{"url":"https://www.bilibili.com/video/BV1eDMC6iEFQ","title":"【野狐3段弃子争先】第一百八十四局 试应手"},"BV14uun6FEHV":{"url":"https://www.bilibili.com/video/BV14uun6FEHV","title":"【野狐3段弃子争先】第一百八十五局 不让弃子"},"BV1XjuJ6vExk":{"url":"https://www.bilibili.com/video/BV1XjuJ6vExk","title":"【马到成功】野狐7级第七十七局 反手吃大龙"},"BV1YTu46REsJ":{"url":"https://www.bilibili.com/video/BV1YTu46REsJ","title":"腾讯18级第一局 收气吃子"},"BV1Xaut64EjD":{"url":"https://www.bilibili.com/video/BV1Xaut64EjD","title":"【马到成功】野狐7级第七十八局 双刺"},"BV1rfu862EJW":{"url":"https://www.bilibili.com/video/BV1rfu862EJW","title":"【野狐3段弃子争先】第一百八十六局 直接夹攻"},"BV1Fpuu6QE3T":{"url":"https://www.bilibili.com/video/BV1Fpuu6QE3T","title":"腾讯17级第一局 跑向宽处"},"BV1aWuG6mERF":{"url":"https://www.bilibili.com/video/BV1aWuG6mERF","title":"【野狐3段弃子争先】第一百八十七局 先退再扳"},"BV1hSum62E6T":{"url":"https://www.bilibili.com/video/BV1hSum62E6T","title":"腾讯16级第一局 扭羊头"},"BV1hbu26GEuc":{"url":"https://www.bilibili.com/video/BV1hbu26GEuc","title":"【野狐3段弃子争先】第一百八十八局 声东击西"},"BV1JSud6SEpG":{"url":"https://www.bilibili.com/video/BV1JSud6SEpG","title":"【野狐3段弃子争先】第一百八十九局 弃子整形"},"BV14Zuo6AEE6":{"url":"https://www.bilibili.com/video/BV14Zuo6AEE6","title":"腾讯15级第一局  脱  先"},"BV1eTuB6sE5n":{"url":"https://www.bilibili.com/video/BV1eTuB6sE5n","title":"腾讯14级第一局     小 尖"},"BV1vrui6WEmQ":{"url":"https://www.bilibili.com/video/BV1vrui6WEmQ","title":"腾讯13级第一局 棋从断处生"},"BV1HUgn64EUn":{"url":"https://www.bilibili.com/video/BV1HUgn64EUn","title":"腾讯12级第一局 慢慢的围"},"BV1pTgn6sEF2":{"url":"https://www.bilibili.com/video/BV1pTgn6sEF2","title":"腾讯11级第一局 深入计算"},"BV1xabC6GE7j":{"url":"https://www.bilibili.com/video/BV1xabC6GE7j","title":"腾讯10级第一局 假  眼"},"BV1hrbk6jE5N":{"url":"https://www.bilibili.com/video/BV1hrbk6jE5N","title":"【野狐3段弃子争先】第一百九十局 棋形缺陷"},"BV17JbS6yEbK":{"url":"https://www.bilibili.com/video/BV17JbS6yEbK","title":"腾讯9级第一局 拒之门外"},"BV1RebY6FEo8":{"url":"https://www.bilibili.com/video/BV1RebY6FEo8","title":"梦百合杯：申真谞（黑）VS 芈昱廷（白）铺地板不是芈刀的强项"},"BV18obD6MEYk":{"url":"https://www.bilibili.com/video/BV18obD6MEYk","title":"腾讯8级第一局 小飞有断"},"BV1msbr6MEHq":{"url":"https://www.bilibili.com/video/BV1msbr6MEHq","title":"腾讯8级第二局 打入技巧"},"BV1fcbr69EgZ":{"url":"https://www.bilibili.com/video/BV1fcbr69EgZ","title":"腾讯8级第三局 中央围空"},"BV1bvbf6sEF1":{"url":"https://www.bilibili.com/video/BV1bvbf6sEF1","title":"腾讯8级第四局   两边同形走中间"},"BV1EA8P6QETy":{"url":"https://www.bilibili.com/video/BV1EA8P6QETy","title":"腾讯8级第五局   乌龟不出头"},"BV1D9816ZEJ4":{"url":"https://www.bilibili.com/video/BV1D9816ZEJ4","title":"腾讯8级第六局    防止被吃"},"BV1Hk8b6wErU":{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},"BV1EhhP64EmN":{"url":"https://www.bilibili.com/video/BV1EhhP64EmN","title":"【野狐5段登峰造极】第二局 反抗对杀"},"BV1LMhg6iEXu":{"url":"https://www.bilibili.com/video/BV1LMhg6iEXu","title":"【野狐3段弃子争先】第一百九十一局 引诱跳下"},"BV1fG896ZEg7":{"url":"https://www.bilibili.com/video/BV1fG896ZEg7","title":"【野狐3段弃子争先】第一百九十二局 声东击西"},"BV1nWhw6WER9":{"url":"https://www.bilibili.com/video/BV1nWhw6WER9","title":"腾讯8级第七局   二子头必扳"},"BV1cRtF6CECB":{"url":"https://www.bilibili.com/video/BV1cRtF6CECB","title":"腾讯8级第八局      逢点必挡"},"BV1iG4k6EEpu":{"url":"https://www.bilibili.com/video/BV1iG4k6EEpu","title":"【野狐3段弃子争先】第一百九十三局 弃子杀大龙"},"BV1av4D6vEMv":{"url":"https://www.bilibili.com/video/BV1av4D6vEMv","title":"【野狐3段弃子争先】第一百九十四局 直接点眼"},"BV1p6tt6oEvj":{"url":"https://www.bilibili.com/video/BV1p6tt6oEvj","title":"【野狐3段弃子争先】第一百九十五局   逢方必点"},"BV13ftG6bEPQ":{"url":"https://www.bilibili.com/video/BV13ftG6bEPQ","title":"腾讯8级第九局    打入"},"BV15ctJ6HESn":{"url":"https://www.bilibili.com/video/BV15ctJ6HESn","title":"腾讯8级第十局     莫爬一路"},"BV1ehto6xEVg":{"url":"https://www.bilibili.com/video/BV1ehto6xEVg","title":"【野狐3段弃子争先】第一百九十六局 金柜角"},"BV1jYtB6GEMt":{"url":"https://www.bilibili.com/video/BV1jYtB6GEMt","title":"【野狐3段弃子争先】第一百九十七局 藏着一只眼"},"BV1Wwtr6cEdF":{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","title":"试应手"},"BV1FWtm6gEPc":{"url":"https://www.bilibili.com/video/BV1FWtm6gEPc","title":"【野狐3段弃子争先】第一百九十八局 小飞宽枷"},"BV1gdty6DE1b":{"url":"https://www.bilibili.com/video/BV1gdty6DE1b","title":"试应手"},"BV1HCbp6VEas":{"url":"https://www.bilibili.com/video/BV1HCbp6VEas","title":"腾讯8级第十一局 小跳出头"},"BV1rwbp63EHh":{"url":"https://www.bilibili.com/video/BV1rwbp63EHh","title":"腾讯8级第十二局   跳枷吃子"},"BV1QKb56iE14":{"url":"https://www.bilibili.com/video/BV1QKb56iE14","title":"腾讯8级第十三局    封锁想杀"},"BV1q8Yx6WEfv":{"url":"https://www.bilibili.com/video/BV1q8Yx6WEfv","title":"【野狐3段弃子争先】第一百九十九局 无忧劫"},"BV1ggYT6xE52":{"url":"https://www.bilibili.com/video/BV1ggYT6xE52","title":"【野狐3段弃子争先】第二百局   二路夹过"},"BV18SYj6SE3R":{"url":"https://www.bilibili.com/video/BV18SYj6SE3R","title":"腾讯8级第十四局   断开吃棋"},"BV1XCYD6DEHP":{"url":"https://www.bilibili.com/video/BV1XCYD6DEHP","title":"【野狐3段弃子争先】第二百零一局   缠绕进攻"},"BV12PYd6XEL7":{"url":"https://www.bilibili.com/video/BV12PYd6XEL7","title":"腾讯8级第十五局    真实断点"},"BV1ikYa6zEZx":{"url":"https://www.bilibili.com/video/BV1ikYa6zEZx","title":"AI定式到底要不要下"},"BV1DHYi6zEzj":{"url":"https://www.bilibili.com/video/BV1DHYi6zEzj","title":"腾讯8级第十六局   凌空罩"},"BV1x5Yq6PEsQ":{"url":"https://www.bilibili.com/video/BV1x5Yq6PEsQ","title":"围棋占角方式"},"BV1zqYC6kEqx":{"url":"https://www.bilibili.com/video/BV1zqYC6kEqx","title":"腾讯6级第一局 第三块棋"},"BV1PuYy6DEbt":{"url":"https://www.bilibili.com/video/BV1PuYy6DEbt","title":"孩子下棋为什么会输输赢赢发挥不稳定"},"BV17pej6wEVE":{"url":"https://www.bilibili.com/video/BV17pej6wEVE","title":"腾讯6级第二局   靠单"},"BV1BKeJ6zEAx":{"url":"https://www.bilibili.com/video/BV1BKeJ6zEAx","title":"围棋进步速度怎么判断"},"BV1Gsec6yEwa":{"url":"https://www.bilibili.com/video/BV1Gsec6yEwa","title":"【野狐3段弃子争先】第二百零二局   拼搏一下"},"BV1eGeJ6vEQ4":{"url":"https://www.bilibili.com/video/BV1eGeJ6vEQ4","title":"学围棋时合理规划当前的学习重点"},"BV1WEe36bE1K":{"url":"https://www.bilibili.com/video/BV1WEe36bE1K","title":"【野狐3段弃子争先】第二百零三局   激烈战斗"},"BV1YeeE6aEme":{"url":"https://www.bilibili.com/video/BV1YeeE6aEme","title":"线下段位怎么申请野狐段位"},"BV1vfey6gELg":{"url":"https://www.bilibili.com/video/BV1vfey6gELg","title":"腾讯6级第三局    直接封锁"},"BV12qe26AExd":{"url":"https://www.bilibili.com/video/BV12qe26AExd","title":"腾讯6级第四局     双  活"},"BV189ei6rEtp":{"url":"https://www.bilibili.com/video/BV189ei6rEtp","title":"黑先做活到底怎么才能活"},"BV1ADez63ECG":{"url":"https://www.bilibili.com/video/BV1ADez63ECG","title":"【野狐3段弃子争先】第二百零四局    打劫转换"},"BV1Mghi6cEDo":{"url":"https://www.bilibili.com/video/BV1Mghi6cEDo","title":"需要注意的一路倒虎"},"BV1Q2hB6VEzj":{"url":"https://www.bilibili.com/video/BV1Q2hB6VEzj","title":"【野狐3段弃子争先】第二百零五局 逼迫吃子"},"BV1AVhC6GEMZ":{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},"BV1Pkhj6qE4j":{"url":"https://www.bilibili.com/video/BV1Pkhj6qE4j","title":"腾讯6级第五局    吃子计算"},"BV13dhk69E6j":{"url":"https://www.bilibili.com/video/BV13dhk69E6j","title":"围棋十大定式：双枪定式"},"BV1qUhW61E9n":{"url":"https://www.bilibili.com/video/BV1qUhW61E9n","title":"腾讯6级第六局   金鸡独立"},"BV1f5aw6pEC2":{"url":"https://www.bilibili.com/video/BV1f5aw6pEC2","title":"围棋十大定式：星位尖顶定式"},"BV14naA6ME4Z":{"url":"https://www.bilibili.com/video/BV14naA6ME4Z","title":"腾讯6级第七局    赶快逃跑"},"BV1J6aN6AEVN":{"url":"https://www.bilibili.com/video/BV1J6aN6AEVN","title":"腾讯6级第八局    中圈套"},"BV1o4hR6wEhF":{"url":"https://www.bilibili.com/video/BV1o4hR6wEhF","title":"腾讯6级第九局   阻止逃跑"},"BV18Pah6XEmr":{"url":"https://www.bilibili.com/video/BV18Pah6XEmr","title":"腾讯6级第十局   对杀收气"},"BV1qCh96hEYe":{"url":"https://www.bilibili.com/video/BV1qCh96hEYe","title":"围棋十大定式：星位小飞挂角夹攻定式"},"BV1JeaG6nE8R":{"url":"https://www.bilibili.com/video/BV1JeaG6nE8R","title":"腾讯5级第一局    整体进攻"},"BV1YBho6aEgk":{"url":"https://www.bilibili.com/video/BV1YBho6aEgk","title":"围棋十大定式：小目小飞挂角尖顶定式"},"BV1qhaJ6vEEt":{"url":"https://www.bilibili.com/video/BV1qhaJ6vEEt","title":"腾讯5级第二局   小飞来封锁"},"BV1LHao6TE2r":{"url":"https://www.bilibili.com/video/BV1LHao6TE2r","title":"腾讯5级第三局   再次杀大龙"},"BV1kya369Ef3":{"url":"https://www.bilibili.com/video/BV1kya369Ef3","title":"围棋十大定式：小目小飞挂角一间低夹定式"},"BV1DBaB6kEqN":{"url":"https://www.bilibili.com/video/BV1DBaB6kEqN","title":"腾讯5级第四局    先封锁"},"BV1vHap6uEGR":{"url":"https://www.bilibili.com/video/BV1vHap6uEGR","title":"围棋十大定式：小目托退定式"},"BV1X9aU6GEUt":{"url":"https://www.bilibili.com/video/BV1X9aU6GEUt","title":"腾讯5级第五局     打  劫"},"BV1XBa66nETT":{"url":"https://www.bilibili.com/video/BV1XBa66nETT","title":"围棋十大定式：小目高挂一间低夹定式"},"BV1MQak6nEBd":{"url":"https://www.bilibili.com/video/BV1MQak6nEBd","title":"围棋十大定式：小目高挂小飞定式"},"BV1vTaU6yE4u":{"url":"https://www.bilibili.com/video/BV1vTaU6yE4u","title":"围棋常见棋型：拆二"},"BV1xCHL6yEqu":{"url":"https://www.bilibili.com/video/BV1xCHL6yEqu","title":"围棋常见棋型：二子头必扳"},"BV1Djpw6UEWH":{"url":"https://www.bilibili.com/video/BV1Djpw6UEWH","title":"2026年国庆围棋思想家杯比赛，同学们从容对弈，突破自我"},"BV1LhHk6BEQd":{"url":"https://www.bilibili.com/video/BV1LhHk6BEQd","title":"围棋输半目是什么感觉？见证小棋手的心态成长"},"BV1XPp86hEg9":{"url":"https://www.bilibili.com/video/BV1XPp86hEg9","title":"围棋业余4段的对阵，小高手的大思维"},"BV1zRpg6RExk":{"url":"https://www.bilibili.com/video/BV1zRpg6RExk","title":"围棋十大定式：秀策小尖"},"BV15Epb6AEEt":{"url":"https://www.bilibili.com/video/BV15Epb6AEEt","title":"围棋常见棋型：星位小飞守角"},"BV1N1pY6cEpR":{"url":"https://www.bilibili.com/video/BV1N1pY6cEpR","title":"围棋常见棋型：无忧角"},"BV1k5pv6FE4d":{"url":"https://www.bilibili.com/video/BV1k5pv6FE4d","title":"围棋3段必会知识点：拐棍带弯（上）"},"BV1GNpX6FEqo":{"url":"https://www.bilibili.com/video/BV1GNpX6FEqo","title":"腾讯5级第六局   杀棋贴边"},"BV13KpE6hEWP":{"url":"https://www.bilibili.com/video/BV13KpE6hEWP","title":"围棋3段必会知识点：拐棍带弯（中）"},"BV1esp96NEc2":{"url":"https://www.bilibili.com/video/BV1esp96NEc2","title":"腾讯5级第七局    忘了断点"},"BV1JNWc6wEBx":{"url":"https://www.bilibili.com/video/BV1JNWc6wEBx","title":"围棋3段必会知识点：拐棍带弯（下）"},"BV1MNpU6CEB3":{"url":"https://www.bilibili.com/video/BV1MNpU6CEB3","title":"腾讯5级第八局   不能挖"},"BV172pm6dEq5":{"url":"https://www.bilibili.com/video/BV172pm6dEq5","title":"围棋让两子对局是怎么算胜负？"},"BV1u4Jk6WEDw":{"url":"https://www.bilibili.com/video/BV1u4Jk6WEDw","title":"腾讯5级第九局   实战死活题"},"BV1ccJQ6AEGj":{"url":"https://www.bilibili.com/video/BV1ccJQ6AEGj","title":"腾讯5级第十局   接不归"},"BV1biJv6PEJu":{"url":"https://www.bilibili.com/video/BV1biJv6PEJu","title":"围棋小知识：1级冲1段的思路转变"},"BV1NHJe6RE5A":{"url":"https://www.bilibili.com/video/BV1NHJe6RE5A","title":"腾讯5级第十一局   没吃掉"},"BV176Ji6nEzr":{"url":"https://www.bilibili.com/video/BV176Ji6nEzr","title":"成长路上家长不要给太多自主权"},"BV18Bn36BEdz":{"url":"https://www.bilibili.com/video/BV18Bn36BEdz","title":"围棋和学业如何选择？"},"BV1CTnn6DEv2":{"url":"https://www.bilibili.com/video/BV1CTnn6DEv2","title":"国情不同，围棋的发展不同（横屏版）"},"BV1z2nA6cEBM":{"url":"https://www.bilibili.com/video/BV1z2nA6cEBM","title":"腾讯5级第十二局    挖  断"},"BV1yAJd67Ecx":{"url":"https://www.bilibili.com/video/BV1yAJd67Ecx","title":"围棋和学业要不要二选一？"},"BV1Ubnq66EjT":{"url":"https://www.bilibili.com/video/BV1Ubnq66EjT","title":"腾讯5级第十三局  顺势围空"},"BV15Sny6gEhq":{"url":"https://www.bilibili.com/video/BV15Sny6gEhq","title":"腾讯5级第十四局  大飞守角点三三"},"BV1AFnU6cE7w":{"url":"https://www.bilibili.com/video/BV1AFnU6cE7w","title":"围棋1-2段班课程，杀大龙后要补断"},"BV1B4nm6QESu":{"url":"https://www.bilibili.com/video/BV1B4nm6QESu","title":"腾讯5级第十五局   打在宽处"},"BV1ePnh6YEDv":{"url":"https://www.bilibili.com/video/BV1ePnh6YEDv","title":"围棋各国师徒氛围大不同！"},"BV1uLHA6jEwV":{"url":"https://www.bilibili.com/video/BV1uLHA6jEwV","title":"腾讯5级第十六局   顺势围空"},"BV1oJHP6hEQN":{"url":"https://www.bilibili.com/video/BV1oJHP6hEQN","title":"腾讯5级第十七局   逃跑做眼"},"BV17dHV6ZE4z":{"url":"https://www.bilibili.com/video/BV17dHV6ZE4z","title":"腾讯5级第十八局   上窜下跳"},"BV1FCnZ6QEiE":{"url":"https://www.bilibili.com/video/BV1FCnZ6QEiE","title":"围棋4段比赛复盘，布局棋从宽处行。"},"BV1TFxM6iEYH":{"url":"https://www.bilibili.com/video/BV1TFxM6iEYH","title":"腾讯5级第十九局   进攻围空"},"BV1yExj6sEUZ":{"url":"https://www.bilibili.com/video/BV1yExj6sEUZ","title":"围棋4段比赛复盘，遇到刺不接。"},"BV1Z9xL6rELF":{"url":"https://www.bilibili.com/video/BV1Z9xL6rELF","title":"腾讯5级第二十局    大局方向"},"BV1MjxE6vEyP":{"url":"https://www.bilibili.com/video/BV1MjxE6vEyP","title":"围棋4段比赛复盘，注意补断点。"},"BV1Vhsf6WE3C":{"url":"https://www.bilibili.com/video/BV1Vhsf6WE3C","title":"【野狐1段力大如牛】第三百二十八局  镇头进攻"},"BV1YnxP6vEjW":{"url":"https://www.bilibili.com/video/BV1YnxP6vEjW","title":"围棋4段比赛复盘，一招补干净。"},"BV1uFxY6kECR":{"url":"https://www.bilibili.com/video/BV1uFxY6kECR","title":"【野狐1段力大如牛】第三百二十九局 小飞宽枷"},"BV1dKxC6EEKc":{"url":"https://www.bilibili.com/video/BV1dKxC6EEKc","title":"围棋4段比赛复盘，不要强杀。"},"BV1PYx16BEqM":{"url":"https://www.bilibili.com/video/BV1PYx16BEqM","title":"【野狐1段力大如牛】第三百三十局 做活要点"},"BV18px16LEbQ":{"url":"https://www.bilibili.com/video/BV18px16LEbQ","title":"围棋4段比赛复盘，星位小飞守角的侵分。"},"BV13yxx6bEjE":{"url":"https://www.bilibili.com/video/BV13yxx6bEjE","title":"【野狐1段力大如牛】第三百三十一局 直接封锁"},"BV1ZL4c6NEKb":{"url":"https://www.bilibili.com/video/BV1ZL4c6NEKb","title":"围棋4段比赛复盘，声东击西的计算。"},"BV13b4c64Eu8":{"url":"https://www.bilibili.com/video/BV13b4c64Eu8","title":"【围棋直播课】1-2段班，被压先长出。"},"BV1uU4F69EDH":{"url":"https://www.bilibili.com/video/BV1uU4F69EDH","title":"【野狐1段力大如牛】第三百三十二局 中腹开花"},"BV1C84P6pENC":{"url":"https://www.bilibili.com/video/BV1C84P6pENC","title":"围棋业余3段指导棋（横屏版）"},"BV1Rv4u6WEa5":{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},"BV1cp4u6YEyV":{"url":"https://www.bilibili.com/video/BV1cp4u6YEyV","title":"【野狐1段力大如牛】第三百三十三局 中央太大"},"BV1Bg4g68EbZ":{"url":"https://www.bilibili.com/video/BV1Bg4g68EbZ","title":"成年棋友和小朋友学围棋的区别"},"BV1X2xD6PEaX":{"url":"https://www.bilibili.com/video/BV1X2xD6PEaX","title":"【围棋直播课】3-5段班，进攻顺势围空"},"BV1ACxS67Edv":{"url":"https://www.bilibili.com/video/BV1ACxS67Edv","title":"【野狐1段力大如牛】第三百三十四局 不怕挖断"},"BV1d74G6YEtP":{"url":"https://www.bilibili.com/video/BV1d74G6YEtP","title":"围棋做题训练，关键在于提升子效"},"BV1SLxX6AEWQ":{"url":"https://www.bilibili.com/video/BV1SLxX6AEWQ","title":"【围棋直播课】3-5段班，做活要点"},"BV1mW4b6YEav":{"url":"https://www.bilibili.com/video/BV1mW4b6YEav","title":"【野狐1段力大如牛】第三百三十五局 收拾心情"},"BV1xWxX6ZEu6":{"url":"https://www.bilibili.com/video/BV1xWxX6ZEu6","title":"学围棋的关键是补齐短板。"},"BV1jcxX6CEH7":{"url":"https://www.bilibili.com/video/BV1jcxX6CEH7","title":"【围棋直播课】5级-1级班，攻防兼备。"},"BV1934b6rE6T":{"url":"https://www.bilibili.com/video/BV1934b6rE6T","title":"【野狐1段力大如牛】第三百三十六局 打入反杀"},"BV1QbxQ6vEhD":{"url":"https://www.bilibili.com/video/BV1QbxQ6vEhD","title":"【围棋直播课】5级-1级班，死活题。"},"BV1pQ4q67EJX":{"url":"https://www.bilibili.com/video/BV1pQ4q67EJX","title":"腾讯5级第二十一局 大猪嘴"},"BV1mU4E6iEM5":{"url":"https://www.bilibili.com/video/BV1mU4E6iEM5","title":"腾讯5级第二十二局 不为吃子"},"BV1PTWE69EpY":{"url":"https://www.bilibili.com/video/BV1PTWE69EpY","title":"【围棋直播课】1-2段班，弃子整形"},"BV1sd4n6zEUJ":{"url":"https://www.bilibili.com/video/BV1sd4n6zEUJ","title":"腾讯5级第二十三局 被迫打入"},"BV1JqW765EMv":{"url":"https://www.bilibili.com/video/BV1JqW765EMv","title":"【围棋直播课】1-2段班，舍小就大"},"BV1KDW363Eyf":{"url":"https://www.bilibili.com/video/BV1KDW363Eyf","title":"【野狐1段力大如牛】第三百三十七局 封锁杀棋"},"BV16vW761E4c":{"url":"https://www.bilibili.com/video/BV16vW761E4c","title":"【围棋直播课】3-5段班，大局方向（横屏版）"},"BV1YBW36JEnx":{"url":"https://www.bilibili.com/video/BV1YBW36JEnx","title":"【野狐1段力大如牛】第三百三十八局 中央挖断"},"BV1nSWx6MEvh":{"url":"https://www.bilibili.com/video/BV1nSWx6MEvh","title":"【围棋直播课】3-5段班，滚打包收"},"BV1ASWD6LEnC":{"url":"https://www.bilibili.com/video/BV1ASWD6LEnC","title":"【野狐1段力大如牛】第三百三十九局 紧气三子头"},"BV1eJWx6ZE8G":{"url":"https://www.bilibili.com/video/BV1eJWx6ZE8G","title":"【围棋直播课】5级-1级班，横跳做眼"},"BV1ogWd6jED6":{"url":"https://www.bilibili.com/video/BV1ogWd6jED6","title":"【野狐1段力大如牛】第三百四十局 黑棋危险"},"BV1s2W86dEh7":{"url":"https://www.bilibili.com/video/BV1s2W86dEh7","title":"【围棋直播课】5级-1级班，有眼杀无眼"},"BV1adWk6MEJe":{"url":"https://www.bilibili.com/video/BV1adWk6MEJe","title":"【野狐1段力大如牛】第三百四十一局 直接点杀"},"BV1P8s56jE69":{"url":"https://www.bilibili.com/video/BV1P8s56jE69","title":"【野狐3段弃子争先】第二百零六局 宽处进攻"},"BV1UjsG6jE8o":{"url":"https://www.bilibili.com/video/BV1UjsG6jE8o","title":"一个月从腾讯2段升到3段该如何正确学习"},"BV1cNsn6oEa7":{"url":"https://www.bilibili.com/video/BV1cNsn6oEa7","title":"【围棋直播课】1-2段，出头手段"},"BV1MTsK6FEAS":{"url":"https://www.bilibili.com/video/BV1MTsK6FEAS","title":"【野狐3段弃子争先】第二百零七局 破三连星"},"BV1FTsn6xEQk":{"url":"https://www.bilibili.com/video/BV1FTsn6xEQk","title":"【围棋直播课】1-2段，二间高跳冲击手段"},"BV1utsr6aEHT":{"url":"https://www.bilibili.com/video/BV1utsr6aEHT","title":"腾讯5级第二十四局 见合手筋"},"BV1E8sJ6DE1s":{"url":"https://www.bilibili.com/video/BV1E8sJ6DE1s","title":"【围棋直播课】3-5段，破三连星"},"BV1cysr6DEb7":{"url":"https://www.bilibili.com/video/BV1cysr6DEb7","title":"腾讯5级第二十五局 破三连星"},"BV1Sgsg6kE4B":{"url":"https://www.bilibili.com/video/BV1Sgsg6kE4B","title":"【围棋直播课】3-5段，入腹争正面"},"BV1FWsb62EMX":{"url":"https://www.bilibili.com/video/BV1FWsb62EMX","title":"【野狐3段弃子争先】第二百零八局 脱离主战场"},"BV1Ugsg6kEyg":{"url":"https://www.bilibili.com/video/BV1Ugsg6kEyg","title":"【围棋直播课】5级-1级，小飞做活"},"BV1LQst6BET5":{"url":"https://www.bilibili.com/video/BV1LQst6BET5","title":"【野狐3段弃子争先】第二百零九局 关键抉择"},"BV1JHsS6BEhY":{"url":"https://www.bilibili.com/video/BV1JHsS6BEhY","title":"围棋大局观再好，不做题也不行。"},"BV1Axsg6YEuw":{"url":"https://www.bilibili.com/video/BV1Axsg6YEuw","title":"【围棋直播课】5级-1级，预判做眼"},"BV1CDyDzjE6q":{"url":"https://www.bilibili.com/video/BV1CDyDzjE6q","title":"【围棋直播课】1-2段，尖可顾两方"},"BV1mFyDznEYo":{"url":"https://www.bilibili.com/video/BV1mFyDznEYo","title":"【围棋直播课】1-2段，棋从断处生"},"BV1rsyoztEzw":{"url":"https://www.bilibili.com/video/BV1rsyoztEzw","title":"腾讯5级第二十六局 定式没下完"},"BV1yuyDz5ETC":{"url":"https://www.bilibili.com/video/BV1yuyDz5ETC","title":"【围棋直播课】3-5段，声东击西"},"BV1yP1FzzEmR":{"url":"https://www.bilibili.com/video/BV1yP1FzzEmR","title":"腾讯5级第二十七局 罩住进攻"},"BV1GQySzoEPQ":{"url":"https://www.bilibili.com/video/BV1GQySzoEPQ","title":"【围棋直播课】3-5段，小尖进攻"},"BV1qV1EzLEMB":{"url":"https://www.bilibili.com/video/BV1qV1EzLEMB","title":"【野狐3段弃子争先】第二百一十局 镇头进攻"},"BV1Dgyfz1Eu3":{"url":"https://www.bilibili.com/video/BV1Dgyfz1Eu3","title":"【围棋直播课】5级-1级，杀棋贴边角"},"BV1AG1sz3E95":{"url":"https://www.bilibili.com/video/BV1AG1sz3E95","title":"【野狐3段弃子争先】第二百一十一局 大吃中央"},"BV12EyfzgEsQ":{"url":"https://www.bilibili.com/video/BV12EyfzgEsQ","title":"【围棋直播课】5级-1级，勇敢向前冲"},"BV1v91Nz6EzP":{"url":"https://www.bilibili.com/video/BV1v91Nz6EzP","title":"腾讯5级第二十八局 没杀掉"},"BV18H15zWELF":{"url":"https://www.bilibili.com/video/BV18H15zWELF","title":"腾讯5级第二十九局 拆三打入"},"BV1eF1QzPEGS":{"url":"https://www.bilibili.com/video/BV1eF1QzPEGS","title":"【野狐3段弃子争先】第二百一十二局 挖断围大空"},"BV1fD18zUEh9":{"url":"https://www.bilibili.com/video/BV1fD18zUEh9","title":"【围棋直播课】1-2段，刺断点"},"BV1jp1ezsEs6":{"url":"https://www.bilibili.com/video/BV1jp1ezsEs6","title":"【野狐3段弃子争先】第二百一十三局 开局天元"},"BV1e11YzSExu":{"url":"https://www.bilibili.com/video/BV1e11YzSExu","title":"【围棋直播课】1-2段，见合"},"BV1AxkvzhEqD":{"url":"https://www.bilibili.com/video/BV1AxkvzhEqD","title":"【野狐3段弃子争先】第二百一十四局 打入选点"},"BV1zi1YzdEJE":{"url":"https://www.bilibili.com/video/BV1zi1YzdEJE","title":"【围棋直播课】3-5段，尖顶还是盖住"},"BV1snkyzdEFt":{"url":"https://www.bilibili.com/video/BV1snkyzdEFt","title":"腾讯5级第三十局 脱先占大场"},"BV1YU1YzmEWG":{"url":"https://www.bilibili.com/video/BV1YU1YzmEWG","title":"【围棋直播课】3-5段，七子沿边"},"BV1dAkxzsERL":{"url":"https://www.bilibili.com/video/BV1dAkxzsERL","title":"腾讯5级第三十一局 打入方式"},"BV1kU1azfEM3":{"url":"https://www.bilibili.com/video/BV1kU1azfEM3","title":"【围棋直播课】5级-1级，二路托过"},"BV1jdkazVExa":{"url":"https://www.bilibili.com/video/BV1jdkazVExa","title":"腾讯5级第三十二局     宽 攻"},"BV1oF1YznEHB":{"url":"https://www.bilibili.com/video/BV1oF1YznEHB","title":"【围棋直播课】5级-1级，声东击西"},"BV1rAkazUEvY":{"url":"https://www.bilibili.com/video/BV1rAkazUEvY","title":"腾讯5级第三十三局 小飞头畅"},"BV1eQkDzZEZr":{"url":"https://www.bilibili.com/video/BV1eQkDzZEZr","title":"【围棋直播课】1-2段，回马枪"},"BV1FPkXzzEJ9":{"url":"https://www.bilibili.com/video/BV1FPkXzzEJ9","title":"【野狐3段弃子争先】第二百一十五局 镇头进攻"},"BV1GLkDzWEtJ":{"url":"https://www.bilibili.com/video/BV1GLkDzWEtJ","title":"【围棋直播课】1-2段，浅消中腹"},"BV1ZLkoz2Eyr":{"url":"https://www.bilibili.com/video/BV1ZLkoz2Eyr","title":"【野狐3段弃子争先】第二百一十六局 稳守自身"},"BV12ukQzjELU":{"url":"https://www.bilibili.com/video/BV12ukQzjELU","title":"【围棋直播课】3-5段，保护棋形"},"BV1HCCBzzE7f":{"url":"https://www.bilibili.com/video/BV1HCCBzzE7f","title":"【野狐3段弃子争先】第二百一十七局 三块不活"},"BV1kgkfzfEWr":{"url":"https://www.bilibili.com/video/BV1kgkfzfEWr","title":"【围棋直播课】5级-1级，脱先占大场"},"BV1pAC7zjELa":{"url":"https://www.bilibili.com/video/BV1pAC7zjELa","title":"【野狐3段弃子争先】第二百一十八局 先手活"},"BV1bRCEz8Ei1":{"url":"https://www.bilibili.com/video/BV1bRCEz8Ei1","title":"吴清源杯决赛，小鱼儿超强大局观引领全局"},"BV1xSCWzuEzy":{"url":"https://www.bilibili.com/video/BV1xSCWzuEzy","title":"腾讯4级第一局  挖断"},"BV1wAC4zMEL8":{"url":"https://www.bilibili.com/video/BV1wAC4zMEL8","title":"【围棋直播课】5级-1级，准备工作"},"BV1N9Cxz5EQf":{"url":"https://www.bilibili.com/video/BV1N9Cxz5EQf","title":"腾讯4级第二局 找到断点"},"BV11UCyz8Ego":{"url":"https://www.bilibili.com/video/BV11UCyz8Ego","title":"腾讯4级第三局 杀棋要点"},"BV1mjCXzWEyW":{"url":"https://www.bilibili.com/video/BV1mjCXzWEyW","title":"【围棋直播课】1-2段，小飞定型"},"BV1qZCQzvEcm":{"url":"https://www.bilibili.com/video/BV1qZCQzvEcm","title":"腾讯4级第四局   两活勿断"},"BV1UJCRzFEh6":{"url":"https://www.bilibili.com/video/BV1UJCRzFEh6","title":"【围棋直播课】1-2段，小飞封锁"},"BV1qGUNzJEy2":{"url":"https://www.bilibili.com/video/BV1qGUNzJEy2","title":"【野狐3段弃子争先】第二百一十九局 两边兼顾"},"BV1JdC9z2EwP":{"url":"https://www.bilibili.com/video/BV1JdC9z2EwP","title":"【围棋直播课】3-5段，进攻不后退"},"BV1GGmmz4ECk":{"url":"https://www.bilibili.com/video/BV1GGmmz4ECk","title":"【野狐3段弃子争先】第二百二十局 不均衡"},"BV1ZfC9zCEtw":{"url":"https://www.bilibili.com/video/BV1ZfC9zCEtw","title":"【围棋直播课】3-5段，弃子争先"},"BV1qZmdzoEbj":{"url":"https://www.bilibili.com/video/BV1qZmdzoEbj","title":"腾讯4级第五局   没杀掉"},"BV19TCRzME61":{"url":"https://www.bilibili.com/video/BV19TCRzME61","title":"【围棋直播课】5级-1级，挨个断"},"BV1fymSzGEJY":{"url":"https://www.bilibili.com/video/BV1fymSzGEJY","title":"【围棋直播课】5级-1级，补断"},"BV1r4U7ztEQz":{"url":"https://www.bilibili.com/video/BV1r4U7ztEQz","title":"腾讯4级第六局  大吃围空"},"BV1x3UszQE6h":{"url":"https://www.bilibili.com/video/BV1x3UszQE6h","title":"腾讯4级第七局  定式无理手"},"BV12YUxzxEmS":{"url":"https://www.bilibili.com/video/BV12YUxzxEmS","title":"【围棋直播课】1-2段班，棋从宽处行"},"BV1mhSFzREyQ":{"url":"https://www.bilibili.com/video/BV1mhSFzREyQ","title":"腾讯4级第八局  远远包围"},"BV1mhUxzoE6b":{"url":"https://www.bilibili.com/video/BV1mhUxzoE6b","title":"【围棋直播课】1-2段班，优先挂角"},"BV1mzUrzqEum":{"url":"https://www.bilibili.com/video/BV1mzUrzqEum","title":"腾讯4级第九局  枷吃两子"},"BV1LiUfzYEHD":{"url":"https://www.bilibili.com/video/BV1LiUfzYEHD","title":"【围棋直播课】3-5段班，拆二"},"BV1RcUQzVEZS":{"url":"https://www.bilibili.com/video/BV1RcUQzVEZS","title":"【野狐3段弃子争先】第二百二十一局 饿虎扑食"},"BV1vvUfzPE2h":{"url":"https://www.bilibili.com/video/BV1vvUfzPE2h","title":"【围棋直播课】3-5段班，棋子效率"},"BV1VzUfzhECY":{"url":"https://www.bilibili.com/video/BV1VzUfzhECY","title":"【围棋直播课】5级-1级，挂角守角"},"BV1DHSuzXErP":{"url":"https://www.bilibili.com/video/BV1DHSuzXErP","title":"腾讯4级第十局   不拆二"},"BV1VzUfzhEyM":{"url":"https://www.bilibili.com/video/BV1VzUfzhEyM","title":"【围棋直播课】5级-1级，四角定式"},"BV1ZHS7zREUN":{"url":"https://www.bilibili.com/video/BV1ZHS7zREUN","title":"腾讯4级第十一局 可以断"},"BV1MY2LzfEQm":{"url":"https://www.bilibili.com/video/BV1MY2LzfEQm","title":"腾讯4级第十二局  双 刺"},"BV1CV1fzqEWG":{"url":"https://www.bilibili.com/video/BV1CV1fzqEWG","title":"【围棋直播课】1-2段，紧住气"},"BV1Ck2LzQEki":{"url":"https://www.bilibili.com/video/BV1Ck2LzQEki","title":"腾讯4级第十三局   精华已竭多堪弃"},"BV1Nb1ZzBErz":{"url":"https://www.bilibili.com/video/BV1Nb1ZzBErz","title":"【围棋直播课】1-2段，马不停蹄去挂角"},"BV15T2TzyETX":{"url":"https://www.bilibili.com/video/BV15T2TzyETX","title":"腾讯4级第十四局 三三尖冲"},"BV1zr1Zz8ENR":{"url":"https://www.bilibili.com/video/BV1zr1Zz8ENR","title":"【围棋直播课】3-5段，宽处进攻"},"BV19V2CzLEaQ":{"url":"https://www.bilibili.com/video/BV19V2CzLEaQ","title":"腾讯4级第十五局 打入盖住"},"BV1MT2cznEnx":{"url":"https://www.bilibili.com/video/BV1MT2cznEnx","title":"【围棋直播课】3-5段，扭断弃子"},"BV1yr2sz5Ecp":{"url":"https://www.bilibili.com/video/BV1yr2sz5Ecp","title":"【野狐3段弃子争先】第二百二十二局 拆的太大"}};
+window.GO_QUIZ_CLASSIC_OPTION_SOURCES = {"1":[{"url":"https://www.bilibili.com/video/BV1xSCWzuEzy","bvid":"BV1xSCWzuEzy","title":"腾讯4级第一局  挖断"},null,{"url":"https://www.bilibili.com/video/BV1hEoCBEEeM","bvid":"BV1hEoCBEEeM","title":"【马到成功】野狐8级第九局 猴子脸做眼"},null],"5":[null,{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1juMi6HESt","bvid":"BV1juMi6HESt","title":"【野狐3段弃子争先】第一百五十七局 惩罚不拆三"},null],"6":[null,null,{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","bvid":"BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},{"url":"https://www.bilibili.com/video/BV19y7H6YE5a","bvid":"BV19y7H6YE5a","title":"【野狐3段弃子争先】第一百四十五局 有眼杀无眼"}],"10":[null,null,{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},null],"13":[null,null,null,{"url":"https://www.bilibili.com/video/BV1xzzKBtEm9","bvid":"BV1xzzKBtEm9","title":"棋从宽处行"}],"16":[{"url":"https://www.bilibili.com/video/BV1fG896ZEg7","bvid":"BV1fG896ZEg7","title":"【野狐3段弃子争先】第一百九十二局 声东击西"},null,null,{"url":"https://www.bilibili.com/video/BV14mABz1EVu","bvid":"BV14mABz1EVu","title":"【马到成功】野狐10级第十四局 脱先占大场"}],"25":[{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},null,{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"}],"26":[null,{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},null,null],"39":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV13b4c64Eu8","bvid":"BV13b4c64Eu8","title":"【围棋直播课】1-2段班，被压先长出。"},null,null],"40":[{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},{"url":"https://www.bilibili.com/video/BV1nWhw6WER9","bvid":"BV1nWhw6WER9","title":"腾讯8级第七局   二子头必扳"},null,{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"}],"41":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},null,{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},null],"42":[{"url":"https://www.bilibili.com/video/BV1aqF6zJEgY","bvid":"BV1aqF6zJEgY","title":"【金蛇狂舞】野狐5级第五十五局 对手10连胜"},{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},null,{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"}],"43":[{"url":"https://www.bilibili.com/video/BV1pHZuBGEtk","bvid":"BV1pHZuBGEtk","title":"【野狐2段缠绕进攻】第二百二十四局 破空太晚"},null,{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},null],"44":[{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},{"url":"https://www.bilibili.com/video/BV1zRpg6RExk","bvid":"BV1zRpg6RExk","title":"围棋十大定式：秀策小尖"},null,{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","bvid":"BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"}],"45":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},null,null,null],"46":[{"url":"https://www.bilibili.com/video/BV1uFxY6kECR","bvid":"BV1uFxY6kECR","title":"【野狐1段力大如牛】第三百二十九局 小飞宽枷"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1nc3R6nEPT","bvid":"BV1nc3R6nEPT","title":"【野狐3段弃子争先】第一百八十一局 顺势围空"},{"url":"https://www.bilibili.com/video/BV1fG896ZEg7","bvid":"BV1fG896ZEg7","title":"【野狐3段弃子争先】第一百九十二局 声东击西"}],"48":[null,null,{"url":"https://www.bilibili.com/video/BV11TAfzYEHv","bvid":"BV11TAfzYEHv","title":"正月十五元宵节，山西的传统闹元宵"},null],"52":[null,{"url":"https://www.bilibili.com/video/BV1ASWD6LEnC","bvid":"BV1ASWD6LEnC","title":"【野狐1段力大如牛】第三百三十九局 紧气三子头"},{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV1aqF6zJEgY","bvid":"BV1aqF6zJEgY","title":"【金蛇狂舞】野狐5级第五十五局 对手10连胜"}],"53":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},null,{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1N1pY6cEpR","bvid":"BV1N1pY6cEpR","title":"围棋常见棋型：无忧角"}],"55":[{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"},null,null],"59":[{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","bvid":"BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"},{"url":"https://www.bilibili.com/video/BV1hA3c6JELi","bvid":"BV1hA3c6JELi","title":"柯洁紧抓两条大龙不放，终成屠龙少年！"},{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","bvid":"BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},{"url":"https://www.bilibili.com/video/BV1KQGt6xE3h","bvid":"BV1KQGt6xE3h","title":"【马到成功】野狐7级第一局 吃个尾巴"}],"61":[{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"}],"62":[{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"}],"63":[{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"}],"64":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1YeeE6aEme","bvid":"BV1YeeE6aEme","title":"线下段位怎么申请野狐段位"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"}],"65":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1Fpuu6QE3T","bvid":"BV1Fpuu6QE3T","title":"腾讯17级第一局 跑向宽处"},{"url":"https://www.bilibili.com/video/BV1eoZMBbE3x","bvid":"BV1eoZMBbE3x","title":"【马到成功】野狐10级第一局 破眼手段"}],"66":[{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"},{"url":"https://www.bilibili.com/video/BV1w3GZ6NEoS","bvid":"BV1w3GZ6NEoS","title":"春兰杯：柯洁缠绕进攻拿下日本棋手"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"}],"67":[{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"},{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1Fpuu6QE3T","bvid":"BV1Fpuu6QE3T","title":"腾讯17级第一局 跑向宽处"}],"77":[null,null,{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},null],"78":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},{"url":"https://www.bilibili.com/video/BV1AVhC6GEMZ","bvid":"BV1AVhC6GEMZ","title":"围棋十大定式：星位点三三"}],"80":[{"url":"https://www.bilibili.com/video/BV1tR5y65EAq","bvid":"BV1tR5y65EAq","title":"【马到成功】野狐8级第二十四局 收拾心情再出发"},{"url":"https://www.bilibili.com/video/BV1uuMt6JE5w","bvid":"BV1uuMt6JE5w","title":"【野狐3段弃子争先】第一百五十五局 五五占角"},{"url":"https://www.bilibili.com/video/BV1Rv4u6WEa5","bvid":"BV1Rv4u6WEa5","title":"【围棋直播课】1-2段班，弃子转身，舍小就大。"},null],"81":[{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},{"url":"https://www.bilibili.com/video/BV1zRpg6RExk","bvid":"BV1zRpg6RExk","title":"围棋十大定式：秀策小尖"},null,{"url":"https://www.bilibili.com/video/BV1EmPszwEo7","bvid":"BV1EmPszwEo7","title":"【马到成功】野狐10级第十八局 二子头必扳"}],"82":[null,null,{"url":"https://www.bilibili.com/video/BV1Hk8b6wErU","bvid":"BV1Hk8b6wErU","title":"【野狐5段登峰造极】第一局 最后的失误"},null],"84":[null,{"url":"https://www.bilibili.com/video/BV1EjGc6eEJf","bvid":"BV1EjGc6eEJf","title":"柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。"},null,null],"87":[{"url":"https://www.bilibili.com/video/BV1Nfg66HE41","bvid":"BV1Nfg66HE41","title":"小知识：星位挂角，无理手"},null,{"url":"https://www.bilibili.com/video/BV19y7H6YE5a","bvid":"BV19y7H6YE5a","title":"【野狐3段弃子争先】第一百四十五局 有眼杀无眼"},{"url":"https://www.bilibili.com/video/BV1Wwtr6cEdF","bvid":"BV1Wwtr6cEdF","title":"试应手"}],"90":[null,{"url":"https://www.bilibili.com/video/BV1EmPszwEo7","bvid":"BV1EmPszwEo7","title":"【马到成功】野狐10级第十八局 二子头必扳"},null,null]};
 window.GO_QUIZ_CLASSIC_OPTION_MISSING = {"45":[false,true,true,true],"48":[true,true,false,true],"87":[false,true,false,false]};
 window.GO_QUIZ_BANK_1000 = [
   {
@@ -2135,12 +2014,7 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "依据：最短一条为 16 秒",
     "basis": "",
-    "source": {
-      "url": "https://www.bilibili.com/video/BV1mQFYzdEWU",
-      "bvid": "BV1mQFYzdEWU",
-      "title": "我亲自编著的围棋布局谱书，里面都是古今中外经典棋局讲解。",
-      "match": "related"
-    },
+    "source": null,
     "optionSources": [
       null,
       null,
@@ -22479,7 +22353,7 @@ window.GO_QUIZ_BANK_1000 = [
     "options": [
       "「下面插播一条新闻」",
       "「注意啊，这里要小心」",
-      "「谢谢赞助」",
+      "「我再算一下啊」",
       "「请保持安静」"
     ],
     "answer": [
@@ -22517,7 +22391,7 @@ window.GO_QUIZ_BANK_1000 = [
       "「我想想啊」",
       "「请稍等片刻」",
       "「让我查一下资料」",
-      "「欢迎关注」"
+      "「我再看一眼」"
     ],
     "answer": [
       0

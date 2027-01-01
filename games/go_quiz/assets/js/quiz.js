@@ -13,7 +13,7 @@
         src = Object.assign({ title: VIDEO_MAP[src.bvid].title }, src);
       }
       return Object.assign({}, q, {
-        id: 1001 + i, source: src,
+        id: q.runtimeId || (1001 + i), source: src,
         optionSources: optMap[String(q.id)] || null,
         optionMissing: missMap[String(q.id)] || null
       });
@@ -253,7 +253,7 @@
     if (/标题/.test(t) && !/字幕|口播|台词/.test(t) && keys.indexOf('top_title_len') < 0) add('title_keywords');
     if (/整行|台词|口播|固定|仪式|片尾/.test(t)) add('subtitle_lines_phrases');
     if (/字幕|口诀|术语|口头禅|出现次数|出现得|说得|提到/.test(t)) { add('subtitle_keywords'); add('subtitle_lines_phrases'); }
-    if (/首句|开场|打招呼|片尾|推广|仪式/.test(t)) add('opening');
+    if (/首句|开场|打招呼|片尾|仪式/.test(t)) add('opening');
     if (/AI 字幕|字幕语言|字幕覆盖/.test(t)) add('subtitle_coverage');
     if (/腾讯.*级/.test(t)) add('series_opening');
 
