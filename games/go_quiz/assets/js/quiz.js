@@ -23,6 +23,9 @@
   var LETTERS = ['A', 'B', 'C', 'D'];
   var BEST_KEY = 'go_quiz_best_random20';
   var MY_VOTES_KEY = 'go_quiz_my_votes';
+  var PROGRESS_KEY = 'go_quiz_progress_v1';
+  var BY_ID = {};
+  ALL.forEach(function (q) { BY_ID[q.id] = q; });
 
   function loadMyVotes() {
     try { return JSON.parse(localStorage.getItem(MY_VOTES_KEY) || '{}') || {}; }
@@ -40,8 +43,61 @@
     pendingVotes: {},  // 正在提交中的题目，防止通信期间重复点击
     lastReport: null,  // 成绩页成绩图数据
     startTime: 0,
+    elapsedMs: 0,      // 累计作答时长（不含离开页面的时间）
     seconds: 0
   };
+
+  // 进度持久化：跳出微信/浏览器后再回到本页，可接着答完同一轮 20 题
+  function clearProgress() {
+    try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
+  }
+
+  function saveProgress() {
+    if (!state.list.length) return;
+    var now = Date.now();
+    if (state.startTime) {
+      state.elapsedMs += Math.max(0, now - state.startTime);
+      state.startTime = now;
+    }
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        ids: state.list.map(function (q) { return q.id; }),
+        idx: state.idx,
+        selected: state.selected,
+        answers: state.answers,
+        elapsedMs: state.elapsedMs
+      }));
+    } catch (e) {}
+  }
+
+  function loadProgress() {
+    var p;
+    try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null'); }
+    catch (e) { clearProgress(); return null; }
+    if (!p || !Array.isArray(p.ids) || p.ids.length !== ROUND_SIZE
+      || !Array.isArray(p.answers) || p.answers.length !== ROUND_SIZE
+      || !Array.isArray(p.selected) || !Number.isInteger(p.idx)
+      || p.idx < 0 || p.idx >= ROUND_SIZE) {
+      clearProgress();
+      return null;
+    }
+    var list = [];
+    for (var i = 0; i < p.ids.length; i++) {
+      if (!BY_ID[p.ids[i]]) { clearProgress(); return null; }
+      list.push(BY_ID[p.ids[i]]);
+    }
+    for (var j = 0; j < p.answers.length; j++) {
+      var a = p.answers[j];
+      if (a && (!Array.isArray(a.chosen) || typeof a.correct !== 'boolean')) {
+        clearProgress();
+        return null;
+      }
+    }
+    return {
+      list: list, idx: p.idx, selected: p.selected, answers: p.answers,
+      elapsedMs: Math.max(0, Number(p.elapsedMs) || 0)
+    };
+  }
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -169,13 +225,11 @@
     return rows.length ? '<div class="opt-videos">' + rows.join('') + '</div>' : '';
   }
 
-  function srcHtml(q, hasOptionLinks) {
+  function srcHtml(q) {
     var parts = [];
     if (q.basis) parts.push('依据：' + escapeHtml(q.basis));
-    if (!hasOptionLinks) {
-      var link = videoLinkHtml(q);
-      if (link) parts.push(link);
-    }
+    var link = videoLinkHtml(q);
+    if (link) parts.push(link);
     return parts.length ? '<div class="src">' + parts.join(' · ') + '</div>' : '';
   }
 
@@ -432,7 +486,15 @@
     });
   }
 
-  function renderStart() { show('start'); scrollToTop(); }
+  var savedProgress = null;
+  function renderStart() {
+    savedProgress = loadProgress();
+    $('startBtn').textContent = savedProgress
+      ? '继续答题（第 ' + (savedProgress.idx + 1) + ' / ' + ROUND_SIZE + ' 题）'
+      : '开始答题';
+    show('start');
+    scrollToTop();
+  }
 
   function startQuiz() {
     state.list = pickRound(ALL, ROUND_SIZE);
@@ -440,6 +502,23 @@
     state.selected = [];
     state.answers = new Array(state.list.length).fill(null);
     state.startTime = Date.now();
+    state.elapsedMs = 0;
+    state.seconds = 0;
+    saveProgress();
+    show('quiz');
+    renderQuestion();
+    scrollToTop();
+    loadVoteCounts();
+  }
+
+  function resumeQuiz(p) {
+    state.list = p.list;
+    state.idx = p.idx;
+    state.selected = p.selected;
+    state.answers = p.answers;
+    state.elapsedMs = p.elapsedMs;
+    state.startTime = Date.now();
+    state.seconds = 0;
     show('quiz');
     renderQuestion();
     scrollToTop();
@@ -536,7 +615,7 @@
         + q.answer.map(function (i) { return LETTERS[i]; }).join('、')
         + (ans.chosen.length ? '（你的选择：' + ans.chosen.map(function (i) { return LETTERS[i]; }).join('、') + '）' : '（未作答）')
         + '<div class="exp">' + escapeHtml(q.explanation) + '</div>'
-        + srcHtml(q, hasOptInfo(q))
+        + srcHtml(q)
         + insightsHtml(q, true)
         + voteBarHtml(q);
     } else {
@@ -560,6 +639,7 @@
       if (p >= 0) state.selected.splice(p, 1);
       else state.selected.push(i);
     }
+    saveProgress();
     renderQuestion();
   }
 
@@ -581,6 +661,7 @@
     };
     var chosen = state.selected.slice();
     state.selected = [];
+    saveProgress();
     renderQuestion();
     uploadOptionStats(q, chosen);
   }
@@ -590,6 +671,7 @@
     if (state.idx === state.list.length - 1) { finish(); return; }
     state.idx++;
     state.selected = [];
+    saveProgress();
     renderQuestion();
     scrollToTop();
   }
@@ -598,6 +680,7 @@
     if (state.idx === 0) return;
     state.idx--;
     state.selected = [];
+    saveProgress();
     renderQuestion();
     scrollToTop();
   }
@@ -624,6 +707,7 @@
         b.onclick = function () {
           state.idx = i;
           state.selected = [];
+          saveProgress();
           renderQuestion();
           scrollToTop();
         };
@@ -633,7 +717,8 @@
   }
 
   function finish() {
-    state.seconds = Math.round((Date.now() - state.startTime) / 1000);
+    state.seconds = Math.round(((state.elapsedMs || 0) + (state.startTime ? Date.now() - state.startTime : 0)) / 1000);
+    clearProgress();
     var total = state.list.length;
     var right = state.answers.filter(function (x) { return x && x.correct; }).length;
     var score = Math.round(right / total * 100);
@@ -686,7 +771,7 @@
           + '</span>　<span class="ra">正确答案：' + q.answer.map(function (j) { return LETTERS[j]; }).join('、') + '</span></div>'
           + '<div class="rexp">' + escapeHtml(q.explanation) + '</div>'
           + optRows
-          + srcHtml(q, !!optRows)
+          + srcHtml(q)
           + insightsHtml(q, false)
           + '</div>';
       });
@@ -723,7 +808,9 @@
     while (box && !box.classList.contains('vote-bar')) box = box.parentNode;
     if (box) sendVote(box, btn.dataset.vote);
   });
-  $('startBtn').onclick = startQuiz;
+  $('startBtn').onclick = function () {
+    if (savedProgress) resumeQuiz(savedProgress); else startQuiz();
+  };
   $('submitBtn').onclick = submit;
   $('nextBtn').onclick = next;
   $('prevBtn').onclick = prev;
@@ -753,6 +840,12 @@
       }
     }
   });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') saveProgress();
+    else if (state.startTime) state.startTime = Date.now();
+  });
+  window.addEventListener('pagehide', saveProgress);
 
   renderStart();
 })();

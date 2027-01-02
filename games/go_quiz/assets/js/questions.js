@@ -16,6 +16,8 @@
  *   其余经典题 77 道以 runtimeId 字段固定原运行时 ID，quiz.js 优先读取，确保不错位。
  * 当前题库合计 856 题（分类题 679 + 棋理口诀 100 + 经典题 77），运行时 ID 范围
  *   1–999、1001–1086、2001–2100；api/feedback.php 的 ID 上限按本文件自动读取。
+ * 关联视频补全（2027-01-02）：为原先缺少 source 的 165 道题按字幕口播/标题/榜单匹配补上
+ *   source（bvid 均存在于 GO_QUIZ_VIDEO_MAP），至此 856 题全部具备题目级视频关联链接。
  * 已删除的 142 个 ID（永久禁用，不再复用）：5, 6, 23, 28, 29, 32, 33, 37, 38, 42, 120, 124, 233, 234, 237, 238, 240, 242, 267, 309, 312, 313, 315, 318, 319, 320, 321, 378, 395, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 440, 441, 442, 443, 444, 445, 446, 447, 448, 505, 506, 507, 508, 509, 510, 513, 515, 516, 518, 519, 520, 521, 522, 523, 524, 525, 526, 528, 529, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 544, 545, 547, 548, 549, 550, 552, 556, 561, 562, 563, 574, 703, 818, 820, 821, 823, 825, 828, 830, 832, 834, 836, 838, 850, 857, 860, 862, 863, 880, 884, 898, 900, 923, 939, 940, 953, 959, 969, 989 */
 window.GO_QUIZ_QUESTIONS = [
   {
@@ -35,7 +37,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「哎」是绝对第一的语气口头禅，讲棋时几乎每隔几句就会冒出来。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1001
   },
   {
@@ -55,7 +60,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "绝大多数视频的第一句字幕就是「大家好」，是雷打不动的开场。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1002
   },
   {
@@ -75,7 +83,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「这把我们是白棋」比「这把我们是黑棋」更多，UP 主复盘时常执白后手应对。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1005
   },
   {
@@ -95,7 +106,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "虽然开场自称执白更多，但整份字幕里「黑棋」出现得比「白棋」更频繁，形成有趣反差。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1ogWd6jED6",
+      "bvid": "BV1ogWd6jED6"
+    },
     "runtimeId": 1006
   },
   {
@@ -115,7 +129,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「注意啊」远比「记住啊」频繁，是讲棋时最典型的提醒口头禅。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1LojG66EHR",
+      "bvid": "BV1LojG66EHR"
+    },
     "runtimeId": 1007
   },
   {
@@ -135,7 +152,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「是吧」是高频口头禅，而「对吧」用得少得多。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1y1V86cEqb",
+      "bvid": "BV1y1V86cEqb"
+    },
     "runtimeId": 1008
   },
   {
@@ -155,7 +175,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「哎」出现得远远多于「嗯」，是 UP 主最具辨识度的口癖。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1009
   },
   {
@@ -175,7 +198,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "腾讯级位冲段对局常用「好我们继续腾讯 X 级冲向一段」开场，直接点明当前冲段目标。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1xabC6GE7j",
+      "bvid": "BV1xabC6GE7j"
+    },
     "runtimeId": 1010
   },
   {
@@ -195,7 +221,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "这是应对「无理手」的固定句式：对方该补的没补，你就抢占那个要点让他再也没机会下。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV13yxx6bEjE",
+      "bvid": "BV13yxx6bEjE"
+    },
     "runtimeId": 1011
   },
   {
@@ -215,7 +244,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「立二拆三」是出现频率最高的口诀之一，几乎成了讲拆边时的条件反射。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1dfLQ6mE7Y",
+      "bvid": "BV1dfLQ6mE7Y"
+    },
     "runtimeId": 1012
   },
   {
@@ -237,7 +269,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「没关系」「注意啊」「记住啊」都是讲棋时高频出现的课堂提醒；「打星际争霸」不是 UP 主的内容。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1TFxM6iEYH",
+      "bvid": "BV1TFxM6iEYH"
+    },
     "runtimeId": 1014
   },
   {
@@ -259,7 +294,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三句都是常挂嘴边的核心口诀；「一子两用」出现得很少。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV11hTT6SEz5",
+      "bvid": "BV11hTT6SEz5"
+    },
     "runtimeId": 1015
   },
   {
@@ -281,7 +319,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三句都符合字幕统计；「哎」贯穿全年各类视频，并非只出现在某一条里。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1WyGg6TETS",
+      "bvid": "BV1WyGg6TETS"
+    },
     "runtimeId": 1016
   },
   {
@@ -303,7 +344,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「没关系」及其加长版都是安抚学员的高频语；最后一句是收尾语而非安抚语。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1vo3w6wE9R",
+      "bvid": "BV1vo3w6wE9R"
+    },
     "runtimeId": 1017
   },
   {
@@ -323,7 +367,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "局部下完立刻抽身判断全局、抢占大场，是 UP 主反复强调的大局意识。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt"
+    },
     "runtimeId": 1018
   },
   {
@@ -343,7 +390,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "20 点档是雷打不动的主更新时段，接近全年一半的视频都在这个小时发出。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1020
   },
   {
@@ -363,7 +413,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "14 点档是发布量第二集中的时段，主要承担直播课发布。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1CDyDzjE6q",
+      "bvid": "BV1CDyDzjE6q"
+    },
     "runtimeId": 1021
   },
   {
@@ -383,7 +436,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "直播课系列几乎都放在下午 14 点档，与晚间实战对局档形成明确分工。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV13b4c64Eu8",
+      "bvid": "BV13b4c64Eu8"
+    },
     "runtimeId": 1022
   },
   {
@@ -403,7 +459,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "晚间档以连载实战复盘为主，直播课在 20 点档很少。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1CDyDzjE6q",
+      "bvid": "BV1CDyDzjE6q"
+    },
     "runtimeId": 1023
   },
   {
@@ -423,7 +482,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "下午档以直播课为主，和晚上的实战对局档正好错开。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV13b4c64Eu8",
+      "bvid": "BV13b4c64Eu8"
+    },
     "runtimeId": 1024
   },
   {
@@ -443,7 +505,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "凌晨 0～5 点一条都没有，作息非常规律。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1025
   },
   {
@@ -463,7 +528,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "7 月是全年更新最密集的月份，也是月均播放最高的月份。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
+      "bvid": "BV1Nfg66HE41"
+    },
     "runtimeId": 1026
   },
   {
@@ -483,7 +551,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "7 月既是发布最密的月份，也是月均播放最高的月份，12 月因新视频尚未发酵而偏低。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
+      "bvid": "BV1Nfg66HE41"
+    },
     "runtimeId": 1027
   },
   {
@@ -503,7 +574,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "1 月 1 日至 12 月 31 日共 365 天，其中 364 天都有发布，几乎是日更机器。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1zQiMBjEE7",
+      "bvid": "BV1zQiMBjEE7"
+    },
     "runtimeId": 1028
   },
   {
@@ -523,7 +597,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "最长连续更新纪录达 325 天，超过十个月，一天没断。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1zQiMBjEE7",
+      "bvid": "BV1zQiMBjEE7"
+    },
     "runtimeId": 1029
   },
   {
@@ -543,7 +620,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "最早一条是 09:25 发布的【围棋直播课】；凌晨则一条都没有。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1zQiMBjEE7",
+      "bvid": "BV1zQiMBjEE7"
+    },
     "runtimeId": 1030
   },
   {
@@ -563,7 +643,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "最晚一条是 23:22:59 的《腾讯8级第九局 打入》，偶尔会熬到深夜。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1yr2sz5Ecp",
+      "bvid": "BV1yr2sz5Ecp"
+    },
     "runtimeId": 1031
   },
   {
@@ -583,7 +666,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "首条发布于 1 月 1 日 21:10，标题是《【野狐1段力大如牛】第三百二十七局 缠绕杀棋》。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1zQiMBjEE7",
+      "bvid": "BV1zQiMBjEE7"
+    },
     "runtimeId": 1032
   },
   {
@@ -605,7 +691,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都符合统计；周日也发了不少视频，并没有停更。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1033
   },
   {
@@ -627,7 +716,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "晚间档以野狐、腾讯、马到成功三大实战连载为主，直播课主要放在下午 14 点。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1RgwkzYEir",
+      "bvid": "BV1RgwkzYEir"
+    },
     "runtimeId": 1034
   },
   {
@@ -647,7 +739,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「马到成功」是全年出现频率最高的系列名，紧随其后的是「【野狐」系列。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1eoZMBbE3x",
+      "bvid": "BV1eoZMBbE3x"
+    },
     "runtimeId": 1035
   },
   {
@@ -667,7 +762,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「马到成功」合集规模最大，其次是「【野狐3段弃子争先】」。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1eoZMBbE3x",
+      "bvid": "BV1eoZMBbE3x"
+    },
     "runtimeId": 1036
   },
   {
@@ -687,7 +785,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「【野狐3段弃子争先】」是第二大合集，也是最长视频所属的系列。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1037
   },
   {
@@ -707,7 +808,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「腾讯18级到腾讯1段」是第三大合集，记录从腾讯 18 级一路冲到 1 段。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1nWhw6WER9",
+      "bvid": "BV1nWhw6WER9"
+    },
     "runtimeId": 1038
   },
   {
@@ -727,7 +831,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《柯洁（黑）VS 党毅飞（白）柯洁实战死活题极其精准，逆转拿下党毅飞。》是全年最长标题。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1EjGc6eEJf",
+      "bvid": "BV1EjGc6eEJf"
+    },
     "runtimeId": 1039
   },
   {
@@ -747,7 +854,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《试应手》只有三个字，简洁到极致，而且全年出现了两期同名标题。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Wwtr6cEdF",
+      "bvid": "BV1Wwtr6cEdF"
+    },
     "runtimeId": 1040
   },
   {
@@ -767,7 +877,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「顺势围空」是最常见的标题收尾，反映实战中「进攻顺带围空」的主题。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1nc3R6nEPT",
+      "bvid": "BV1nc3R6nEPT"
+    },
     "runtimeId": 1041
   },
   {
@@ -787,7 +900,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「没杀掉」直接把没杀成的棋摆出来复盘，很真实、不藏拙。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1nWhw6WER9",
+      "bvid": "BV1nWhw6WER9"
+    },
     "runtimeId": 1042
   },
   {
@@ -807,7 +923,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《春兰杯：柯洁缠绕进攻拿下日本棋手》是提到柯洁的标题之一。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1w3GZ6NEoS",
+      "bvid": "BV1w3GZ6NEoS"
+    },
     "runtimeId": 1044
   },
   {
@@ -827,7 +946,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "《试应手》出现了两次，另外《【马到成功】野狐7级第五十五局 二路拆三》也重名。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1gdty6DE1b",
+      "bvid": "BV1gdty6DE1b"
+    },
     "runtimeId": 1045
   },
   {
@@ -849,7 +971,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「马到成功」「金蛇狂舞」「力大如牛」都是真实连载系列；没有「吃鸡大战」。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1NLqwBrEn3",
+      "bvid": "BV1NLqwBrEn3"
+    },
     "runtimeId": 1046
   },
   {
@@ -871,7 +996,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三者是知识教学系列；「马到成功」是野狐级位实战连载。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AVhC6GEMZ",
+      "bvid": "BV1AVhC6GEMZ"
+    },
     "runtimeId": 1047
   },
   {
@@ -893,7 +1021,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都对；大多数标题是简洁的「系列 + 局号 + 主题」，并非都很长。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1eDMC6iEFQ",
+      "bvid": "BV1eDMC6iEFQ"
+    },
     "runtimeId": 1048
   },
   {
@@ -913,7 +1044,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "20:35 发的基本都是实战连载对局，以腾讯冲段、野狐实战和马到成功为主。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1XY9dB1EME",
+      "bvid": "BV1XY9dB1EME"
+    },
     "runtimeId": 1049
   },
   {
@@ -933,7 +1067,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "如「腾讯5级冲向一段」「腾讯4级第七局」，标题直接写明级位与冲段进度。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1nWhw6WER9",
+      "bvid": "BV1nWhw6WER9"
+    },
     "runtimeId": 1050
   },
   {
@@ -953,7 +1090,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "绝大多数是「一盘棋讲一集」的实战复盘，教学小系列只占很小一部分。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1051
   },
   {
@@ -973,7 +1113,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「第 X 局」是同一系列按对局顺序累加的连载编号，连载已推进到三百多局。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1052
   },
   {
@@ -995,7 +1138,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条标题都带「柯洁」；「马到成功」是业余级位实战连载，不涉及柯洁。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1w3GZ6NEoS",
+      "bvid": "BV1w3GZ6NEoS"
+    },
     "runtimeId": 1053
   },
   {
@@ -1015,7 +1161,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "如「【围棋直播课】5级-1级，挂角守角」「3-5段班，棋子效率」，是按水平分班的直播课。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV13b4c64Eu8",
+      "bvid": "BV13b4c64Eu8"
+    },
     "runtimeId": 1054
   },
   {
@@ -1150,7 +1299,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "弹幕冠军换人了：《【野狐5段登峰造极】第一局 最后的失误》以 81 条弹幕居首，不再是两条并列。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Hk8b6wErU",
+      "bvid": "BV1Hk8b6wErU"
+    },
     "runtimeId": 1060
   },
   {
@@ -1266,7 +1418,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条成立；投币榜和弹幕榜的冠军并不是《小知识》，所以第四条错。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
+      "bvid": "BV1Nfg66HE41"
+    },
     "runtimeId": 1066
   },
   {
@@ -1332,7 +1487,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "第二名是《【野狐3段弃子争先】第一百六十五局 二路跳入》（76 条），冠军是《【野狐5段登峰造极】第一局 最后的失误》（81 条）。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1MBNd6pEjN",
+      "bvid": "BV1MBNd6pEjN"
+    },
     "runtimeId": 1069
   },
   {
@@ -1377,7 +1535,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都是真实反差；播放冠军点赞、收藏同样高居第一，所以第四条错。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
+      "bvid": "BV1Nfg66HE41"
+    },
     "runtimeId": 1071
   },
   {
@@ -1397,7 +1558,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "有趣的反差：UP 主开场更常说「这把我们是白棋」，但整份字幕里「黑棋」出现得更多。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1ogWd6jED6",
+      "bvid": "BV1ogWd6jED6"
+    },
     "runtimeId": 1072
   },
   {
@@ -1417,7 +1581,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「柯洁」被多次提及，标题里还有柯洁对局与春兰杯相关视频；其余名将只是偶尔出现。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1hA3c6JELi",
+      "bvid": "BV1hA3c6JELi"
+    },
     "runtimeId": 1073
   },
   {
@@ -1460,7 +1627,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「金角银边」是天天挂在嘴边的大方向口诀，「一子两用」只是偶尔提到。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1NRrPB4ELa",
+      "bvid": "BV1NRrPB4ELa"
+    },
     "runtimeId": 1076
   },
   {
@@ -1480,7 +1650,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「立二拆三」出现频率明显更高，几乎贯穿各类定式讲解。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1EmPszwEo7",
+      "bvid": "BV1EmPszwEo7"
+    },
     "runtimeId": 1077
   },
   {
@@ -1500,7 +1673,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "「哎」是出现最多的语气口头禅，比「这个棋」还要多得多。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1078
   },
   {
@@ -1520,7 +1696,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "晚 8 点与下午 2 点两个档期合计占全年约六成，是最核心的更新时段。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w"
+    },
     "runtimeId": 1079
   },
   {
@@ -1540,7 +1719,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "2026 年 1 月 1 日到 12 月 31 日约 365 天，365 条 < 571 条，能看完一大半（约 64%），还差 206 条。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1zQiMBjEE7",
+      "bvid": "BV1zQiMBjEE7"
+    },
     "runtimeId": 1080
   },
   {
@@ -1560,7 +1742,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "全部视频累计 86 小时以上，连着放要三天多。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV19y7H6YE5a",
+      "bvid": "BV19y7H6YE5a"
+    },
     "runtimeId": 1081
   },
   {
@@ -1580,7 +1765,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "三个教学小系列合计规模远小于实战连载，实战对局才是账号绝对主力。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1K1AizuEaa",
+      "bvid": "BV1K1AizuEaa"
+    },
     "runtimeId": 1082
   },
   {
@@ -1602,7 +1790,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都成立；「白棋」同样大量出现，第四条明显错误。",
     "basis": "统计范围：571 条视频共 193,663 行、约 171.0 万字字幕",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1ogWd6jED6",
+      "bvid": "BV1ogWd6jED6"
+    },
     "runtimeId": 1084
   },
   {
@@ -1624,7 +1815,10 @@ window.GO_QUIZ_QUESTIONS = [
     ],
     "explanation": "前三条都对；播放冠军是知识短视频《小知识：星位挂角，无理手》，并非实战长局。",
     "basis": "统计范围：围棋思想家 2026 年 571 条视频",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Nfg66HE41",
+      "bvid": "BV1Nfg66HE41"
+    },
     "runtimeId": 1086
   }
 ];
@@ -2016,7 +2210,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "依据：最短一条为 16 秒",
     "basis": "",
-    "source": null,
+    "source": {
+      "url": "https://www.bilibili.com/video/BV11TAfzYEHv",
+      "bvid": "BV11TAfzYEHv",
+      "title": "正月十五元宵节，山西的传统闹元宵",
+      "match": "representative"
+    },
     "optionSources": [
       null,
       null,
@@ -29691,7 +29890,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮」在修正后字幕中连写 110 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮」110 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1NRrPB4ELa",
+      "bvid": "BV1NRrPB4ELa",
+      "title": "【金蛇狂舞】野狐5级第四十六局 草肚皮",
+      "match": "related"
+    }
   },
   {
     "id": 2002,
@@ -29711,7 +29915,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮先占角」在修正后字幕中连写 10 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮先占角」10 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1quLB6yEbL",
+      "bvid": "BV1quLB6yEbL",
+      "title": "【马到成功】野狐8级第二十九局 对方乱下",
+      "match": "related"
+    }
   },
   {
     "id": 2003,
@@ -29731,7 +29940,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮先占角再占边」在修正后字幕中连写 9 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮先占角再占边」9 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1JaG36PE2U",
+      "bvid": "BV1JaG36PE2U",
+      "title": "【马到成功】野狐7级第七十二局 定式无理手",
+      "match": "related"
+    }
   },
   {
     "id": 2004,
@@ -29751,7 +29965,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋拐一头力大如牛」在修正后字幕中连写 76 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「棋拐一头力大如牛」76 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1YBW36JEnx",
+      "bvid": "BV1YBW36JEnx",
+      "title": "【野狐1段力大如牛】第三百三十八局 中央挖断",
+      "match": "related"
+    }
   },
   {
     "id": 2005,
@@ -29771,7 +29990,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「两番收腹成犹小」在修正后字幕中连写 17 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「两番收腹成犹小」17 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1LMAqzWEhR",
+      "bvid": "BV1LMAqzWEhR",
+      "title": "围棋小知识—两番收腹成尤小（1）",
+      "match": "related"
+    }
   },
   {
     "id": 2006,
@@ -29791,7 +30015,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「脱先占大场棋从宽处行」在修正后字幕中连写 231 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「脱先占大场棋从宽处行」231 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2007,
@@ -29811,7 +30040,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「先占大场棋从宽处行」在修正后字幕中连写 239 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「先占大场棋从宽处行」239 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2008,
@@ -29831,7 +30065,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋从宽处行哪里全盘最大」在修正后字幕中连写 20 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「棋从宽处行哪里全盘最大」20 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uFxY6kECR",
+      "bvid": "BV1uFxY6kECR",
+      "title": "【野狐1段力大如牛】第三百二十九局 小飞宽枷",
+      "match": "related"
+    }
   },
   {
     "id": 2009,
@@ -29851,7 +30090,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋从宽处行挂角守角全盘最大」在修正后字幕中连写 15 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「棋从宽处行挂角守角全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1eFJp6gE9p",
+      "bvid": "BV1eFJp6gE9p",
+      "title": "LG杯半决赛：王星昊先捞后洗耍大龙拿下申真谞",
+      "match": "related"
+    }
   },
   {
     "id": 2010,
@@ -29871,7 +30115,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「挂角守角全盘最大」在修正后字幕中连写 116 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「挂角守角全盘最大」116 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2011,
@@ -29891,7 +30140,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「挂角守角永远全盘最大」在修正后字幕中连写 13 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「挂角守角永远全盘最大」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1sCZWBWEnm",
+      "bvid": "BV1sCZWBWEnm",
+      "title": "【野狐2段缠绕进攻】第二百二十三局 转换思路",
+      "match": "related"
+    }
   },
   {
     "id": 2012,
@@ -29911,7 +30165,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来」在修正后字幕中连写 99 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来」99 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1rwbp63EHh",
+      "bvid": "BV1rwbp63EHh",
+      "title": "腾讯8级第十二局   跳枷吃子",
+      "match": "related"
+    }
   },
   {
     "id": 2013,
@@ -29931,7 +30190,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来黑棋立二拆三」在修正后字幕中连写 13 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来黑棋立二拆三」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1G1o5BMEK5",
+      "bvid": "BV1G1o5BMEK5",
+      "title": "【马到成功】野狐8级第六局 保住优势",
+      "match": "related"
+    }
   },
   {
     "id": 2014,
@@ -29951,7 +30215,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来白棋小跳」在修正后字幕中连写 13 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来白棋小跳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1ZiXWB8EGr",
+      "bvid": "BV1ZiXWB8EGr",
+      "title": "【马到成功】野狐9级第八局 我比他大",
+      "match": "related"
+    }
   },
   {
     "id": 2015,
@@ -29971,7 +30240,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来白棋立二拆三」在修正后字幕中连写 10 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来白棋立二拆三」10 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1G1o5BMEK5",
+      "bvid": "BV1G1o5BMEK5",
+      "title": "【马到成功】野狐8级第六局 保住优势",
+      "match": "related"
+    }
   },
   {
     "id": 2016,
@@ -29991,7 +30265,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来黑棋小跳」在修正后字幕中连写 13 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来黑棋小跳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1q1XjB3E7X",
+      "bvid": "BV1q1XjB3E7X",
+      "title": "【马到成功】野狐9级第十局 打入做活",
+      "match": "related"
+    }
   },
   {
     "id": 2017,
@@ -30011,7 +30290,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「二子头必扳扳完可以连扳」在修正后字幕中连写 13 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「二子头必扳扳完可以连扳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1xCHL6yEqu",
+      "bvid": "BV1xCHL6yEqu",
+      "title": "围棋常见棋型：二子头必扳",
+      "match": "related"
+    }
   },
   {
     "id": 2018,
@@ -30031,7 +30315,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「立二拆三白棋反挂黑棋」在修正后字幕中连写 37 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「立二拆三白棋反挂黑棋」37 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1QwVP6eEsb",
+      "bvid": "BV1QwVP6eEsb",
+      "title": "【马到成功】野狐7级第五局 舍小就大",
+      "match": "related"
+    }
   },
   {
     "id": 2019,
@@ -30051,7 +30340,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「黑棋立二拆三白棋反挂黑棋」在修正后字幕中连写 20 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「黑棋立二拆三白棋反挂黑棋」20 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1HbwLziELj",
+      "bvid": "BV1HbwLziELj",
+      "title": "【马到成功】野狐10级第二十八局 二路收官",
+      "match": "related"
+    }
   },
   {
     "id": 2020,
@@ -30071,7 +30365,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「点三三也属于挂角的一种」在修正后字幕中连写 8 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「点三三也属于挂角的一种」8 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AVhC6GEMZ",
+      "bvid": "BV1AVhC6GEMZ",
+      "title": "围棋十大定式：星位点三三",
+      "match": "related"
+    }
   },
   {
     "id": 2021,
@@ -30091,7 +30390,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「点三三先把三三点了」在修正后字幕中连写 6 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「点三三先把三三点了」6 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AVhC6GEMZ",
+      "bvid": "BV1AVhC6GEMZ",
+      "title": "围棋十大定式：星位点三三",
+      "match": "related"
+    }
   },
   {
     "id": 2022,
@@ -30111,7 +30415,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式」在修正后字幕中连写 58 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式」58 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1bHMe6vEHM",
+      "bvid": "BV1bHMe6vEHM",
+      "title": "【野狐3段弃子争先】第一百五十六局 经典定式",
+      "match": "related"
+    }
   },
   {
     "id": 2023,
@@ -30131,7 +30440,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式拖退定式」在修正后字幕中连写 10 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式拖退定式」10 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jMN46nEL2",
+      "bvid": "BV1jMN46nEL2",
+      "title": "【野狐3段弃子争先】第一百五十九局 妙手一弯",
+      "match": "related"
+    }
   },
   {
     "id": 2024,
@@ -30151,7 +30465,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式尖顶定式」在修正后字幕中连写 9 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式尖顶定式」9 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV19c3x6oEij",
+      "bvid": "BV19c3x6oEij",
+      "title": "【马到成功】野狐7级第七十一局 尖顶不长",
+      "match": "related"
+    }
   },
   {
     "id": 2025,
@@ -30171,7 +30490,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式立二拆三」在修正后字幕中连写 6 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式立二拆三」6 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1hbu26GEuc",
+      "bvid": "BV1hbu26GEuc",
+      "title": "【野狐3段弃子争先】第一百八十八局 声东击西",
+      "match": "related"
+    }
   },
   {
     "id": 2026,
@@ -30191,7 +30515,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「脱先占大场棋从宽处行挂角守角全盘最大」在修正后字幕中连写 15 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「脱先占大场棋从宽处行挂角守角全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2027,
@@ -30211,7 +30540,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「先占大场棋从宽处行挂角守角全盘最大」在修正后字幕中连写 15 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「先占大场棋从宽处行挂角守角全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2028,
@@ -30231,7 +30565,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「先占大场棋从宽处行全盘最大」在修正后字幕中连写 15 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「先占大场棋从宽处行全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1rMzKBUEKU",
+      "bvid": "BV1rMzKBUEKU",
+      "title": "【野狐2段缠绕进攻】第二百一十四局 想要吃掉",
+      "match": "related"
+    }
   },
   {
     "id": 2029,
@@ -30251,7 +30590,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋从宽处行脱先占大场」在修正后字幕中连写 38 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「棋从宽处行脱先占大场」38 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2030,
@@ -30271,7 +30615,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮中央」在修正后字幕中连写 11 次，是 UP 主固定的口播衔接。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮中央」11 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1isz9BVEkt",
+      "bvid": "BV1isz9BVEkt",
+      "title": "【金蛇狂舞】第四十九局 中央杀龙",
+      "match": "related"
+    }
   },
   {
     "id": 2031,
@@ -30291,7 +30640,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮」在修正后字幕中连写 110 次，其前半句为「金角银边」。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮」110 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1NRrPB4ELa",
+      "bvid": "BV1NRrPB4ELa",
+      "title": "【金蛇狂舞】野狐5级第四十六局 草肚皮",
+      "match": "related"
+    }
   },
   {
     "id": 2032,
@@ -30311,7 +30665,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮先占角」在修正后字幕中连写 10 次，其前半句为「金角银边草肚皮」。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮先占角」10 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1quLB6yEbL",
+      "bvid": "BV1quLB6yEbL",
+      "title": "【马到成功】野狐8级第二十九局 对方乱下",
+      "match": "related"
+    }
   },
   {
     "id": 2033,
@@ -30331,7 +30690,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮先占角再占边」在修正后字幕中连写 9 次，其前半句为「金角银边草肚皮先占角」。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮先占角再占边」9 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1JaG36PE2U",
+      "bvid": "BV1JaG36PE2U",
+      "title": "【马到成功】野狐7级第七十二局 定式无理手",
+      "match": "related"
+    }
   },
   {
     "id": 2034,
@@ -30351,7 +30715,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋拐一头力大如牛」在修正后字幕中连写 76 次，其前半句为「棋拐一头」。",
     "basis": "依据：修正后字幕连写「棋拐一头力大如牛」76 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1YBW36JEnx",
+      "bvid": "BV1YBW36JEnx",
+      "title": "【野狐1段力大如牛】第三百三十八局 中央挖断",
+      "match": "related"
+    }
   },
   {
     "id": 2035,
@@ -30371,7 +30740,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「两番收腹成犹小」在修正后字幕中连写 17 次，其前半句为「两番收腹」。",
     "basis": "依据：修正后字幕连写「两番收腹成犹小」17 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1LMAqzWEhR",
+      "bvid": "BV1LMAqzWEhR",
+      "title": "围棋小知识—两番收腹成尤小（1）",
+      "match": "related"
+    }
   },
   {
     "id": 2036,
@@ -30391,7 +30765,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「脱先占大场棋从宽处行」在修正后字幕中连写 231 次，其前半句为「脱先占大场」。",
     "basis": "依据：修正后字幕连写「脱先占大场棋从宽处行」231 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2037,
@@ -30411,7 +30790,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「先占大场棋从宽处行」在修正后字幕中连写 239 次，其前半句为「先占大场」。",
     "basis": "依据：修正后字幕连写「先占大场棋从宽处行」239 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2038,
@@ -30431,7 +30815,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋从宽处行哪里全盘最大」在修正后字幕中连写 20 次，其前半句为「棋从宽处行」。",
     "basis": "依据：修正后字幕连写「棋从宽处行哪里全盘最大」20 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uFxY6kECR",
+      "bvid": "BV1uFxY6kECR",
+      "title": "【野狐1段力大如牛】第三百二十九局 小飞宽枷",
+      "match": "related"
+    }
   },
   {
     "id": 2039,
@@ -30451,7 +30840,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋从宽处行挂角守角全盘最大」在修正后字幕中连写 15 次，其前半句为「棋从宽处行」。",
     "basis": "依据：修正后字幕连写「棋从宽处行挂角守角全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1eFJp6gE9p",
+      "bvid": "BV1eFJp6gE9p",
+      "title": "LG杯半决赛：王星昊先捞后洗耍大龙拿下申真谞",
+      "match": "related"
+    }
   },
   {
     "id": 2040,
@@ -30471,7 +30865,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「挂角守角全盘最大」在修正后字幕中连写 116 次，其前半句为「挂角守角」。",
     "basis": "依据：修正后字幕连写「挂角守角全盘最大」116 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2041,
@@ -30491,7 +30890,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「挂角守角永远全盘最大」在修正后字幕中连写 13 次，其前半句为「挂角守角」。",
     "basis": "依据：修正后字幕连写「挂角守角永远全盘最大」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1sCZWBWEnm",
+      "bvid": "BV1sCZWBWEnm",
+      "title": "【野狐2段缠绕进攻】第二百二十三局 转换思路",
+      "match": "related"
+    }
   },
   {
     "id": 2042,
@@ -30511,7 +30915,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来」在修正后字幕中连写 99 次，其前半句为「尖顶定式」。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来」99 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1rwbp63EHh",
+      "bvid": "BV1rwbp63EHh",
+      "title": "腾讯8级第十二局   跳枷吃子",
+      "match": "related"
+    }
   },
   {
     "id": 2043,
@@ -30531,7 +30940,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来黑棋立二拆三」在修正后字幕中连写 13 次，其前半句为「尖顶定式走起来」。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来黑棋立二拆三」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1G1o5BMEK5",
+      "bvid": "BV1G1o5BMEK5",
+      "title": "【马到成功】野狐8级第六局 保住优势",
+      "match": "related"
+    }
   },
   {
     "id": 2044,
@@ -30551,7 +30965,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来白棋小跳」在修正后字幕中连写 13 次，其前半句为「尖顶定式走起来」。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来白棋小跳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1ZiXWB8EGr",
+      "bvid": "BV1ZiXWB8EGr",
+      "title": "【马到成功】野狐9级第八局 我比他大",
+      "match": "related"
+    }
   },
   {
     "id": 2045,
@@ -30571,7 +30990,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来白棋立二拆三」在修正后字幕中连写 10 次，其前半句为「尖顶定式走起来」。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来白棋立二拆三」10 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1G1o5BMEK5",
+      "bvid": "BV1G1o5BMEK5",
+      "title": "【马到成功】野狐8级第六局 保住优势",
+      "match": "related"
+    }
   },
   {
     "id": 2046,
@@ -30591,7 +31015,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「尖顶定式走起来黑棋小跳」在修正后字幕中连写 13 次，其前半句为「尖顶定式走起来」。",
     "basis": "依据：修正后字幕连写「尖顶定式走起来黑棋小跳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1q1XjB3E7X",
+      "bvid": "BV1q1XjB3E7X",
+      "title": "【马到成功】野狐9级第十局 打入做活",
+      "match": "related"
+    }
   },
   {
     "id": 2047,
@@ -30611,7 +31040,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「二子头必扳扳完可以连扳」在修正后字幕中连写 13 次，其前半句为「二子头必扳」。",
     "basis": "依据：修正后字幕连写「二子头必扳扳完可以连扳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1xCHL6yEqu",
+      "bvid": "BV1xCHL6yEqu",
+      "title": "围棋常见棋型：二子头必扳",
+      "match": "related"
+    }
   },
   {
     "id": 2048,
@@ -30631,7 +31065,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「立二拆三白棋反挂黑棋」在修正后字幕中连写 37 次，其前半句为「立二拆三」。",
     "basis": "依据：修正后字幕连写「立二拆三白棋反挂黑棋」37 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1QwVP6eEsb",
+      "bvid": "BV1QwVP6eEsb",
+      "title": "【马到成功】野狐7级第五局 舍小就大",
+      "match": "related"
+    }
   },
   {
     "id": 2049,
@@ -30651,7 +31090,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「黑棋立二拆三白棋反挂黑棋」在修正后字幕中连写 20 次，其前半句为「黑棋立二拆三」。",
     "basis": "依据：修正后字幕连写「黑棋立二拆三白棋反挂黑棋」20 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1HbwLziELj",
+      "bvid": "BV1HbwLziELj",
+      "title": "【马到成功】野狐10级第二十八局 二路收官",
+      "match": "related"
+    }
   },
   {
     "id": 2050,
@@ -30671,7 +31115,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「点三三也属于挂角的一种」在修正后字幕中连写 8 次，其前半句为「点三三」。",
     "basis": "依据：修正后字幕连写「点三三也属于挂角的一种」8 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AVhC6GEMZ",
+      "bvid": "BV1AVhC6GEMZ",
+      "title": "围棋十大定式：星位点三三",
+      "match": "related"
+    }
   },
   {
     "id": 2051,
@@ -30691,7 +31140,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「点三三先把三三点了」在修正后字幕中连写 6 次，其前半句为「点三三」。",
     "basis": "依据：修正后字幕连写「点三三先把三三点了」6 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AVhC6GEMZ",
+      "bvid": "BV1AVhC6GEMZ",
+      "title": "围棋十大定式：星位点三三",
+      "match": "related"
+    }
   },
   {
     "id": 2052,
@@ -30711,7 +31165,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式」在修正后字幕中连写 58 次，其前半句为「开局先挂角」。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式」58 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1bHMe6vEHM",
+      "bvid": "BV1bHMe6vEHM",
+      "title": "【野狐3段弃子争先】第一百五十六局 经典定式",
+      "match": "related"
+    }
   },
   {
     "id": 2053,
@@ -30731,7 +31190,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式拖退定式」在修正后字幕中连写 10 次，其前半句为「开局先挂角走定式」。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式拖退定式」10 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jMN46nEL2",
+      "bvid": "BV1jMN46nEL2",
+      "title": "【野狐3段弃子争先】第一百五十九局 妙手一弯",
+      "match": "related"
+    }
   },
   {
     "id": 2054,
@@ -30751,7 +31215,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式尖顶定式」在修正后字幕中连写 9 次，其前半句为「开局先挂角走定式」。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式尖顶定式」9 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV19c3x6oEij",
+      "bvid": "BV19c3x6oEij",
+      "title": "【马到成功】野狐7级第七十一局 尖顶不长",
+      "match": "related"
+    }
   },
   {
     "id": 2055,
@@ -30771,7 +31240,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「开局先挂角走定式立二拆三」在修正后字幕中连写 6 次，其前半句为「开局先挂角走定式」。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式立二拆三」6 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1hbu26GEuc",
+      "bvid": "BV1hbu26GEuc",
+      "title": "【野狐3段弃子争先】第一百八十八局 声东击西",
+      "match": "related"
+    }
   },
   {
     "id": 2056,
@@ -30791,7 +31265,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「脱先占大场棋从宽处行挂角守角全盘最大」在修正后字幕中连写 15 次，其前半句为「脱先占大场棋从宽处行」。",
     "basis": "依据：修正后字幕连写「脱先占大场棋从宽处行挂角守角全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2057,
@@ -30811,7 +31290,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「先占大场棋从宽处行挂角守角全盘最大」在修正后字幕中连写 15 次，其前半句为「先占大场棋从宽处行」。",
     "basis": "依据：修正后字幕连写「先占大场棋从宽处行挂角守角全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2058,
@@ -30831,7 +31315,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「先占大场棋从宽处行全盘最大」在修正后字幕中连写 15 次，其前半句为「先占大场棋从宽处行」。",
     "basis": "依据：修正后字幕连写「先占大场棋从宽处行全盘最大」15 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1rMzKBUEKU",
+      "bvid": "BV1rMzKBUEKU",
+      "title": "【野狐2段缠绕进攻】第二百一十四局 想要吃掉",
+      "match": "related"
+    }
   },
   {
     "id": 2059,
@@ -30851,7 +31340,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「棋从宽处行脱先占大场」在修正后字幕中连写 38 次，其前半句为「棋从宽处行」。",
     "basis": "依据：修正后字幕连写「棋从宽处行脱先占大场」38 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2060,
@@ -30871,7 +31365,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「金角银边草肚皮中央」在修正后字幕中连写 11 次，其前半句为「金角银边草肚皮」。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮中央」11 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1isz9BVEkt",
+      "bvid": "BV1isz9BVEkt",
+      "title": "【金蛇狂舞】第四十九局 中央杀龙",
+      "match": "related"
+    }
   },
   {
     "id": 2061,
@@ -30891,7 +31390,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "角地价值最高、边次之、中腹最次，是布局选点的基本标尺。",
     "basis": "依据：金角银边 162 次、金角银边草肚皮 90 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1quLB6yEbL",
+      "bvid": "BV1quLB6yEbL",
+      "title": "【马到成功】野狐8级第二十九局 对方乱下",
+      "match": "related"
+    }
   },
   {
     "id": 2062,
@@ -30911,7 +31415,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "连写 9 次的「金角银边草肚皮先占角再占边」，正是从角到边再到中腹的顺序。",
     "basis": "依据：修正后字幕连写「金角银边草肚皮先占角再占边」9 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1fkfyBBE3c",
+      "bvid": "BV1fkfyBBE3c",
+      "title": "【马到成功】野狐10级第八局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2063,
@@ -30931,7 +31440,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "中腹是「草肚皮」，价值低于角边，开局急着围中腹容易吃亏。",
     "basis": "依据：金角银边 162 次，常与「草肚皮」连说 110 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1NRrPB4ELa",
+      "bvid": "BV1NRrPB4ELa",
+      "title": "【金蛇狂舞】野狐5级第四十六局 草肚皮",
+      "match": "related"
+    }
   },
   {
     "id": 2064,
@@ -30951,7 +31465,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "拐头把棋连成厚形后，气与劲都足，故称「力大如牛」。",
     "basis": "依据：修正后字幕「棋拐一头力大如牛」63 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1YBW36JEnx",
+      "bvid": "BV1YBW36JEnx",
+      "title": "【野狐1段力大如牛】第三百三十八局 中央挖断",
+      "match": "related"
+    }
   },
   {
     "id": 2065,
@@ -30971,7 +31490,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "这句口诀是对「拐头」这一手的价值判断，常紧接在拐头之后脱口而出。",
     "basis": "依据：修正后字幕「棋拐一头力大如牛」63 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1YBW36JEnx",
+      "bvid": "BV1YBW36JEnx",
+      "title": "【野狐1段力大如牛】第三百三十八局 中央挖断",
+      "match": "related"
+    }
   },
   {
     "id": 2066,
@@ -30991,7 +31515,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "中腹「收腹」效率低，反复经营也难成大空，应回到角边大场。",
     "basis": "依据：修正后字幕「两番收腹成犹小」16 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1LMAqzWEhR",
+      "bvid": "BV1LMAqzWEhR",
+      "title": "围棋小知识—两番收腹成尤小（1）",
+      "match": "related"
+    }
   },
   {
     "id": 2067,
@@ -31011,7 +31540,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "与「金角银边草肚皮」一脉相承，强调先角边、后中腹。",
     "basis": "依据：修正后字幕「两番收腹成犹小」16 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1LMAqzWEhR",
+      "bvid": "BV1LMAqzWEhR",
+      "title": "围棋小知识—两番收腹成尤小（1）",
+      "match": "related"
+    }
   },
   {
     "id": 2068,
@@ -31031,7 +31565,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "已有两子立起作依托，拆三是最匹配的舒展棋形。",
     "basis": "依据：修正后字幕「立二拆三」543 次，为出现最多的棋理口诀",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1dfLQ6mE7Y",
+      "bvid": "BV1dfLQ6mE7Y",
+      "title": "【野狐3段弃子争先】第一百三十五局 立二拆四",
+      "match": "related"
+    }
   },
   {
     "id": 2069,
@@ -31051,7 +31590,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「立二」是前提，「拆三」是后续，二者配套使用。",
     "basis": "依据：修正后字幕「立二拆三」543 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1dfLQ6mE7Y",
+      "bvid": "BV1dfLQ6mE7Y",
+      "title": "【野狐3段弃子争先】第一百三十五局 立二拆四",
+      "match": "related"
+    }
   },
   {
     "id": 2070,
@@ -31071,7 +31615,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "依托只有一子，拆得太宽容易被打入，故拆二。",
     "basis": "依据：修正后字幕「立一拆二」11 次，远少于「立二拆三」543 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1BRfEBeEkW",
+      "bvid": "BV1BRfEBeEkW",
+      "title": "【马到成功】野狐10级第五局 围空赢棋",
+      "match": "related"
+    }
   },
   {
     "id": 2071,
@@ -31091,7 +31640,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "立子越多依托越厚，可拆得越宽；反之须收窄。",
     "basis": "依据：立二拆三 543 次、立一拆二 11 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1dfLQ6mE7Y",
+      "bvid": "BV1dfLQ6mE7Y",
+      "title": "【野狐3段弃子争先】第一百三十五局 立二拆四",
+      "match": "related"
+    }
   },
   {
     "id": 2072,
@@ -31111,7 +31665,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「大场」指全盘最开阔、价值最高的选点，是布局大局观的核心。",
     "basis": "依据：修正后字幕「先占大场」506 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2073,
@@ -31131,7 +31690,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "局部可暂时放一放，先去占全盘更大的地方。",
     "basis": "依据：修正后字幕「脱先占大场」297 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2074,
@@ -31151,7 +31715,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "两句连写 231 次，是 UP 主布局阶段最典型的口播链。",
     "basis": "依据：修正后字幕连写「脱先占大场棋从宽处行」231 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1snkyzdEFt",
+      "bvid": "BV1snkyzdEFt",
+      "title": "腾讯5级第三十局 脱先占大场",
+      "match": "related"
+    }
   },
   {
     "id": 2075,
@@ -31171,7 +31740,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「宽处」即发展空间大的方向，与「全盘最大」互为注解。",
     "basis": "依据：修正后字幕「棋从宽处行」452 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1xzzKBtEm9",
+      "bvid": "BV1xzzKBtEm9",
+      "title": "棋从宽处行",
+      "match": "related"
+    }
   },
   {
     "id": 2076,
@@ -31191,7 +31765,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "先定方向（宽处），再定选点（全盘最大），构成完整判断链。",
     "basis": "依据：修正后字幕连写「棋从宽处行哪里全盘最大」20 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uFxY6kECR",
+      "bvid": "BV1uFxY6kECR",
+      "title": "【野狐1段力大如牛】第三百二十九局 小飞宽枷",
+      "match": "related"
+    }
   },
   {
     "id": 2077,
@@ -31211,7 +31790,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "挂对方的角、守自己的角，合起来是布局最先要处理的事。",
     "basis": "依据：修正后字幕连写「挂角守角全盘最大」116 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1jYtB6GEMt",
+      "bvid": "BV1jYtB6GEMt",
+      "title": "【野狐3段弃子争先】第一百九十七局 藏着一只眼",
+      "match": "related"
+    }
   },
   {
     "id": 2078,
@@ -31231,7 +31815,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "挂角之后按定式定型，是开局最常见的处理流程。",
     "basis": "依据：修正后字幕连写「开局先挂角走定式」58 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1f5aw6pEC2",
+      "bvid": "BV1f5aw6pEC2",
+      "title": "围棋十大定式：星位尖顶定式",
+      "match": "related"
+    }
   },
   {
     "id": 2079,
@@ -31251,7 +31840,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "点三三是侵角、取地的经典下法，也是 videos 标题里的高频词。",
     "basis": "依据：修正后字幕「点三三」440 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AVhC6GEMZ",
+      "bvid": "BV1AVhC6GEMZ",
+      "title": "围棋十大定式：星位点三三",
+      "match": "related"
+    }
   },
   {
     "id": 2080,
@@ -31271,7 +31865,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "点三三直接深入角部，与挂角同属处理角部的布局方法。",
     "basis": "依据：修正后字幕连写「点三三也属于挂角的一种」8 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV15Sny6gEhq",
+      "bvid": "BV15Sny6gEhq",
+      "title": "腾讯5级第十四局  大飞守角点三三",
+      "match": "related"
+    }
   },
   {
     "id": 2081,
@@ -31291,7 +31890,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "遇到方形棋形时要留意点入这一要点。",
     "basis": "依据：修正后字幕「逢方必点」102 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1p6tt6oEvj",
+      "bvid": "BV1p6tt6oEvj",
+      "title": "【野狐3段弃子争先】第一百九十五局   逢方必点",
+      "match": "related"
+    }
   },
   {
     "id": 2082,
@@ -31311,7 +31915,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "对方靠时，扳是最直接的应对手法之一。",
     "basis": "依据：修正后字幕「逢靠必扳」157 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1RgwkzYEir",
+      "bvid": "BV1RgwkzYEir",
+      "title": "【马到成功】野狐9级第一局 逢靠必扳",
+      "match": "related"
+    }
   },
   {
     "id": 2083,
@@ -31331,7 +31940,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "对方二子头是局部筋所，扳住能压制其发展。",
     "basis": "依据：修正后字幕「二子头必扳」113 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1xCHL6yEqu",
+      "bvid": "BV1xCHL6yEqu",
+      "title": "围棋常见棋型：二子头必扳",
+      "match": "related"
+    }
   },
   {
     "id": 2084,
@@ -31351,7 +31965,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "连写 13 次，讲的是扳之后的后续连环手段。",
     "basis": "依据：修正后字幕连写「二子头必扳扳完可以连扳」13 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1xCHL6yEqu",
+      "bvid": "BV1xCHL6yEqu",
+      "title": "围棋常见棋型：二子头必扳",
+      "match": "related"
+    }
   },
   {
     "id": 2085,
@@ -31371,7 +31990,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "一子兼顾两处是子效最高的体现，但字幕中出现不多。",
     "basis": "依据：修正后字幕「一子两用」17 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1y1V86cEqb",
+      "bvid": "BV1y1V86cEqb",
+      "title": "【野狐3段弃子争先】第一百一十六局 杀大龙计算",
+      "match": "related"
+    }
   },
   {
     "id": 2086,
@@ -31391,7 +32015,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "声东击西是声张与实取分离的战术，也是标题常见词。",
     "basis": "依据：修正后字幕「声东击西」152 次，标题出现 8 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV11hTT6SEz5",
+      "bvid": "BV11hTT6SEz5",
+      "title": "【野狐3段弃子争先】第一百四十六局 声东击西",
+      "match": "related"
+    }
   },
   {
     "id": 2087,
@@ -31411,7 +32040,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "尖顶是角部常见定式下法，后面常接拆边或小跳。",
     "basis": "依据：修正后字幕「尖顶定式走起来」93 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1q1XjB3E7X",
+      "bvid": "BV1q1XjB3E7X",
+      "title": "【马到成功】野狐9级第十局 打入做活",
+      "match": "related"
+    }
   },
   {
     "id": 2088,
@@ -31431,7 +32065,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "这些都是修正后字幕中真实连写的后续定式流程。",
     "basis": "依据：连写「尖顶定式走起来黑棋立二拆三」13 次、「白棋小跳」12 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1G1o5BMEK5",
+      "bvid": "BV1G1o5BMEK5",
+      "title": "【马到成功】野狐8级第六局 保住优势",
+      "match": "related"
+    }
   },
   {
     "id": 2089,
@@ -31451,7 +32090,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「叫吃」是字幕里出现最多的术语，AI 常误写作「教师」「叫池」等。",
     "basis": "依据：修正后字幕「叫吃」5376 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uuMt6JE5w",
+      "bvid": "BV1uuMt6JE5w",
+      "title": "【野狐3段弃子争先】第一百五十五局 五五占角",
+      "match": "related"
+    }
   },
   {
     "id": 2090,
@@ -31471,7 +32115,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "征子是一路打吃追击，直到对方无法逃脱。",
     "basis": "依据：修正后字幕「征子」320 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1QTFvzvEGJ",
+      "bvid": "BV1QTFvzvEGJ",
+      "title": "【金蛇狂舞】野狐5级第五十四局 征子有利",
+      "match": "related"
+    }
   },
   {
     "id": 2091,
@@ -31491,7 +32140,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "对方若接回反而被提，故称接不归。",
     "basis": "依据：修正后字幕「接不归」129 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1ccJQ6AEGj",
+      "bvid": "BV1ccJQ6AEGj",
+      "title": "腾讯5级第十局   接不归",
+      "match": "related"
+    }
   },
   {
     "id": 2092,
@@ -31511,7 +32165,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "倒扑是先弃一子、待对方提后反提回来的手筋。",
     "basis": "依据：修正后字幕「倒扑」70 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1AoNt6iEWs",
+      "bvid": "BV1AoNt6iEWs",
+      "title": "【野狐3段弃子争先】第一百六十二局 小飞宽枷",
+      "match": "related"
+    }
   },
   {
     "id": 2093,
@@ -31531,7 +32190,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "双活是共用气、彼此无法提子的特殊共存状态。",
     "basis": "依据：修正后字幕「双活」181 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1TkKr67Eu8",
+      "bvid": "BV1TkKr67Eu8",
+      "title": "【野狐3段弃子争先】第一百六十七局 不是双活",
+      "match": "related"
+    }
   },
   {
     "id": 2094,
@@ -31551,7 +32215,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "闷杀靠紧气封住对方出路而完成攻杀。",
     "basis": "依据：修正后字幕「闷杀」71 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1DMTy6cE6z",
+      "bvid": "BV1DMTy6cE6z",
+      "title": "【马到成功】野狐7级第四十五局 围住角空",
+      "match": "related"
+    }
   },
   {
     "id": 2095,
@@ -31571,7 +32240,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "透点是点入棋形急所的手筋，AI 常误写作「偷点」。",
     "basis": "依据：修正后字幕「透点」105 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1uoN168EEo",
+      "bvid": "BV1uoN168EEo",
+      "title": "【马到成功】野狐7级第五十三局 三路打入",
+      "match": "related"
+    }
   },
   {
     "id": 2096,
@@ -31591,7 +32265,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「脱先」是布局取舍的常用词，AI 常误写作「脱线」「脱险」等。",
     "basis": "依据：修正后字幕「脱先」1134 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV18wVo6LE5g",
+      "bvid": "BV18wVo6LE5g",
+      "title": "【野狐3段弃子争先】第一百一十九局 学会脱先",
+      "match": "related"
+    }
   },
   {
     "id": 2097,
@@ -31611,7 +32290,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "「挂角守角全盘最大」，是开局角部攻防的两面。",
     "basis": "依据：修正后字幕「挂角」1385 次、「守角」664 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1VzUfzhECY",
+      "bvid": "BV1VzUfzhECY",
+      "title": "【围棋直播课】5级-1级，挂角守角",
+      "match": "related"
+    }
   },
   {
     "id": 2098,
@@ -31631,7 +32315,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "一攻一守，是中盘经营实空与侵消对方的基本手段。",
     "basis": "依据：修正后字幕「打入」1137 次、「围空」94 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1gLJP67Ep3",
+      "bvid": "BV1gLJP67Ep3",
+      "title": "【野狐3段弃子争先】第一百三十二局 三连星打入",
+      "match": "related"
+    }
   },
   {
     "id": 2099,
@@ -31651,7 +32340,12 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "缠绕进攻不是只盯一块，而是借攻带牵制周边。",
     "basis": "依据：修正后字幕「缠绕进攻」134 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1m2ZjBMEpe",
+      "bvid": "BV1m2ZjBMEpe",
+      "title": "【野狐2段缠绕进攻】第二百二十二局 杀另一块",
+      "match": "related"
+    }
   },
   {
     "id": 2100,
@@ -31671,6 +32365,11 @@ window.GO_QUIZ_BANK_1000 = [
     ],
     "explanation": "手筋强调局部一手的最高效率，如倒扑、透点、接不归等。",
     "basis": "依据：修正后字幕「手筋」302 次",
-    "source": null
+    "source": {
+      "url": "https://www.bilibili.com/video/BV1Y3VH6HEQT",
+      "bvid": "BV1Y3VH6HEQT",
+      "title": "【野狐3段弃子争先】第一百一十五局 高段手筋",
+      "match": "related"
+    }
   }
 ];
