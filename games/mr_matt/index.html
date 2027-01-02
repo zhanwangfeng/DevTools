@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Matt 吃苹果小游戏 - codejson.cn</title>
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?97abb4f3251f4cef59d6f3b8d246473c";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2924816368457956"
+    crossorigin="anonymous">
+  </script>
+  <style>
+    :root {
+      --bg: #0a0d16;
+      --panel: #121826;
+      --line: rgba(140, 170, 220, .2);
+      --ink: #eef2ff;
+      --muted: #98a4c2;
+      --green: #6ee34a;
+      --gold: #ffd84a;
+      --red: #ff5a5a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(45, 110, 60, .22), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 15% 85%, rgba(40, 70, 130, .18), transparent 70%),
+        var(--bg);
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    a { color: inherit; }
+    .top-bar {
+      width: 100%; max-width: 720px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px;
+      color: #c7cbe8; text-decoration: none; font-size: 13px;
+      background: rgba(20, 22, 48, .72); border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .nav-back:hover { color: #fff; border-color: rgba(110, 227, 74, .6); }
+    .version {
+      padding: 7px 13px; border-radius: 999px;
+      color: #9ba2c6; font-size: 12px; letter-spacing: .5px;
+      background: rgba(20, 22, 48, .72); border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      pointer-events: none; user-select: none;
+    }
+    .hero { text-align: center; max-width: 720px; margin: 0 0 18px; }
+    .hero .eyebrow {
+      display: inline-block; font-size: 12px; letter-spacing: 2px;
+      color: var(--green); border: 1px solid rgba(110, 227, 74, .35);
+      background: rgba(110, 227, 74, .08); border-radius: 999px;
+      padding: 4px 12px; margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px); margin: 0 0 8px;
+      font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(90deg, #fff, #b9f79d, #ffd84a);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .layout { width: 100%; max-width: 720px; }
+    .card {
+      background: rgba(18, 24, 38, .82);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stage-card { display: flex; flex-direction: column; gap: 12px; }
+    .level-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .level-info {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .level-index {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      color: var(--green); white-space: nowrap;
+    }
+    .level-name {
+      max-width: 100%;
+      font-size: clamp(14px, 2.2vw, 18px); font-weight: 700;
+      letter-spacing: .5px; color: var(--ink);
+      text-shadow: 0 0 18px rgba(110, 227, 74, .2);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .btn {
+      border: 1px solid var(--line); background: rgba(30, 38, 58, .9);
+      color: var(--ink); border-radius: 8px; padding: 7px 12px;
+      font-size: 13px; cursor: pointer; white-space: nowrap;
+      transition: background .15s, border-color .15s;
+    }
+    .btn:hover:not(:disabled) { background: rgba(46, 58, 88, .95); border-color: rgba(110, 227, 74, .5); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .board-frame {
+      position: relative; width: 100%; max-width: 720px; margin: 0 auto;
+      border: 1px solid rgba(140, 170, 220, .28);
+      border-radius: 10px; overflow: hidden; background: #000;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .45);
+    }
+    canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: manipulation; cursor: pointer; }
+    .stage-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .stage-tools-right { display: flex; align-items: center; gap: 8px; }
+    kbd {
+      display: inline-block; padding: 1px 5px; border-radius: 4px;
+      background: #1e2638; border: 1px solid var(--line);
+      color: var(--ink); font-size: 11px; font-family: inherit;
+    }
+    .modal {
+      position: fixed; inset: 0; z-index: 40;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(4, 6, 18, .78); backdrop-filter: blur(6px);
+    }
+    .modal.show { display: flex; }
+    .modal-panel {
+      width: min(640px, 100%); max-height: min(86vh, 760px);
+      display: flex; flex-direction: column;
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border-bottom: 1px solid var(--line);
+    }
+    .modal-head h2 { margin: 0; font-size: 16px; color: var(--gold); }
+    .modal-close {
+      appearance: none; width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .06);
+      color: var(--muted); font-size: 14px; cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; border-color: rgba(110, 227, 74, .6); }
+    .modal-body {
+      padding: 16px 18px 22px; overflow-y: auto;
+      font-size: 13px; line-height: 1.75; color: var(--muted);
+    }
+    .modal-body p { margin: 0 0 12px; }
+    .modal-body h3 { font-size: 13px; margin: 14px 0 6px; color: #cfe0ff; }
+    .modal-body ul { margin: 0; padding-left: 18px; }
+    .modal-body li { margin: 3px 0; }
+    .welcome-modal {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .welcome-modal.hidden { display: none; }
+    .welcome-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(3, 9, 18, .86); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .welcome-dialog {
+      position: relative; width: min(420px, 100%);
+      padding: 34px 28px 30px; text-align: center;
+      border: 1px solid rgba(110, 227, 74, .35); border-radius: 20px;
+      background: linear-gradient(160deg, #162030, #0e1420);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
+      animation: riseIn .4s ease both;
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    .welcome-eyebrow { margin: 0 0 14px; font-size: 10px; letter-spacing: 4px; color: var(--green); }
+    .welcome-dialog h2 { margin: 0 0 14px; font-size: 21px; font-weight: 700; letter-spacing: 2px; color: var(--ink); }
+    .welcome-desc { margin: 0 0 26px; font-size: 13px; line-height: 1.9; color: var(--muted); }
+    .welcome-confirm {
+      width: 100%; padding: 13px;
+      border: 1px solid rgba(110, 227, 74, .5); border-radius: 12px;
+      background: rgba(110, 227, 74, .18); color: var(--green);
+      font: inherit; font-size: 14px; letter-spacing: 3px; cursor: pointer;
+      transition: background .2s;
+    }
+    .welcome-confirm:hover { background: rgba(110, 227, 74, .3); }
+    .ad-container { margin-top: 24px; width: 100%; display: flex; justify-content: center; min-height: 90px; }
+    .ad-container ins { display: block; width: 720px; max-width: 100%; min-height: 90px; }
+    .ad-sidebar { position: fixed; top: 50%; transform: translateY(-50%); width: 160px; height: 600px; z-index: 5; }
+    .ad-sidebar.ad-left { left: calc((100vw - 720px) / 2 - 175px); }
+    .ad-sidebar.ad-right { right: calc((100vw - 720px) / 2 - 175px); }
+    @media (max-width: 1180px) { .ad-sidebar { display: none; } }
+    @media (max-width: 560px) {
+      .level-bar { gap: 6px; }
+      .level-bar .btn { padding: 7px 8px; font-size: 12px; }
+      .level-name { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="top-bar">
+  <a class="nav-back" href="../">← 返回游戏合集</a>
+  <div class="version">v1.0</div>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">经典老游戏回顾 · 1996</div>
+  <h1>Mr. Matt · 吃苹果</h1>
+</header>
+
+<div class="layout">
+  <section class="card stage-card">
+    <div class="level-bar">
+      <button class="btn" id="btnPrev" type="button" title="上一关 (Q)">‹ 上一关</button>
+      <div class="level-info">
+        <span class="level-index" id="levelIndex">第 1 / 35 关</span>
+        <div class="level-name" id="levelLabel">Easy One ① Milk Run</div>
+      </div>
+      <button class="btn" id="btnNext" type="button" title="下一关 (P)">下一关 ›</button>
+    </div>
+    <div class="board-frame">
+      <canvas id="board" width="1240" height="720"></canvas>
+    </div>
+    <div class="stage-tools">
+      <button class="btn" id="btnHelp" type="button" title="帮助与操作规则">? 帮助</button>
+      <div class="stage-tools-right">
+        <button class="btn" id="btnSound" type="button" title="关闭音效">🔊 音效</button>
+        <button class="btn" id="btnRestart" type="button" title="重开本关 (R)">↻ 重开</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="helpModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <h2 id="helpTitle">帮助与操作规则</h2>
+      <button class="modal-close" id="btnHelpClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>致敬 Windows 95 时代的经典推石解谜：控制小人在草丛中穿行，吃掉全部苹果，避开滚落的石头。本页共还原原版 7 大关、35 张初始地图。</p>
+      <h3>键盘操作</h3>
+      <ul>
+        <li><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动一格</li>
+        <li><kbd>Q</kbd> 上一关 · <kbd>P</kbd> 下一关</li>
+        <li><kbd>Shift</kbd> 按住进入 10% 慢速</li>
+        <li><kbd>R</kbd> 重开本关</li>
+        <li>移动端：点击同行或同列的目标格，自动逐格移动过去</li>
+      </ul>
+      <h3>通关规则</h3>
+      <ul>
+        <li>草地与苹果踩过即消失，吃掉最后一个苹果过关并自动进入下一关</li>
+        <li>石头下方为空地时会持续下落，落到石块上则优先向左、其次向右滑落</li>
+        <li>左右可推动后方为空地的石头；石头下落期间禁止移动</li>
+        <li>被石头砸中即游戏结束，按 <kbd>R</kbd> 重来</li>
+      </ul>
+      <h3>关于 Mr. Matt</h3>
+      <p>Mr. Matt 由 J. Andrzej Wrotniak 于 1996 年推出，是 Windows 95 时代风靡一时的 Boulder Dash 类休闲解谜游戏。玩家扮演小人在地下洞穴挖开草丛、收集苹果，同时提防滚落的石块。</p>
+      <h3>关卡来源</h3>
+      <p>本页按原版 Easy One、Easy Too、Apple Town、Djamdjak Rules!、Concrete Dessert、Lotsa Stones、Try This! 七个系列整理，共 35 张初始地图，逐格还原草地、红砖、石块、苹果与小人。</p>
+      <h3>怀旧小提示</h3>
+      <p>石头不只是障碍：先移开它下方的草，让它滚落堵路或借左右侧滑绕开石块，往往是少走弯路的关键。走错一步被石头压住，就只能重开本关了。</p>
+    </div>
+  </div>
+</div>
+
+<div class="welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-label="开始 Mr. Matt" aria-hidden="false">
+  <div class="welcome-backdrop" aria-hidden="true"></div>
+  <div class="welcome-dialog">
+    <p class="welcome-eyebrow">MR. MATT · 1996</p>
+    <h2>准备开始吃苹果？</h2>
+    <p class="welcome-desc">点击开始以启用原版音效<br />吃掉全部苹果，小心滚落的石头</p>
+    <button class="welcome-confirm" id="welcomeConfirm" type="button">开始游戏</button>
+  </div>
+</div>
+
+<div class="ad-container">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-2924816368457956"
+       data-ad-slot="1214720725"
+       data-ad-format="horizontal"
+       data-full-width-responsive="true"></ins>
+</div>
+<div class="ad-sidebar ad-left">
+  <ins class="adsbygoogle"
+       style="display:block;width:160px;height:600px"
+       data-ad-client="ca-pub-2924816368457956"
+       data-ad-slot="1762299452"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+</div>
+<div class="ad-sidebar ad-right">
+  <ins class="adsbygoogle"
+       style="display:block;width:160px;height:600px"
+       data-ad-client="ca-pub-2924816368457956"
+       data-ad-slot="7345798624"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+</div>
+
+<script>
+    // 31 x 18 地图：. 草地  # 红砖  O 石头  A 苹果  P 小人  _ 空地
+    // 内嵌关卡数据（与 levels/screen.N 一致，供 file:// 直接打开时使用）
+    const EMBEDDED_LEVELS = [{"file":"screen.1","name":"Easy One ① Milk Run","group":"Easy One","rows":["AAAOOOO..#AAAAAA#AO#......OAAAA","AAOOOO...#AAAAAA#AO#.....OOOAAA","AOOOO....#OOOOOO#AO#....OOOOOAA","OOOO.....#OOOOOO#AO#...OOO.AAAA","OOO......#.O....#AO#..OOO#.#OOO","OO..OOO..#.O....#AO#..####.####","O...OOO..#.O..O.#AO#OOOOOOOOOOO","....AAA..#.O..O.#AO#...........",".........#.O..O##AO#...........","OOOOOOOO.#.O..##OAO............","..AAA....#.....................",".........####...############..#",".........#OOOOOOOOOOOOOOOOOOOOO","########.#......#OOOOAAOOOO#...","AAAAAAA#.#......#OOOOOOOOOO#...","OOOOOOO#.#......#####..#####...",".........#..P..................","..............................."]},{"file":"screen.2","name":"Easy One ② Easy Two","group":"Easy One","rows":["AAOOOOOO.......#AAAAAAAAAAAAAAA","AOOOOOO........#OOOOOOOOOOOOOOO","OOOOOO.........#OOOOOOOOOOOOOOO","OOOOO..........#OOOOOOOOOOOOOOO","OOOO...........#OOOOOOOOOOOOOOO","OOO............#...............","OO.........#####...............","O.......####OOO#...............","........#OAOAOO#...............",".OOOOOO.#AAAAAA................",".OOOOOO..AAOOAA#OOOOOOOOOOOOOOO",".........AAOOAA#OOOOOOOOOOOOOOO",".........AAAAAA#OOOOOOOOOOOOOOO","#########################....##",".....AAA.....#...#.............",".....OOO.....#.P.#.............","AOOOOOOOOOOOOO...OOOOOOOOOOOOOA","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]},{"file":"screen.3","name":"Easy One ③ Try a Little Harder","group":"Easy One","rows":["AAOOOOOOAAAAAAA#OOOOOOOOOOOOOOO","AOOOOOO.OOOOOOO#AAAAAAAAAAAAAAA","OOOOOO.........#OOOOOOOOOOOOOOO","OOOOO..........#OOOOOOOOOOOOOOO","OOOO...........#OOOOOOOOOOOOOOO","OOO............#OOOOOOOOOOOOOOO","OO.........#####...............","O.......####OOO#...............","........#AAAAAA#...............","........#AAAAAA................","OOOOOOOOOOOOOOO#...............","OOOOOOOOOOOOOOO#OOOOOOOOOOOOOOO","OOOOOOOOOOOOOOO#OOOOOOOOOOOOOOO","##..#######################..##",".....AAA.....#...#.............",".....OOO.....#.P.#.............",".OOOOOOOOOOOOO...OOOOOOOOOOOOO.","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]},{"file":"screen.4","name":"Easy One ④ You can make it","group":"Easy One","rows":["AAAAAA.#AAOOOOOAAOOOOOOA#...OOO","OOOOOO.#AOOOOOOAOOOOOOOO#..O#OO","OOOOOO.#OOOOOOOAAOOAOOOO#.OA#OA","OOAAOO.#OOOAOOOAOOOAOOOO#.OA#OA","OOAAOO.#OOOOOOOAAOOOOOOO#.OO#OO","OOOOOO.#OOOOOOOAOOO.AOO.#.OO#OO","OOOOOO.#......OAAO......#..O#OO","OO..OO.#......OAOO......#..O#OO","OO..OO....A.A.OAAO......#...#OO","..............OAOO..........#.O","..A...A#######OAAO###########.O","...OOO..#OO...OAOO.....P#.....O","OOO..O..#AA...OAAO......#.....O","...A..A.#.....OAOO......#.....O","A.O.AO........OAAO............O",".OOOOAO.#.....O..O......#.....O","....OO..#...............#.....O","..A.....#...............#......"]},{"file":"screen.5","name":"Easy Too ① Take A Walk","group":"Easy Too","rows":["AAAOOOOOO#AAAAAA#AO#......OAAAA","AAOOOOOO.#AAAAAA#AO#.....OOOAAA","AOOOOOO..#OOOOOO#AO#....OOOOOAA","OOOOOO...#OOOOOO#AO#...OOOOAAAA","OOOOO....#.OOOOO#AO#..OOO#O#OOO","OOOOOOO..#.O....#AO#..A###O####","OOO.OOO..#.O..O.#AO#OOOOOOOOOOO","OO..AAA..#.O..O.#AO#...........","O........#.O..O##AO#.OOO.......","OOOOOOOO.#.O..##OAO..AAA.......","..AAA....#..O..................",".........####...A###########..A","....O..O.#OOOOOOOOOOOOOOOOOOOOO","########.#......#OOOOAAOOOO#...","AAAAAAA#.#......#OOOOOOOOOO#...","OOOOOOO#.#......#####OO#####...",".........#..P..................","OOOOOOOO......................."]},{"file":"screen.6","name":"Easy Too ② Keep Packing","group":"Easy Too","rows":["AAOOOOOO.......#AAAAAAAAAAAAAAA","AOOOOOO........#OOOOOOOOOOOOOOO","OOOOOO.........#OOOOOOOOOOOOOOO","OOOOO..........#OOOOOOOOOOOOOOO","OOOO...........#OOOOOOOOOOOOOOO","OOO............#...............","OO#........#####...............","........####OOO#...............","........#OAOAOO#...............","OOOOOOO.#OAAAAA................","OOOOOOO..OAOOAA#OOOOOOOOOOOOOOO","O........AAOOAA#OOOOOOOOOOOOOOO","OO.O.O...OAAAAA#OOOOOOOOOOOOOOO","#########################....##",".....AAA.....#...#........OO...",".....OOO.....#.P.#.......OOOO..","AOOOOOOOOOOOOO...OOOOOOOOOOOOOA","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]},{"file":"screen.7","name":"Easy Too ③ Drop It In","group":"Easy Too","rows":["AAOOOOOOAAAAAAA#OOOOOOOOOOOOOOO","AOOOOOOOOOOOOOO#AAAAAAAAAAAAAAA","OOOOOOOOOOOOOOO#OOOOOOOOOOOOOOO","OOOOO..........#OOOOOOOOOOOOOOO","OOOO...........#OOOOOOOOOOOOOOO","OOO............#OOOOOOOOOOOOOOO","OO......OOO#####...............","O.......####OOO#...............","........#AAAAAA#...O.......O...","OOOOOOOO#AAAAAA...OOO.....OOO..","OOOOOOOOOOOOOOO#.OOOOO...OOOOO.","OOOOOOOOOOOOOOO#OOOOOOOOOOOOOOO","OOOOOOOOOOOOOOO#OOOOOOOOOOOOOOO","##..#######################..##","....OAAAO....#...#....OOO......",".....OOO.....#.P.#.............",".OOOOOOOOOOOOO...OOOOOOOOOOOOO.","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]},{"file":"screen.8","name":"Easy Too ④ You can box it","group":"Easy Too","rows":["AAAAAA.#AAOOOOOAAOOOOOOA#.OAOOO","OOOOOO.#AOOOOOOAOOOOOOOO#.OA#OO","OOOOOO.#OOOOOOOAAOOAOOOO#.OO#OA","OOAAOO.#OOOAOOOAOOOAOOOO#.OO#OA","OOAAOO.#OOOOOOOAAOOOOOOO#.OO#OO","OOOOOO.#OOOOOOOAOOO.AOO.#.OO#OO","OOOOOO.#OOOOOOOAAO......#..O#OO","OO..OO.#......OAOO....O.#..O#OO","OO..OO....A.A.OAAO......#O..#OO","OO.......O.O..OAOO..........#.O","OOA...A#######OAAO###########.O","...OOO..#OO...OAOO.....P#.....O","OOO..O..#AA...OAAO......#.....O","...A..A.#.....OAOO......#OOOO.O","A.O.AO.......OOAAOO...........O",".OOOOAO.#....OO..OO.....A.O.O.O","....OO..#...............#.....O","OOA.....#.....OOOO......#......"]},{"file":"screen.9","name":"Apple Town ① The Market","group":"Apple Town","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","OO#####A#####A#####A#####A#####","OOAAAAAOOOOOOOOOOOOOAAAAAOAAAAA","OOAAAAA.AAAAA.AAAAA.AAAAA.AAAAA","O.AAAAA.AAAAA.AAAAA.AAAAA.AAAAA","O.#####.#####.#####.#####.#####","O.OAAAAOOOOOOAOOOOOAAAAAAAAAAAA","O.AAAAAOAAAAAAAAAAAAOOOOOAOOOOO","O######O#####.#####.#####A#####","OAAAAAAOAAAAAOAAAAAOOOOOOAAAAAA","OAAAAAAOAAAAA.......AAAAAAAAAAA","..#####O#####O#####O#####O#####",".....#AOA#.....................",".....#AOA#......OOOOOO...___...",".....#AOA#......OOOOOO..._P_...",".....AAAAA......OAA.AA...___...","....#AAAAA######AAAAAAA########"]},{"file":"screen.10","name":"Apple Town ② Apple Bins","group":"Apple Town","rows":["AAOAAOAAAOAAOAAAAAAAAAAAAAAAOAA","O#OOOOOOOOOOOOOOOOOOOOOOOOOOOOA","O#OOOOOOOOOOO###AAOOOOOOOOOOOOA","O#OOOOOOOOOOO##AOOAOOOOOOOOOOO#","O#OOOOAAAOOOO#AOOOOAOOOOOOOOOO#","O#OOOOAAAOOOOAOOOOOOAOOOOOOOOO#","OAOOOOAAAOOOOAOO..OOAAOOOOOOOO#","OAOAAOAAAOAAOAO....O##AAAAAAOO.","AAOAAOAAAOAAOA........OOOOOAOO.","AAOAAOAAAOAAOA........OOOOOAOA.","AAOAAOAAAOAAOA........OOOOOAOA.","AAOAAOAAAOAAOA.............AOA.","AAOAAOAAAOAAOA.............AOA.","AAOAAOAAAOAAOA.............AOA#","AAAAAAAAAAAAAA.............AAA.","OOOOOOOOOOOOOO.............OOO.","...............................","..........................._P_."]},{"file":"screen.11","name":"Apple Town ③ No Sweat, Charlie!","group":"Apple Town","rows":["..OO..OOOOOOOOOOOOOOOOOOOOOOOOO","..OO..OOOOOOOOOOOOOOOOOOOOOOOOO",".AOO..OOOOOOOOOOOOOOOOOOOOOOOOO",".AOO..OOOOOOOOOOOOOOOOOOOOOOOOO",".AO...OOOOOOOOOOOOOOOOOOOOOOOOO",".AO#....................OOOOOOO",".AO###.#.#.#.#.#.#.#.#.#OOOOOOO",".AO#A#..................OOOOOOO",".AO#A####...............OOOOOOO",".AO#AAAA##..............OAAAAAO",".AO#AAAAA####...........OOOOOOO",".AO#OOOOOOOO##..........A.....A",".AO#OOOOOOOOO#####......AOOOOOA",".AO#.............#######A#####A",".AO#..O..O..O..O..O..O..O..O..O",".AA#..OAAOAAOAAOAAOAAOAAOAAOAAO",".####AA##O##O##O##O##O##O##O##O","..............................P"]},{"file":"screen.12","name":"Apple Town ④ Guy the Apple Man","group":"Apple Town","rows":[".......OOOOOO......O#.AOOOOOO..","......OAAAAAAO.....O#.OOOOOOO..","......OAOOOOAO.....O#..OOOOOO..","..OOOOOAOAAOAOOOO..OO..AAAAAA..","..OOOOOAOOOOAOOOO..O#########OO",".OAAAAAAAAAAAAAAAO.OOAAAAAAAAOO","..OOOOOAOOOOAOOOO..OOOOOOOOOOOO","......OAOAAOAO.....O.AAAAAAAAOO","......OAOOOOAO.......########OO","......OAAAAAAO.......OOOOOOOOOO","......O______O......AOOOOOOOOOO","...OOOOOOOOOOOOOO...#OOOOOOOOOO","..OAAAAAAAAAAAAAAO..#..........","...OOO.OOOOOOOOOO...#..........",".............OO.....#..........","#####...A###OOOA#####....___...","............O.OOOOAO#...._P_...","...................A#....___..."]},{"file":"screen.13","name":"Apple Town ⑤ The Attic","group":"Apple Town","rows":["OO#....................AOOAOAAA","OO#OOOOOOOOOOOOOOOOOOOOOOAAAAAA","OO#OOOOOOOOOOOOOOOOOOOOOOAAA###","OO#.....................O##OAOO","OO#.AAAAAAAAAAAAAAAAAAA.OOOOOAO","AO#.AOOOOOOOOOOOOOOOOOO.OOOOOOA","AAO..OOOOOOOOOOOOOOOOOO.OOOOOOO","AA#O..............AA....O......","AA#AO............AA.....O......","AA#AAO##########AA######O######","AA#AAAOOOOOOOOOAAOOOOOOOAOOOOOO","AA#AAAAOOOOOOOAAOOOOOOOOOOOOOOO","AA#AAAAAOOOOOA.................","AA#AAAAAAO.OA..................","AA#AAAAAAAOA...................","AA#AAAAAAAA.################O#O","AA########.##OOOOOOOOOOOOAAOAOA","..............................P"]},{"file":"screen.14","name":"Djamdjak Rules! ① Felix","group":"Djamdjak Rules!","rows":["AAAAAAAAAAAAA#OAOOOOAAAOOO...OA","AAOOOOOOAAAAA#AA..OOOOOOO..OOOA","AAOOOOOOOOOOOOOA...........OOOA","AA.........................OOOA","AA...........#######...#####OOA","###########..#AAAAO....OOOA#OOA","AAAA#OO......#AAAAO...O.OOA#OOA","OOOO#OO......#AAO....A..OOA#OOA","O...#OO.###########.......A#OOA","O.###O..OAAAAAAAAA#..OAO..A#OOA","O....O..OO#AAA#OAA#......####OA","O....O#...#OOO#.OA#..#####...OA","O....O#..........O#...A..#...OA","O.....#.########..#..O..A....OA","A.....#.OAAO......#..O.O.#A...A","###...#.OOOO........OA.O.#..###","OO................#...O....O...","A...........P.....#............"]},{"file":"screen.15","name":"Djamdjak Rules! ② Kelix","group":"Djamdjak Rules!","rows":["AAAAAAAAAAAAA#OOOOOOAAAOOO.OOOA","AAOOOOOOOOOOO#AO..OOOOOOO..OOOA","AAOOOOOOOOOOOOOO...........OOOA","AA.........................OOOA","AA...........#######...#####OOA","###########..#AAAOO....OOOA#OOA","O.OA#OO......#AAAOO...O.OOA#OOA","O..O#OO......#A_O....A..OOA#OOA","O...#OO.###########.......A#OOA","O.###O..OOAAAAAOOA#..OAO..A#OOA","O....O..OO#OOO#OOA#......####OA","O....O#...#OOO#.OO#..#####...OA","O....O#..........O#...A..#...OA","O.....#.########..#..O..A....OA","A.....#.OAAO......#..O.O.#A...A","###...#.OOOO........OA.O.#..###","OO................#...O....O..A","A...........P.....#...........A"]},{"file":"screen.16","name":"Djamdjak Rules! ③ Zegarelix","group":"Djamdjak Rules!","rows":["AAAAAAAAAAAAA#OOOOOOAAAOOO.OOOA","AAOOOOOOOOOOO#AO..OOOOOOO..OOOA","AAOOOOOOOOOOOOOO...OOOOO...OOOA","AA..OOOOOO...........O.....OOOA","AA...........#######.O.#####OOA","###########..#AAAOO..O.OOOA#OOA","OOOA#OO......#AAAOO..OO.OOA#OOA","OO.O#OO......#A_O....A..OOA#OOA","OO..#OO.###########.......A#OOA","OO###OO.OOAAAAAOOA#..OAO..A#OOA","OO...O..OO#OOO#OOA#......####OA","OO...O#...#OOO#.OO#..#####...OA","OO...O#.....O....O#...A..#...OA","OO....#.########..#..O..A....OA","A.....#.OAAOAAO..A#..O.O.#A...A","###...#.OOOOOOO..A..OA.O.#..###","OO...............A#...O....O..A","A...........P....A#...........A"]},{"file":"screen.17","name":"Djamdjak Rules! ④ Djamdjak","group":"Djamdjak Rules!","rows":["AAAAAAAAAAAAA#OOOOOOAAAOOO.OOOA","AAOOOOOOOOOOO#AO..OOOOOOO..OOOA","AAOOOOOOOOOOOOOO...OOOOO...OOOA","AA..OOOOOO...........O.....OOOA","AA...........#######.O.#####OOA","###########..#AAAAO..O.OOOA#OOA","OOOA#AA......#AAAAO..OO.OOA#OOA","OO.O#OO......#A_OO...A..OOA#OOA","OO..#O..###########.......A#OOA","OO###OOOOOAAAAAOOA#..OAO..A#OOA","OOAAAOOOOO#OOO#OOA#......####OA","OOOOOO#O..#OOO#.OO#..#####...OA","OO....#O....O...OO#..OAAA#...OA","OO....#O########O.#..OAAA....OA","A.....#OOAAAAAAOO.#..OOOO#A...A","###...#OOOOOOOOOO...OAOOO#..###","OO................#.OOO....O..A","A...........P.....#...........A"]},{"file":"screen.18","name":"Djamdjak Rules! ⑤ Super Djamdjak","group":"Djamdjak Rules!","rows":["AAAAAAAAAAAAA#OOOOOOAAAOOOAOOOA","AAOOOOOOOOOOO#AO..OOOOOOOAAOOOA","AAOOOOOOOOOOOOOO...OOOOO.AAOOOA","AA..OOOOOO...........O...AAOOOA","AA...........#######.O.#####OOA","###########..#AAAAO..O.OOOA#OOA","OOOA#AAAAAA..#AAAAO..OO.OOA#OOA","OO.O#OOOOOO..#A_OO...A..OOA#OOA","OO.A#OOO###########......OA#OOA","OO###OOOOOAAAAAOOA#..OAO..A#OOA","OOAAAOOOOO#OOO#OOA#......####OA","OOOOOO#O..#OOO#.OO#..#####AAAOA","OO....#O....O...OO#..OAAA#OOOOA","OO....#O########O.#..OAAA....OA","A.....#OOAAAAAAOO.#..OOOO#AO..A","###...#OOOOOOOOOO...OAOOO#OO###","OO................#.OOO....O..A","A...........P.....#...........A"]},{"file":"screen.19","name":"Concrete Dessert ① Take Your Pick","group":"Concrete Dessert","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AAAAAAAA#OA#AAAAAAAAAAAA#AAAAAA","........#OO#............#......","OOOOO#A##OO#OOOOOOOOOOOO#OOO#A#","OOOOOOOO#OO#............#OOOOOO","........#OO#............#......","........#OO#AAAA#..AAAA##......","AAAA#OOO#OOOOOOOOOOOOOOO#AA#OOO","OOOOOOOO#...............#OOOOOO","OOOOOOOO#............OO.#OOOOOO","........#...............#......","OOOOO...#AAAA#OOOO#AAAA##OOOOOO","##OOOAA##OOOOOOOOOOOOOOO###OOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",".........OOOOOOOOOOOOOOO.......","...............................","..O.O..........._P_.......O.O.."]},{"file":"screen.20","name":"Concrete Dessert ② Climb To Eat","group":"Concrete Dessert","rows":["OOOOOOOOOAOOOOOOOOOOOOOOAOOOOOO","OOOOOOOOOOOAOOOOOOOOOOOOOOOOOOO","AAAAAAAA#OA#AAAAAAAAAAAA#AAAAAA","........#OO#AAAAAAAAAAAA#..O...","OOOOO####OO#OOOOOOOOOOOO#OOO###","OOOOOOOO#OO#.....OO.....#OOOOOO","........#OO#....OOOO....#....O.","........#OO######OO######......","#####OOO#OOOOOOOOOOOOOOO####OOO","OOOOOOOO#OOOOOOOOOOOOOOO#OOOOOO","OOOOOOOO#...............#OOOOOO","........#......O........#OOOOOO","........######OOOO#######...O..","##OOO####OOOOOOOOOOOOOOO###OOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","........OOOOOOOOOOOOOOOOO......","...............................","..O.O.O........._P_............"]},{"file":"screen.21","name":"Concrete Dessert ③ A Stone Course","group":"Concrete Dessert","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AAAAAAAA#AA#AAAAAAAAAAAA#AAAAAA","........#O.#AAAAAAAAAAAA#..O...","OOOOO####O.#OOOOOOOOOOOO#OOO###","OOOOOOOO#O.#.....OO.....#OOOOOO","........#O.#............#......","........#O.######OO######...OOO","#####OOO#OOOOOOOOOOOOOOO####OOO","OOOOOOOO#OOOOOOOOOOOOOOO#OOOOOO","OOOOOOOO#.....OOOO......#OOOOOO","........#.....OOOO......#OOOOOO","........######....#######......","##OOO####OOOOOOOOOOOOOOO###OOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","..OOOOOOOOOOOOOOOOOOOOOOOO.....","...............................","..OOO..........._P_.........O.."]},{"file":"screen.22","name":"Concrete Dessert ④ Stone Cones","group":"Concrete Dessert","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AOOOOOOOOAAAAAAAAAAAAAAA#OOAOOA","AAOOOOOO#AA#AAAAAAAAAAAA#AOOOAA","AAAOO#O##AA#AAOOOOOOOOOO#AAOA##","OOOOOOOO#OO#...OOOOOOOOO#......",".....OOO#OO#....OOOOOOO.#......","......OO#OO#####OO#OOOO##.O....","#####..O#.OOOOOOOOOOOO..####OOO","OOOOOOO.#..OOOOOOOOOO...#OOOOOO",".OOOOO..#...O#OOO..O....#.OOOOO","..OOO...#O...OOO.....O..#..OOO.","...O...O#####.O..P#######...O..","##AAA####AAAAAAAAAAAAAAA###AAAA",".OOOOO.OOOOO.OOOOO.OOOOO.OOOOO.","..OOO...OOO...OOO...OOO...OOO..","...O.....O.....O.....O.....O...","O.....O.....O.....O.....O.....O"]},{"file":"screen.23","name":"Concrete Dessert ⑤ Check Please","group":"Concrete Dessert","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOAAAAAAAAAAAAAAA#OOAOOA","AOOOOOOO#AA#AAAAAAAAAAAA#AOOOAA","AAOOOAOA#AA#AAOOOOOOOOOO#AAOA##","AAAOOOOO#AA#AAAOOOOOOOOO#AAAAAA","....OOOA#..#....OOOOOOO.#......",".....OOA#OO#####OO#OOOO##......","####..OA#.OOOOOOOOOOOO..####OOO","OOOOOOOA#..OOOOOOOOOO...#OOOOOO","OOOOOOOA#AAAO#OOOOAOAAAA#OOOOOO","AAOOOAAA#AAAAOOOOAAAAAAA#AAAOOA","AAOOOAAA#####AOOAA#######AAAOOA","##OOA####AAAAAPAAAAAAAAA###OOOA",".OAOAO.OOOOO.OOOOO.OOOOO.OOOOO.","..OOO...OOO...OOO...OOO...OOO..","O..O..O..O.....O.....O..O..O.O.","............O.....O............"]},{"file":"screen.24","name":"Lotsa Stones ① Stone Roof","group":"Lotsa Stones","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AAAAAAAA#OA#AAAAAAAAAAAA#AAAAAA","........#O.#............#......","OOOOO####O.#OOOOOOOOOOOO#OOO###","OOOOOOOO#O.#............#OOOOOO","........#O.#............#......","........#O.######..######......","#####OOO#OOOOOOOOOOOOOOO####OOO","OOOOOOOO#...............#OOOOOO","OOOOOOOO#...............#OOOOOO","........#...............#......","........######....#######......","##OOO####OOOOOOOOOOOOOOO###OOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",".........OOOOOOOOOOOOOOO.......","...............................","................_P_............"]},{"file":"screen.25","name":"Lotsa Stones ② Apples in the Attic","group":"Lotsa Stones","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AAAAAAAA#OA#AAAAAAAAAAAA#AAAAAA","........#O.#AAAAAAAAAAAA#......","OOOOO####O.#OOOOOOOOOOOO#OOO###","OOOOOOOO#O.#............#OOOOOO","........#O.#............#......","........#O.######..######......","#####OOO#OOOOOOOOOOOOOOO####OOO","OOOOOOOO#OOOOOOOOOOOOOOO#OOOOOO","OOOOOOOO#...............#OOOOOO","........#...............#OOOOOO","........######....#######......","##OOO####OOOOOOOOOOOOOOO###OOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","........OOOOOOOOOOOOOOOOO......","...............................","................_P_............"]},{"file":"screen.26","name":"Lotsa Stones ③ Few More Stones","group":"Lotsa Stones","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AAAAAAAA#AA#AAAAAAAAAAAA#AAAAAA","........#O.#AAAAAAAAAAAA#......","OOOOO####O.#OOOOOOOOOOOO#OOO###","OOOOOOOO#O.#............#OOOOOO","........#O.#............#......","........#O.######..######......","#####OOO#OOOOOOOOOOOOOOO####OOO","OOOOOOOO#OOOOOOOOOOOOOOO#OOOOOO","OOOOOOOO#...............#OOOOOO","........#...............#OOOOOO","........######....#######......","##OOO####OOOOOOOOOOOOOOO###OOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","..OOOOOOOOOOOOOOOOOOOOOOOO.....","...............................","................_P_............"]},{"file":"screen.27","name":"Lotsa Stones ④ Drop'em all","group":"Lotsa Stones","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOAAAAAAAAAAAAAAA#OOAOOA","AOOOOOOO#AA#AAAAAAAAAAAA#AOOOAA","AAOOOAOA#AA#AAOOOOOOOOOO#AAOA##","AAAOOOOO#AA#AAAOOOOOOOOO#AAAAAA","....OOOO#..#....OOOOOOO.#......",".....OOO#OO#####OO#OOOO##......","#####.OO#.OOOOOOOOOOOO..####OOO","OOOOOOOA#..OOOOOOOOOO...#OOOOOO","OOOOOOOA#AAAO#OOOOAOAAAA#OOOOOO","AAOOOAAA#AAAAOOOOAAAAAAA#AAOOOA","AAOOOAAA#####AOOAA#######AAAOOA","##AOA####AAAAAPAAAAAAAAA###AOAA",".OAOAO.OOOOO.OOOOO.OOOOO.OOOOO.","..OOO...OOO...OOO...OOO...OOO..","...O.....O.....O.....O.....O...","..............................."]},{"file":"screen.28","name":"Lotsa Stones ⑤ Stone Cones","group":"Lotsa Stones","rows":["OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","AOOOOOOOOAAAAAAAAAAAAAAA#OOAOOA","AAOOOOOO#AA#AAAAAAAAAAAA#AOOOAA","AAAOO#O##AA#AAOOOOOOOOOO#AAOA##","....OOOO#OO#...OOOOOOOOO#......",".....OOO#..#....OOOOOOO.#......","......OO#OO#AAA#OO#OOOOA#......","AAAA#..O#.OOOOOOOOOOOO..#AA#OOO","OOOOOOO.#..OOOOOOOOOO...#OOOOOO",".OOOOO..#...O#OOO..O....#.OOOOO","..OOO...#....OOO........#..OOO.","...O....#AAA#.O..PAAAAA##...O..","A#AAAAA##AAAAAAAAAAAAAAA#A#AAAA",".OOOOO.OOOOO.OOOOO.OOOOO.OOOOO.","..OOO...OOO...OOO...OOO...OOO..","...O.....O.....O.....O.....O...","..............................."]},{"file":"screen.29","name":"Try This! ① Warming Up","group":"Try This!","rows":["AOOAAAAOOOAAAAAAAAAAAOOAAAAAAAA","AAOOOOOOOOOOOOAAAOOOOOOOOOOOAAA","AAAOOOOOOOOOOOAOAAAAOOOOOOOAAAA","AAAAAAAAAAAAAAAOAAAAOOAAAAAAAAA","AAAAAOOOOO#OOAAOAAOAOOAAAAAOOOO","AAAAAAOOOO#OOAAOAAOO#OOOOOOOOOO","AAAAAAAOOOAAAAAOOOOO#OO###...##","OOOOOOOOOO#AAAAOOOOO#O........O",".........O#AAAAOOOOO#.........O","..........#####O#####.........O","...........OOAAAAAO.#OO.......O","............OOAAAO..AAAAAAAAAAA","###########..OOAO..############","OOOOOOOOA#....OO......#AAOAAAAA","OOOOOOOOO#............#.OOAA...",".........#............#.######.","........................OOOAA#.","P........#............#........"]},{"file":"screen.30","name":"Try This! ② Easy Does It","group":"Try This!","rows":["AOOAAAAOOOAAAAAAAAAAAOOAAAAAAAA","AAOOOOOOOOOOOOAAAOOOOOOOOOOOAAA","AAAOOOOOOOOOOOAOAAAAOOOOOOOAAAA","AAAAAAAAAAAAAAAOAAAAOOAAAAAAAAA","AAAAAOOOOO#OOAAOAAOAOOAAAAAOOOO","AAAAAAOOOO#OOAAOAAOO#OOOOOOOOOO","AAAAAAAOOOAAAAAOOOOO#OO###OOO##","OOOOOOOOOO#AAAAOOOOO#O........O",".........O#AAAAOOOOO#.........O","..........#####O#####.........O","...........OOAAAAAOO#OO.......O","............OOAAAOO.AAAAAAAAAAA","###########..OOAOO.############","OOOOOOOOA#....OOO.....#AAOAAAAA","OOOOOOOOO#.....O......#..OAA...",".........#............#.######.","........................OOOAO#A","P........#............#........"]},{"file":"screen.31","name":"Try This! ③ Not So Easy...","group":"Try This!","rows":["AOOAAAAOOOAAAAAAAAAAAOOAAAAAAAA","AAOOOOOOOOOOOOAAAOOOOOOOOOOOAAA","AAAOOOOOOOOOOOAOAAAAOOOOOOOAAAA","AAAAAAAAAAAAAAAOAAAAOOAAAAAAAAA","AAAAAOOOOO#OOAAOAAOAAOAAAAAOOOO","AAAAAAOOOO#OOAAOAAOO#OOOOOOOOOO","AAAAAAAOOOAAAAAOOOOO#OO###OOO##","OOOOOOOOOO#AAAAOOOOO#O........O",".........O#AAAAOOOOO#.........O","..........#####O#####.........O","...........OOAAAAAOO#OO.......O","............OOAAAOO.AAAAAAAAAAA","A##########..OOAOO.############","OOOOOOOOA#....OOO.....#OOOAAAAA","OOOOOOOOO#.....O......#..OAA...",".........#............#.######.","........................OOOAO#A","P........#............#........"]},{"file":"screen.32","name":"Try This! ④ Now Try This","group":"Try This!","rows":["AAAAAAAOOOAAAOAAAOAAAOOAAAAAAAA","AAAOOOOOOOAAAOAAAOAAAOOOOOOOAAA","AAAAOOOOOOAOOOAOAOOOAOOOOOOAAAA","AAAAAOOOOOOAAAAOAAAAOOOOOOAAAAA","AAAAAAOOOOOAAAAOAAAAOOOOOAAAAAA","AAAAAAAOOOOOOAAOAAOOOOOOAAAAAAA","OOOOOOOOOOOOOAAOAAOOOOOAAAAAAAA","OOOOOOOOOOOOOAAOAAOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","...........OOOOOOOOO...........",".........#..OOOOOOO...OOO......","....OO...#...OOOOO..AAAAAAAAAAA","...OOOO..###..OOO..############","..OOOOOO.#.....O......#AAAAAAAA","#OOOOOOOO#............#OOOOOOOO","AAAAAAAAA#............#.OOOOOOO","AAAAAAAAA..............AAAAAAAA","AAAAAAAAA#............#P......."]},{"file":"screen.33","name":"Try This! ⑤ You Can Do It","group":"Try This!","rows":["AAAAAAAOOOAAAAAAAAAAAOOAAAAAAAA","AAAOOOOOOOOOOOAAAOOOOOOOOOOOAAA","AAAAOOOOOOOOOOAOAOOOOOOOOOOAAAA","AAAAAOOOOOOAAAAOAAAAOOOOOOAAAAA","AAAAAAOOOOOAAAAOAAAAOOOOOAAAAAA","AAAAAAAOOOOOOAAOAAOOOOOOAAAAAAA","OOOOOOOOOOOOOAAOAAOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","...........OOOOOOOOO...........","....OO...#..OOOOOOO..OOOO......","...OOOO..#...OOOOO..AAAAAAAAAAA","#..OOOO..###..OOO.#############","OOOOOOOOO#.....O......#AOOA.OAA","OOOOOOOOO#............#OOOO.OOO","AAAAAAAAA#............#.O.O.OAA","AAAAAAAAA......P........O.O.OAA","AAAAAAAAA#............#......AA"]},{"file":"screen.34","name":"Try This! ⑥ Getting Tough","group":"Try This!","rows":["AOOAAAAOOOAAAAAAAAAAAOOAAAAAAAA","AAOOOOOOOOOOOOAAAOOOOOOOOOOOAAA","AAAOOOOOOOOOOOAOAAAAOOOOOOOAAAA","AAAAAAAAAAAAAAAOAAAAOOAAAAAAAAA","AAAAAOOOOO#OOAAOAAOAAOAAAAAOOOO","AAAAAAOOOO#OOAAOAAOO#OOOOOOOOOO","AAAAAAAOOOAOOAAOOOOO#OO###AAA##","OOOOOOOOOO#AAAAOOOOO#OOOOOOOOOO","OOOOOOOOOO#AAAAOOOOO#.........O","..........#####O#####.........O","...........OOAAAAAOO#OO.......O","............OOAAAOO.AAAAAAAAAAA","###########..OOAOO.############","OOOOOOOOA#....OOO.....#OAOAAAAA","OOOOOOOOO#.....O......#..OAA...",".........#............#.#####O.","........................OOOAOOA","P........#............#........"]},{"file":"screen.35","name":"Try This! ⑦ A Day of Fun","group":"Try This!","rows":["AAAAAAAOOOAAAAAAAAAAAOOAAAAAAAA","AAAOOOOOOOOOOOAAAOOOOOOOOOOOAAA","AAAAOOOOOOOOOOAOAOOOOOOOOOOAAAA","AAAAAOOOOOOAAAAOAAAAOOOOOOAAAAA","AAAAAAOOOOOOOAAOAAOOOOOOOAAAAAA","AAAAAAAOOOOOOAAOAAOOOOOOAAAAAAA","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO","...........OOOOOOOOO...........","....OO...#..OOOOOOO..OOOO......","...OOOO..#...OOOOO..AAAAAAAAAAA","#..OOOO..###..OOO.#############","OOOOOOOOO#.....O......#AAAAAAAA","OOOOOOOOO#............#OOOOOOOO","AAAAAAAAA#............#.OOOOOOO","AAAAAAAAA..............AAAAAAAA","AAAAAAAAAA............AP...O..."]}];
+    const MAPS = EMBEDDED_LEVELS.map(item => ({ ...item }));
+    let currentMap = MAPS[0].rows;
+    let cols = currentMap[0].length;
+    let rows = currentMap.length;
+
+    const CELL = 40;
+
+    // 原版 Mr. Matt 音效（完整对照见 assets/sounds/readme.md）
+    const SOUND_FILES = {
+      pick: "assets/sounds/MM_PICK.WAV",
+      stone: "assets/sounds/MM_STON.WAV",
+      push: "assets/sounds/MM_BOX.WAV",
+      error: "assets/sounds/MM_STUP.WAV",
+      click: "assets/sounds/MM_INP.WAV",
+      kill: "assets/sounds/MM_KILL.WAV",
+      win: "assets/sounds/MM_WIN.WAV"
+    };
+    let audioCtx = null;
+    let soundsLoading = false;
+    const soundBuffers = {};
+    let soundEnabled = true;
+    try { soundEnabled = localStorage.getItem("mr_matt_sound") !== "0"; } catch (e) {}
+    function ensureAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+      if (soundsLoading) return;
+      soundsLoading = true;
+      Object.keys(SOUND_FILES).forEach(function (name) {
+        fetch(SOUND_FILES[name]).then(function (resp) {
+          return resp.ok ? resp.arrayBuffer() : null;
+        }).then(function (data) {
+          return data ? audioCtx.decodeAudioData(data) : null;
+        }).then(function (buf) {
+          if (buf) soundBuffers[name] = buf;
+        }).catch(function () {});
+      });
+    }
+    function playSound(name, volume) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      const buf = soundBuffers[name];
+      if (!buf || !audioCtx) return;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const gain = audioCtx.createGain();
+      gain.gain.value = volume == null ? 0.65 : volume;
+      src.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start();
+    }
+    let lastErrorSound = 0;
+    function playBlocked() {
+      const now = performance.now();
+      if (now - lastErrorSound < 300) return;
+      lastErrorSound = now;
+      playSound("error", 0.35);
+    }
+
+    // 与 push_box 相同的关卡文本解析：忽略空行，短行按最长行补齐
+    function parseLevel(text) {
+      const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
+      const w = lines.reduce((m, line) => Math.max(m, line.length), 0);
+      return lines.map(line => line.padEnd(w, "_"));
+    }
+
+    function rng(seed) {
+      let s = seed >>> 0;
+      return function () {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function makeTile(draw) {
+      const c = document.createElement("canvas");
+      c.width = CELL;
+      c.height = CELL;
+      draw(c.getContext("2d"));
+      return c;
+    }
+
+    // 草地：绿色底 + 深浅不一的斑驳草叶纹理
+    function drawGrass(ctx, seed) {
+      const rand = rng(seed);
+      ctx.fillStyle = "#3d9b2a";
+      ctx.fillRect(0, 0, CELL, CELL);
+
+      const palette = ["#266c18", "#1b5612", "#2f7d1e", "#56bf32", "#6edb3d", "#84e84d"];
+      for (let i = 0; i < 46; i++) {
+        ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
+        const x = Math.floor(rand() * CELL);
+        const y = Math.floor(rand() * CELL);
+        const w = 2 + Math.floor(rand() * 6);
+        const h = 2 + Math.floor(rand() * 5);
+        ctx.fillRect(x, y, w, h);
+        if (rand() < 0.45) ctx.fillRect(x + 2, y - 2, Math.max(1, w - 3), 2);
+        if (rand() < 0.45) ctx.fillRect(x - 2, y + 2, 2, Math.max(1, h - 2));
+      }
+      // 细碎暗点，模拟原图草丛的颗粒感
+      for (let i = 0; i < 24; i++) {
+        ctx.fillStyle = rand() < 0.6 ? "#174910" : "#9bf263";
+        ctx.fillRect(Math.floor(rand() * CELL), Math.floor(rand() * CELL), 1 + Math.floor(rand() * 2), 1 + Math.floor(rand() * 2));
+      }
+    }
+
+    // 红砖：深红底 + 横向砖缝与斑驳纹理
+    function drawBrick(ctx, seed) {
+      const rand = rng(seed);
+      ctx.fillStyle = "#b40a0a";
+      ctx.fillRect(0, 0, CELL, CELL);
+
+      for (let i = 0; i < 34; i++) {
+        ctx.fillStyle = rand() < 0.55 ? "#d01515" : "#930606";
+        ctx.fillRect(Math.floor(rand() * CELL), Math.floor(rand() * CELL), 2 + Math.floor(rand() * 5), 2 + Math.floor(rand() * 4));
+      }
+      ctx.fillStyle = "rgba(60, 0, 0, 0.45)";
+      ctx.fillRect(0, 0, CELL, 2);
+      ctx.fillRect(0, 30, CELL, 2);
+      ctx.fillStyle = "rgba(255, 70, 60, 0.18)";
+      ctx.fillRect(0, 2, CELL, 1);
+      ctx.fillRect(0, 32, CELL, 1);
+      ctx.fillStyle = "rgba(60, 0, 0, 0.3)";
+      const seam = 12 + Math.floor(rand() * 16);
+      ctx.fillRect(seam, 2, 1, 28);
+    }
+
+    // 黑色底板上的白色圆球
+    function drawBall(ctx) {
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(0, 0, CELL, CELL);
+
+      const g = ctx.createRadialGradient(16, 15, 2, 20, 20, 17);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.48, "#ededed");
+      g.addColorStop(0.78, "#c5c5c5");
+      g.addColorStop(1, "#6b6b6b");
+      ctx.beginPath();
+      ctx.arc(20, 20, 17, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      ctx.strokeStyle = "#2b2b2b";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // 左上方柔和亮斑
+      ctx.beginPath();
+      ctx.arc(15, 14, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.fill();
+    }
+
+    // 黑色底板上的红苹果
+    function drawApple(ctx) {
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(0, 0, CELL, CELL);
+
+      // 果柄与绿叶
+      ctx.fillStyle = "#6b4b21";
+      ctx.fillRect(19, 4, 2, 6);
+      ctx.fillStyle = "#3d7a22";
+      ctx.fillRect(21, 3, 4, 3);
+      ctx.fillStyle = "#2c5d18";
+      ctx.fillRect(23, 2, 2, 2);
+
+      // 苹果主体：略带顶端凹陷的圆形
+      ctx.beginPath();
+      ctx.moveTo(20, 10);
+      ctx.bezierCurveTo(14, 6, 6, 9, 5, 18);
+      ctx.bezierCurveTo(4, 29, 11, 36, 20, 35);
+      ctx.bezierCurveTo(29, 36, 36, 29, 35, 18);
+      ctx.bezierCurveTo(34, 9, 26, 6, 20, 10);
+      ctx.closePath();
+      const g = ctx.createRadialGradient(16, 16, 2, 20, 22, 18);
+      g.addColorStop(0, "#ff4444");
+      g.addColorStop(0.55, "#e81010");
+      g.addColorStop(0.88, "#b00404");
+      g.addColorStop(1, "#660202");
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      // 高光（圆角小亮斑）
+      ctx.fillStyle = "rgba(255, 230, 230, 0.6)";
+      ctx.fillRect(24, 20, 7, 7);
+      ctx.fillStyle = "rgba(255, 245, 245, 0.9)";
+      ctx.fillRect(25, 21, 5, 5);
+      ctx.fillRect(26, 20, 3, 7);
+      ctx.fillRect(24, 22, 7, 3);
+    }
+
+    // 黄色笑脸小人（像素风）
+    const PLAYER_SPRITE = [
+      "........YY..........",
+      ".......YLLY.........",
+      "......YLLLLY........",
+      ".....YLLLLLLY.......",
+      "....YLLYYYYLLY......",
+      "...YLLYYYYYYLLY.....",
+      "..YLYYYYYYYYYYLY....",
+      "..YYYYYYYYYYYYYY....",
+      ".YLLYKKYYYYKKYLLY...",
+      ".YLLYKKYYYYKKYLLY...",
+      ".YYYYYYYYYYYYYYYY...",
+      ".YYYYKKKKKKKKYYYY...",
+      "..YYYKKYYYYKKYYY....",
+      "...YYKKKKKKKKYY.....",
+      "....YYYYYYYYYY......",
+      "...GGGGGGGGGGGG.....",
+      "..WWWWWWWWWWWWWW....",
+      ".WWWWWWWWWWWWWWWW...",
+      "..WWWW......WWWW....",
+      "..WWWW......WWWW...."
+    ];
+
+    function drawPlayer(ctx, dead) {
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(0, 0, CELL, CELL);
+      const colors = {
+        Y: "#ffd92b",
+        L: "#fff27a",
+        K: "#1b1408",
+        W: "#f0f0f0",
+        G: "#b4b4a4"
+      };
+      for (let y = 0; y < PLAYER_SPRITE.length; y++) {
+        const row = PLAYER_SPRITE[y];
+        for (let x = 0; x < row.length; x++) {
+          const color = colors[row[x]];
+          if (color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x * 2, y * 2, 2, 2);
+          }
+        }
+      }
+      if (dead) {
+        // 被石头砸中：两只眼睛变成叉叉
+        for (const x0 of [4, 10]) {
+          for (let dy = 0; dy < 4; dy++) {
+            for (let dx = 0; dx < 4; dx++) {
+              const isCross = dx === dy || dx + dy === 3;
+              const ch = PLAYER_SPRITE[8 + dy][x0 + dx];
+              ctx.fillStyle = isCross ? colors.K : (ch === "K" ? colors.Y : colors[ch]);
+              ctx.fillRect((x0 + dx) * 2, (8 + dy) * 2, 2, 2);
+            }
+          }
+        }
+      }
+    }
+
+    const grassTileCache = new Map();
+    const brickTileCache = new Map();
+    function grassTile(r, c) {
+      const k = r + "," + c;
+      if (!grassTileCache.has(k)) grassTileCache.set(k, makeTile(ctx => drawGrass(ctx, (r * 131 + c * 977 + 17) >>> 0)));
+      return grassTileCache.get(k);
+    }
+    function brickTile(r, c) {
+      const k = r + "," + c;
+      if (!brickTileCache.has(k)) brickTileCache.set(k, makeTile(ctx => drawBrick(ctx, (r * 257 + c * 641 + 53) >>> 0)));
+      return brickTileCache.get(k);
+    }
+    const ballTile = makeTile(drawBall);
+    const appleTile = makeTile(drawApple);
+    const playerTile = makeTile(ctx => drawPlayer(ctx, false));
+    const playerDeadTile = makeTile(ctx => drawPlayer(ctx, true));
+
+    const emptyTile = makeTile(ctx => {
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(0, 0, CELL, CELL);
+    });
+
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    // 背景层：不含小人与石头（两者都在动画层绘制）
+    const boardCanvas = document.createElement("canvas");
+    boardCanvas.width = canvas.width;
+    boardCanvas.height = canvas.height;
+    const boardCtx = boardCanvas.getContext("2d");
+    boardCtx.imageSmoothingEnabled = false;
+
+    // 可变地图状态：_ 空地，P 小人所在格，O 石头
+    const grid = currentMap.map(row => row.split(""));
+    let player = { r: 0, c: 0 };
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (grid[r][c] === "P") player = { r, c };
+      }
+    }
+
+    function drawCell(r, c) {
+      const cell = grid[r][c];
+      let tile;
+      if (cell === "#") tile = brickTile(r, c);
+      else if (cell === "A") tile = appleTile;
+      else if (cell === ".") tile = grassTile(r, c);
+      else tile = emptyTile; // 空地、小人与石头所在格
+      boardCtx.drawImage(tile, c * CELL, r * CELL);
+
+      // 每格四边各 1px 黑线，相邻格拼成 2px 网格线
+      boardCtx.strokeStyle = "#000000";
+      boardCtx.lineWidth = 2;
+      boardCtx.strokeRect(c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2);
+    }
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) drawCell(r, c);
+    }
+
+    const DIRS = {
+      ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
+      w: [-1, 0], s: [1, 0], a: [0, -1], d: [0, 1]
+    };
+    const MOVE_DURATION = 28; // 每格平滑移动时长（毫秒，原 140ms 的 5 倍速）
+    const ease = t => t * t * (3 - 2 * t); // smoothstep 平滑加减速
+    const key = (r, c) => r + "," + c;
+    let slowMotion = false;            // 按住 Shift 时动画速度为 10%
+    const moveDuration = () => slowMotion ? MOVE_DURATION * 10 : MOVE_DURATION;
+    let anim = null;                   // 小人移动动画
+    let stoneAnims = new Map();        // 当前石头下落/侧滑动画，key 为 "r,c"
+    let activeStone = null;            // 当前正在下落过程里的石头 {r, c, justFell}
+    let falling = false;               // 是否有石头正在下落
+    let pendingDir = null;             // 动画期间缓存的下一次按键
+    let gameOver = false;              // 小人是否被石头砸死
+    let won = false;                   // 是否吃掉最后一个苹果
+    let currentMapIndex = 0;           // 当前关卡序号
+    let victoryTimer = null;           // 胜利后自动跳关计时器
+    let autoMove = null;               // 点击目的地后的自动连续移动 {targetR, targetC, dir}
+
+    function render(now) {
+      ctx.drawImage(boardCanvas, 0, 0);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c] !== "O") continue;
+          const a = stoneAnims.get(r + "," + c);
+          let x = c * CELL, y = r * CELL;
+          if (a) {
+            const t = Math.min(1, (now - a.start) / a.duration);
+            const e = ease(t);
+            x = (a.fromC + (c - a.fromC) * e) * CELL;
+            y = (a.fromR + (r - a.fromR) * e) * CELL;
+          }
+          ctx.drawImage(ballTile, Math.round(x), Math.round(y));
+        }
+      }
+
+      let px = player.c * CELL, py = player.r * CELL;
+      if (anim) {
+        const t = Math.min(1, (now - anim.start) / anim.duration);
+        const e = ease(t);
+        px = (anim.fromC + (anim.toC - anim.fromC) * e) * CELL;
+        py = (anim.fromR + (anim.toR - anim.fromR) * e) * CELL;
+      }
+      ctx.drawImage(gameOver ? playerDeadTile : playerTile, Math.round(px), Math.round(py));
+    }
+
+    function consumePending() {
+      if (pendingDir) {
+        const dir = pendingDir;
+        pendingDir = null;
+        startMove(dir);
+      }
+    }
+
+    // 自动移动一步；到达目标格、无法继续或游戏结束时停止
+    function continueAutoMove() {
+      if (!autoMove || gameOver || won) {
+        autoMove = null;
+        return;
+      }
+      if (player.r === autoMove.targetR && player.c === autoMove.targetC) {
+        autoMove = null;
+        return;
+      }
+      if (!startMove(autoMove.dir)) autoMove = null;
+    }
+
+    // 步骤 2：全场扫描所有下方是空地、符合下落条件的石头
+    function scanFallableStones() {
+      const result = [];
+      for (let r = rows - 2; r >= 0; r--) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c] === "O" && grid[r + 1][c] === "_") result.push({ r, c });
+        }
+      }
+      return result;
+    }
+
+    // 步骤 3：最下面 > 离小人最近 > 最左边
+    function pickStone(candidates) {
+      let best = null;
+      for (const item of candidates) {
+        const dist = Math.abs(item.r - player.r) + Math.abs(item.c - player.c);
+        if (!best || item.r > best.r ||
+            (item.r === best.r && (dist < best.dist || (dist === best.dist && item.c < best.c)))) {
+          best = { r: item.r, c: item.c, justFell: false, dist };
+        }
+      }
+      return best;
+    }
+
+    // 步骤 4：完整处理选中石头的下落/侧滑；结束后回到步骤 2 重新全场扫描
+    function stepStones() {
+      if (!activeStone) {
+        const candidates = scanFallableStones();
+        if (!candidates.length) {
+          // 全场无可下落石头：恢复小人移动
+          activeStone = null;
+          stoneAnims.clear();
+          falling = false;
+          return false;
+        }
+        activeStone = pickStone(candidates);
+      }
+      const s = activeStone;
+      const r = s.r, c = s.c;
+      if (r >= rows - 1) {
+        // 已到底边，该石头下落流程结束，回到全场扫描
+        activeStone = null;
+        return stepStones();
+      }
+      let toR = -1, toC = -1;
+
+      if (grid[r + 1][c] === "_") {
+        // 下方空地：继续下落一格
+        toR = r + 1;
+        toC = c;
+        s.justFell = true;
+        // 下落一格后，若正下方是小人，游戏结束
+        if (r + 2 < rows && grid[r + 2][c] === "P") gameOver = true;
+      } else if (s.justFell && grid[r + 1][c] === "O") {
+        // 下落一格后下方是石头：优先左侧滑，其次右侧滑
+        const canSlide = dc => {
+          const lc = c + dc;
+          if (lc < 0 || lc >= cols) return false;
+          return grid[r][lc] === "_" && grid[r + 1][lc] === "_";
+        };
+        if (canSlide(-1)) { toR = r + 1; toC = c - 1; }
+        else if (canSlide(1)) { toR = r + 1; toC = c + 1; }
+        s.justFell = true;
+      }
+
+      if (toR < 0) {
+        // 该石头下落流程完整结束：清除选中状态，回到步骤 2 重新全场扫描
+        activeStone = null;
+        return stepStones();
+      }
+
+      stoneAnims.clear();
+      grid[r][c] = "_";
+      drawCell(r, c);
+      grid[toR][toC] = "O";
+      drawCell(toR, toC);
+      stoneAnims.set(key(toR, toC), { fromR: r, fromC: c, start: performance.now(), duration: moveDuration() });
+      activeStone = { r: toR, c: toC, justFell: s.justFell };
+      falling = true;
+      playSound("stone", 0.45);
+      return true;
+    }
+
+    function startMove(dir) {
+      const nr = player.r + dir[0];
+      const nc = player.c + dir[1];
+      if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) { playBlocked(); return false; }
+
+      const target = grid[nr][nc];
+      const canPush = dir[0] === 0 && target === "O" &&
+                      nc + dir[1] >= 0 && nc + dir[1] < cols && grid[nr][nc + dir[1]] === "_";
+      // 空地、草地、苹果可进入；左右遇到石头且石头后方是空地时可推动
+      if (!canPush && target !== "_" && target !== "." && target !== "A") {
+        playBlocked();
+        return false;
+      }
+
+      const fromR = player.r;
+      const fromC = player.c;
+      grid[fromR][fromC] = "_";
+      drawCell(fromR, fromC);
+      player = { r: nr, c: nc };
+
+      const now = performance.now();
+      const duration = moveDuration();
+      anim = { fromR, fromC, toR: nr, toC: nc, start: now, duration };
+      if (canPush) {
+        // 小人与石头共用同一动画时钟，同步移动一格不掉队
+        const br = nr, bc = nc + dir[1];
+        grid[nr][nc] = "P";
+        grid[br][bc] = "O";
+        drawCell(nr, nc);
+        drawCell(br, bc);
+        stoneAnims.clear();
+        stoneAnims.set(key(br, bc), { fromR: nr, fromC: nc, start: now, duration });
+        activeStone = null;
+        playSound("push", 0.5);
+      } else {
+        // 目标格保持原样，等移动结束后再让草地/苹果消失
+        stoneAnims.clear();
+      }
+      requestAnimationFrame(tick);
+      return true;
+    }
+
+    function showGameOver() {
+      playSound("kill", 0.7);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(playerDeadTile, Math.round(player.c * CELL), Math.round(player.r * CELL));
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ff4b4b";
+      ctx.font = "bold 76px monospace";
+      ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 30);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "30px sans-serif";
+      ctx.fillText("小人被石头砸死了", canvas.width / 2, canvas.height / 2 + 34);
+      ctx.fillStyle = "#bbbbbb";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("按 R 重新开始", canvas.width / 2, canvas.height / 2 + 86);
+    }
+
+    function showVictory() {
+      playSound("win", 0.6);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffdf3b";
+      ctx.font = "bold 76px monospace";
+      ctx.fillText("YOU WIN!", canvas.width / 2, canvas.height / 2 - 30);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "30px sans-serif";
+      ctx.fillText("吃掉了最后一个苹果", canvas.width / 2, canvas.height / 2 + 34);
+      ctx.fillStyle = "#bbbbbb";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("即将进入下一关…", canvas.width / 2, canvas.height / 2 + 86);
+      if (victoryTimer) clearTimeout(victoryTimer);
+      victoryTimer = setTimeout(function () {
+        victoryTimer = null;
+        selectMap((currentMapIndex + 1) % MAPS.length);
+      }, 1200);
+    }
+
+    function hasApples() {
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c] === "A") return true;
+        }
+      }
+      return false;
+    }
+
+    function tick(now) {
+      if (anim) {
+        render(now);
+        if (now - anim.start < anim.duration) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        // 到达目标格后，草地/苹果消失
+        const destCell = grid[anim.toR][anim.toC];
+        grid[anim.toR][anim.toC] = "P";
+        drawCell(anim.toR, anim.toC);
+        anim = null;
+        stoneAnims.clear();
+        render(now);
+        if (destCell === "A") playSound("pick", 0.65);
+        // 吃掉最后一个苹果即胜利
+        if (!hasApples()) {
+          won = true;
+          autoMove = null;
+          showVictory();
+          return;
+        }
+        // 一格移动结束后检测石头下落；有石头下落则不允许移动小人
+        if (stepStones()) {
+          requestAnimationFrame(tick);
+        } else if (autoMove) {
+          continueAutoMove();
+        } else {
+          consumePending();
+        }
+      } else if (falling) {
+        render(now);
+        const stepAnim = stoneAnims.values().next().value;
+        if (now - stepAnim.start < stepAnim.duration) {
+          requestAnimationFrame(tick);
+        } else {
+          stoneAnims.clear();
+          render(now);
+          if (gameOver) {
+            autoMove = null;
+            showGameOver();
+            return;
+          }
+          if (stepStones()) {
+            requestAnimationFrame(tick);
+          } else if (autoMove) {
+            continueAutoMove();
+          } else {
+            consumePending();
+          }
+        }
+      }
+    }
+
+    function resetGame() {
+      if (victoryTimer) { clearTimeout(victoryTimer); victoryTimer = null; }
+      autoMove = null;
+      const meta = MAPS[currentMapIndex];
+      const levelIndex = document.getElementById("levelIndex");
+      if (levelIndex) levelIndex.textContent = "第 " + (currentMapIndex + 1) + " / " + MAPS.length + " 关";
+      const levelLabel = document.getElementById("levelLabel");
+      if (levelLabel) {
+        const name = meta ? meta.name : "";
+        levelLabel.textContent = name;
+        levelLabel.title = name;
+      }
+      rows = currentMap.length;
+      cols = currentMap[0].length;
+      canvas.width = cols * CELL;
+      canvas.height = rows * CELL;
+      boardCanvas.width = canvas.width;
+      boardCanvas.height = canvas.height;
+      ctx.imageSmoothingEnabled = false;
+      boardCtx.imageSmoothingEnabled = false;
+
+      grid.length = 0;
+      for (let r = 0; r < rows; r++) {
+        grid[r] = currentMap[r].split("");
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c] === "P") player = { r, c };
+        }
+      }
+      anim = null;
+      stoneAnims.clear();
+      activeStone = null;
+      falling = false;
+      pendingDir = null;
+      gameOver = false;
+      won = false;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) drawCell(r, c);
+      }
+      render(performance.now());
+    }
+
+    resetGame();
+
+    let loadSeq = 0;
+    async function selectMap(index) {
+      const map = MAPS[index];
+      if (!map) return;
+      currentMapIndex = index;
+      const seq = ++loadSeq;
+      let mapRows = map.rows; // 内嵌兜底，file:// 直接打开也能玩全部关卡
+      try {
+        const resp = await fetch("levels/" + map.file);
+        if (resp.ok) {
+          const parsed = parseLevel(await resp.text());
+          if (parsed.length && parsed[0].length) mapRows = parsed;
+        }
+      } catch (e) {}
+      if (seq !== loadSeq) return;
+      currentMap = mapRows;
+      resetGame();
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", function () {
+      playSound("click", 0.35);
+      selectMap((currentMapIndex - 1 + MAPS.length) % MAPS.length);
+    });
+    document.getElementById("btnNext").addEventListener("click", function () {
+      playSound("click", 0.35);
+      selectMap((currentMapIndex + 1) % MAPS.length);
+    });
+    document.getElementById("btnRestart").addEventListener("click", function () {
+      playSound("click", 0.35);
+      resetGame();
+    });
+
+    const btnSound = document.getElementById("btnSound");
+    function updateSoundBtn() {
+      btnSound.textContent = soundEnabled ? "🔊 音效" : "🔇 静音";
+      btnSound.title = soundEnabled ? "关闭音效" : "开启音效";
+    }
+    updateSoundBtn();
+    btnSound.addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem("mr_matt_sound", soundEnabled ? "1" : "0"); } catch (e) {}
+      updateSoundBtn();
+      if (soundEnabled) playSound("click", 0.35);
+    });
+
+    const welcomeModal = document.getElementById("welcomeModal");
+    document.getElementById("welcomeConfirm").addEventListener("click", function () {
+      welcomeModal.classList.add("hidden");
+      welcomeModal.setAttribute("aria-hidden", "true");
+      ensureAudio();
+      playSound("click", 0.35);
+    });
+
+    const helpModal = document.getElementById("helpModal");
+    function setHelpOpen(open) {
+      helpModal.classList.toggle("show", open);
+      helpModal.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) slowMotion = false;
+    }
+    document.getElementById("btnHelp").addEventListener("click", function () {
+      playSound("click", 0.35);
+      setHelpOpen(true);
+    });
+    document.getElementById("btnHelpClose").addEventListener("click", function () {
+      setHelpOpen(false);
+    });
+    helpModal.addEventListener("click", function (e) {
+      if (e.target === helpModal) setHelpOpen(false);
+    });
+
+    (async function init() {
+      try {
+        const resp = await fetch("levels/list.json");
+        if (resp.ok) {
+          const list = await resp.json();
+          if (list && Array.isArray(list.levels) && list.levels.length) {
+            const embeddedByFile = new Map(EMBEDDED_LEVELS.map(item => [item.file, item]));
+            MAPS.length = 0;
+            for (const item of list.levels) {
+              const embedded = embeddedByFile.get(item.file);
+              MAPS.push({ name: item.name, file: item.file, group: embedded && embedded.group, rows: embedded && embedded.rows });
+            }
+          }
+        }
+      } catch (e) {}
+      await selectMap(0);
+    })();
+
+    canvas.addEventListener("pointerdown", function (e) {
+      if (gameOver || won || anim || falling || autoMove) return;
+      const rect = canvas.getBoundingClientRect();
+      const c = Math.floor((e.clientX - rect.left) / rect.width * cols);
+      const r = Math.floor((e.clientY - rect.top) / rect.height * rows);
+      if (r < 0 || r >= rows || c < 0 || c >= cols) return;
+      if (r !== player.r && c !== player.c) return; // 只能点击同一行或同一列
+      if (r === player.r && c === player.c) return;
+      const dir = r === player.r ? [0, Math.sign(c - player.c)] : [Math.sign(r - player.r), 0];
+      autoMove = { targetR: r, targetC: c, dir };
+      e.preventDefault();
+      continueAutoMove();
+    });
+
+    window.addEventListener("pointerdown", function () {
+      if (soundEnabled) ensureAudio();
+    }, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (!welcomeModal.classList.contains("hidden")) return;
+      if (soundEnabled) ensureAudio();
+      if (helpModal.classList.contains("show")) {
+        if (e.key === "Escape") setHelpOpen(false);
+        return;
+      }
+      if (autoMove) return;               // 自动移动完成前禁止任何操作
+      if (e.key === "Shift") {
+        slowMotion = true; // 按住 Shift 时动画速度 10%
+        return;
+      }
+      if (e.key === "q" || e.key === "Q") {
+        if (!e.repeat) selectMap((currentMapIndex - 1 + MAPS.length) % MAPS.length);
+        return;
+      }
+      if (e.key === "p" || e.key === "P") {
+        if (!e.repeat) selectMap((currentMapIndex + 1) % MAPS.length);
+        return;
+      }
+      if (e.key === "r" || e.key === "R") {
+        resetGame();
+        return;
+      }
+      if (gameOver || won) return;
+      const dir = DIRS[e.key] || DIRS[e.key.toLowerCase()];
+      if (!dir) return;
+      e.preventDefault();
+      if (anim || falling) {
+        pendingDir = dir; // 动画或石头下落期间缓存最后一次按键，稳定后再走一格
+      } else {
+        startMove(dir);
+      }
+    });
+
+    window.addEventListener("keyup", function (e) {
+      if (e.key === "Shift") slowMotion = false;
+    });
+    window.addEventListener("blur", function () {
+      slowMotion = false;
+    });
+  </script>
+<script>
+/* 初始化 Google 广告位（与其他游戏同账号同广告位） */
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+</script>
+</body>
+</html>

@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://codejson.cn/games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -183,6 +183,12 @@
   <url>
     <loc>https://codejson.cn/games/breakout_feel/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://codejson.cn/games/mr_matt/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
