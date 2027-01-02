@@ -34,11 +34,10 @@
 | 音效 | 网页触发时机 |
 | --- | --- |
 | `MM_PICK.WAV` | 吃掉一个苹果 |
-| `MM_STON.WAV` | 石头每下落/侧滑一格 |
-| `MM_BOX.WAV` | 左右推动石头 |
-| `MM_STUP.WAV` | 移动被挡住（撞墙、石头后方无空地），带 300ms 节流 |
+| `MM_STON.WAV` | 石头下落/侧滑一格后，下方不是空地（落地/触底）时；继续下落途中不响 |
+| `MM_BOX.WAV` | 左右推动石头；另以低音量、加速播放复用为挖草（0.08 / 1.5x）与走过空地（0.04 / 1.8x）的轻微脚步声，90ms 节流避免连续移动时叠加 |
 | `MM_INP.WAV` | 点击上一关/下一关/重开/帮助按钮 |
 | `MM_KILL.WAV` | 被石头砸中，GAME OVER |
 | `MM_WIN.WAV` | 吃掉最后一个苹果，过关 |
 
-未使用的文件（`MM_NULL`、`MM_ERROR`、`MM_DEBOX`、`MM_ALL`、`MM_SNAP`、`MM_REST`、`MM_TADA`）原样保留，便于后续扩展。
+移动被挡住时不播放 `MM_STUP`（避免误触/连续撞墙时的噪音）。未使用的文件（`MM_NULL`、`MM_ERROR`、`MM_STUP`、`MM_DEBOX`、`MM_ALL`、`MM_SNAP`、`MM_REST`、`MM_TADA`）原样保留，便于后续扩展。
