@@ -2130,6 +2130,280 @@
   document.getElementById('btnHelpClose').addEventListener('click', () => setHelpOpen(false));
   helpModal.addEventListener('click', e => { if (e.target === helpModal) setHelpOpen(false); });
 
+  // ---- 分享海报：使用 Boss 关卡，固定分享内容（无实时战绩数据）----
+  const POSTER_W = 720, POSTER_H = 900;
+  const POSTER_QR_QUIET = 2;
+  // 二维码模块矩阵（版本 3，29×29），内容：https://codejson.cn/games/breakout_feel/
+  const POSTER_QR_MODULES = [
+    '11111110010010110111001111111',
+    '10000010001111110111101000001',
+    '10111010111010010000101011101',
+    '10111010011100110011001011101',
+    '10111010001000110011001011101',
+    '10000010010001111111101000001',
+    '11111110101010101010101111111',
+    '00000000111011101110100000000',
+    '11101111101101010100111000100',
+    '01000000101100011110111001001',
+    '00010110110000001110000110111',
+    '00000001000101011110111000010',
+    '00011111100011100111111001011',
+    '11010001010110001000001001001',
+    '00000010001111000100101011011',
+    '01001100100011111110101001010',
+    '01010011100100100101111001011',
+    '00011000000100001100111001101',
+    '10000011010001000110010100011',
+    '01101001110100001100001011010',
+    '10000011001010011100111110000',
+    '00000000100111001111100010111',
+    '11111110100110100111101011011',
+    '10000010110011100100100011010',
+    '10111010101100111100111110000',
+    '10111010010100101101100110111',
+    '10111010111001000001000111001',
+    '10000010111100010111101010010',
+    '11111110100010001100100010011'
+  ];
+
+  function drawPosterQr(g, x, y, size) {
+    const n = POSTER_QR_MODULES.length;
+    const cell = size / (n + POSTER_QR_QUIET * 2);
+    g.fillStyle = '#ffffff';
+    g.fillRect(x, y, size, size);
+    g.fillStyle = '#141833';
+    for (let r = 0; r < n; r++) {
+      const row = POSTER_QR_MODULES[r];
+      for (let c = 0; c < n; c++) {
+        if (row.charAt(c) !== '1') continue;
+        g.fillRect(x + (c + POSTER_QR_QUIET) * cell, y + (r + POSTER_QR_QUIET) * cell, cell + 0.6, cell + 0.6);
+      }
+    }
+  }
+
+  function buildSharePoster() {
+    const F = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+    const c = document.createElement('canvas');
+    c.width = POSTER_W;
+    c.height = POSTER_H;
+    const g = c.getContext('2d');
+
+    // 背景：与游戏界面一致的暗色霓虹渐变
+    const bg = g.createLinearGradient(0, 0, 0, POSTER_H);
+    bg.addColorStop(0, '#0a0e24');
+    bg.addColorStop(1, '#140d29');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, POSTER_W, POSTER_H);
+    const glows = [
+      [POSTER_W / 2, 30, 440, 'rgba(84,44,160,.42)'],
+      [80, 700, 340, 'rgba(24,88,160,.20)'],
+      [640, 720, 340, 'rgba(160,32,110,.22)']
+    ];
+    glows.forEach(([cx, cy, r, color]) => {
+      const glow = g.createRadialGradient(cx, cy, 10, cx, cy, r);
+      glow.addColorStop(0, color);
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = glow;
+      g.fillRect(0, 0, POSTER_W, POSTER_H);
+    });
+
+    // 顶部标识（固定内容）
+    g.textAlign = 'left';
+    g.fillStyle = '#ff7ab8';
+    g.font = `700 14px ${F}`;
+    g.fillText('BREAKOUT FEEL · 分享海报', 44, 54);
+    g.textAlign = 'right';
+    g.fillStyle = '#8c93b8';
+    g.font = `400 14px ${F}`;
+    g.fillText('codejson.cn', POSTER_W - 44, 54);
+    g.textAlign = 'left';
+
+    // 固定亮点卡片（对应 catch_the_cat 的成绩卡片位置）
+    roundRect(g, 44, 76, POSTER_W - 88, 118, 18);
+    g.fillStyle = 'rgba(23,27,58,.9)';
+    g.fill();
+    g.strokeStyle = 'rgba(150,140,255,.3)';
+    g.lineWidth = 1.5;
+    g.stroke();
+    const highlights = [
+      ['12 关', '手工关卡', '#ff6aa8'],
+      ['Boss 核心', '终关挑战', '#ffc845'],
+      ['8 招', '打击感全开', '#42d8f5'],
+      ['8 种', '胶囊道具', '#eef1ff']
+    ];
+    highlights.forEach(([val, label, color], i) => {
+      const cx = 44 + (POSTER_W - 88) * (i + 0.5) / 4;
+      g.textAlign = 'center';
+      g.fillStyle = color;
+      g.font = `800 ${i === 1 ? 24 : 28}px ${F}`;
+      g.fillText(val, cx, 136);
+      g.fillStyle = '#9ba2c6';
+      g.font = `400 13px ${F}`;
+      g.fillText(label, cx, 168);
+    });
+
+    // BOSS 关卡快照卡片
+    const boardTop = 216;
+    roundRect(g, 44, boardTop, POSTER_W - 88, 480, 18);
+    g.fillStyle = 'rgba(9,13,32,.95)';
+    g.fill();
+    g.strokeStyle = 'rgba(150,140,255,.3)';
+    g.lineWidth = 1.5;
+    g.stroke();
+    g.textAlign = 'center';
+    g.fillStyle = '#ffc845';
+    g.font = `700 15px ${F}`;
+    g.fillText('BOSS 关卡 · 第 12 关', POSTER_W / 2, boardTop + 32);
+
+    // 用游戏自身的 Game 绘制 Boss 核心关卡（不干扰正在进行的对局）
+    const bossCanvas = document.createElement('canvas');
+    const bossGame = new Game(bossCanvas, ALL_ON, true);
+    bossGame.reset(LEVELS.length - 1);
+    bossGame.render();
+    const dpr = bossGame.dpr;
+    const cropY = 56, cropH = 340;
+    const shotW = 380, shotH = shotW * cropH / W;
+    const shotX = (POSTER_W - shotW) / 2, shotY = boardTop + 50;
+    g.save();
+    roundRect(g, shotX, shotY, shotW, shotH, 12);
+    g.clip();
+    g.drawImage(bossCanvas, 0, cropY * dpr, W * dpr, cropH * dpr, shotX, shotY, shotW, shotH);
+    g.restore();
+    roundRect(g, shotX, shotY, shotW, shotH, 12);
+    g.strokeStyle = 'rgba(150,140,255,.35)';
+    g.lineWidth = 1;
+    g.stroke();
+
+    // 页脚 + 二维码（左对齐与卡片左边缘 x=44 对齐）
+    const footY = boardTop + 480 + 20;
+    g.textAlign = 'left';
+    g.fillStyle = '#eef1ff';
+    g.font = `700 18px ${F}`;
+    g.fillText('打砖块 · Boss核心', 44, footY + 28);
+    g.fillStyle = '#9ba2c6';
+    g.font = `400 13px ${F}`;
+    g.fillText('12 关手工关卡，一路打到最后 Boss 核心', 44, footY + 52);
+    g.fillText('顿帧 · 震屏 · 拉近镜头，8 招打击感全开', 44, footY + 72);
+    g.fillStyle = '#ff7ab8';
+    g.font = `700 15px ${F}`;
+    g.fillText('不服你也来试试', 44, footY + 98);
+    const qrSize = 116;
+    const qrX = POSTER_W - 44 - 8 - qrSize;
+    const qrY = footY + 10;
+    roundRect(g, qrX - 8, qrY - 8, qrSize + 16, qrSize + 16, 12);
+    g.fillStyle = '#ffffff';
+    g.fill();
+    g.strokeStyle = '#dbe4f5';
+    g.stroke();
+    drawPosterQr(g, qrX, qrY, qrSize);
+    g.textAlign = 'center';
+    g.fillStyle = '#ffc845';
+    g.font = `600 12px ${F}`;
+    g.fillText('扫码打开游戏', qrX + qrSize / 2, qrY + qrSize + 24);
+    g.textAlign = 'left';
+
+    return c;
+  }
+
+  const shareOverlay = document.getElementById('shareOverlay');
+  const shareImg = document.getElementById('shareImg');
+  const shareHint = document.getElementById('shareHint');
+  const shareToast = document.getElementById('shareToast');
+  const POSTER_FILE = '打砖块-Boss核心-分享海报.png';
+  const POSTER_TEXT = '打砖块 · Boss核心关卡，8 招打击感全开，扫码来挑战！';
+  let posterUrl = '';
+
+  function showShareToast(msg) {
+    shareToast.textContent = msg;
+    shareToast.classList.add('show');
+    clearTimeout(showShareToast._t);
+    showShareToast._t = setTimeout(() => shareToast.classList.remove('show'), 2200);
+  }
+  function posterDataToBlob(url) {
+    const parts = url.split(',');
+    const binary = atob(parts[1]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: 'image/png' });
+  }
+  function getPosterUrl() {
+    if (!posterUrl) posterUrl = buildSharePoster().toDataURL('image/png');
+    return posterUrl;
+  }
+  function setShareOpen(open) {
+    if (open) {
+      try { shareImg.src = getPosterUrl(); }
+      catch (e) { showShareToast('海报生成失败'); return; }
+      shareHint.classList.remove('show');
+      shareHint.textContent = '';
+      shareOverlay.classList.add('show');
+      shareOverlay.setAttribute('aria-hidden', 'false');
+    } else {
+      shareOverlay.classList.remove('show');
+      shareOverlay.setAttribute('aria-hidden', 'true');
+    }
+  }
+  document.getElementById('btnShare').addEventListener('click', () => setShareOpen(true));
+  document.getElementById('btnShareClose').addEventListener('click', () => setShareOpen(false));
+  shareOverlay.addEventListener('click', e => { if (e.target === shareOverlay) setShareOpen(false); });
+  document.getElementById('btnShareDownload').addEventListener('click', () => {
+    if (!posterUrl) return;
+    try {
+      const link = document.createElement('a');
+      link.download = POSTER_FILE;
+      link.href = posterUrl;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showShareToast('海报图已保存');
+    } catch (e) { showShareToast('保存失败'); }
+  });
+  document.getElementById('btnShareSystem').addEventListener('click', () => {
+    if (!posterUrl) return;
+    const fail = (msg) => { shareHint.textContent = msg; shareHint.classList.add('show'); };
+    if (!navigator.share) { fail('当前浏览器不支持系统分享：可长按上方图片分享。'); return; }
+    const pageUrl = /^https?:\/\//.test(location.href) ? location.href : '';
+    const textPayload = { title: '打砖块 · 分享海报', text: POSTER_TEXT };
+    if (pageUrl) textPayload.url = pageUrl; else textPayload.text += ' ' + location.href;
+
+    let file = null;
+    try { file = new File([posterDataToBlob(posterUrl)], POSTER_FILE, { type: 'image/png' }); } catch (e) { file = null; }
+    let payload = textPayload;
+    if (file) {
+      try {
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          payload = { title: '打砖块 · 分享海报', text: POSTER_TEXT, files: [file] };
+        }
+      } catch (e) { /* 不支持带文件分享 */ }
+    }
+    const fallback = () => fail('系统分享未打开：可长按上方图片分享，或点浏览器右上角菜单分享。');
+    const onFail = (err) => {
+      if (err && err.name === 'AbortError') return;
+      if (payload.files) {
+        const retry = navigator.share(textPayload);
+        if (retry && retry.catch) retry.catch((e2) => { if (e2 && e2.name === 'AbortError') return; fallback(); });
+        return;
+      }
+      fallback();
+    };
+    try {
+      const result = navigator.share(payload);
+      if (result && result.catch) result.catch(onFail);
+    } catch (e) { onFail(e); }
+  });
+  document.getElementById('btnShareCopy').addEventListener('click', () => {
+    if (!posterUrl || !navigator.clipboard || !window.ClipboardItem) { showShareToast('暂不支持复制'); return; }
+    try {
+      const item = new ClipboardItem({ 'image/png': posterDataToBlob(posterUrl) });
+      const result = navigator.clipboard.write([item]);
+      if (result && result.then) {
+        result.then(() => showShareToast('海报图已复制')).catch(err => {
+          showShareToast(err && err.name === 'NotAllowedError' ? '浏览器未授权剪贴板，请改用下载' : '复制失败');
+        });
+      }
+    } catch (e) { showShareToast('复制失败'); }
+  });
+
   // 控制状态
   let paused = false;
   const keys = { left: false, right: false };
@@ -2148,7 +2422,7 @@
   }
   // 监听整个窗口：鼠标 / 触摸离开画布区域时依然能控制挡板（坐标按画布水平范围换算并自动夹到边界）
   window.addEventListener('pointermove', e => {
-    if (paused) return;
+    if (paused || shareOverlay.classList.contains('show') || helpModal.classList.contains('show')) return;
     juice.setPaddle(pointerToX(e, canvasJuice));
   });
 
@@ -2159,7 +2433,7 @@
     if (e.key === ' ') { e.preventDefault(); launchBall(); }
     if (e.key === 'p' || e.key === 'P') togglePause();
     if (e.key === 'r' || e.key === 'R') restart();
-    if (e.key === 'Escape') setHelpOpen(false);
+    if (e.key === 'Escape') { setShareOpen(false); setHelpOpen(false); }
   });
   window.addEventListener('keyup', e => {
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;

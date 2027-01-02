@@ -133,6 +133,13 @@
     box-shadow:0 6px 22px rgba(255,90,130,.35);
   }
   .btn.primary:hover{ filter:brightness(1.08) }
+  .btn.btn-share{
+    width:auto; padding:0 16px; border-radius:999px;
+    gap:7px; font-size:14px; font-weight:600; letter-spacing:1px;
+    color:#ffd6e8; border-color:rgba(255,120,190,.55);
+    background:rgba(70,34,72,.8);
+  }
+  .btn.btn-share:hover{ color:#fff; background:rgba(110,46,100,.9); border-color:rgba(255,120,190,.85) }
 
   .modal{
     position:fixed; inset:0; z-index:40;
@@ -219,6 +226,64 @@
     .help-grid{ grid-template-columns:1fr }
   }
 
+  /* 分享海报弹窗（布局参考 catch_the_cat，固定分享内容） */
+  .share-overlay{
+    position:fixed; inset:0; z-index:60;
+    display:none; align-items:center; justify-content:center; padding:20px;
+    background:rgba(4,6,18,.78); backdrop-filter:blur(6px);
+  }
+  .share-overlay.show{ display:flex }
+  .share-card{
+    position:relative; width:min(520px,100%); max-height:92vh; overflow-y:auto;
+    display:flex; flex-direction:column; gap:14px; padding:20px;
+    background:linear-gradient(160deg,#171b3a,#10132c);
+    border:1px solid rgba(150,140,255,.35); border-radius:18px;
+    box-shadow:0 24px 70px rgba(0,0,0,.6);
+  }
+  .share-head{ font-size:17px; font-weight:700; color:#eef1ff; letter-spacing:1px }
+  .share-close{
+    position:absolute; top:12px; right:14px; appearance:none; border:none;
+    background:transparent; color:#9ba2c6; font-size:24px; line-height:1;
+    padding:2px 6px; cursor:pointer;
+  }
+  .share-close:hover{ color:#fff }
+  .share-preview{
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    background:#090d20; max-height:58vh; overflow-y:auto;
+  }
+  .share-preview img{
+    display:block; width:100%; height:auto;
+    -webkit-touch-callout:default; -webkit-user-select:auto; user-select:auto;
+    pointer-events:auto; touch-action:auto;
+  }
+  .share-actions{ display:flex; gap:8px; flex-wrap:wrap }
+  .share-actions button{
+    flex:1 1 0; min-width:100px; padding:9px 10px; font-family:inherit;
+    font-size:13px; font-weight:600; border-radius:999px; cursor:pointer;
+    color:#eef1ff; background:rgba(40,44,88,.8); border:1px solid rgba(140,150,240,.35);
+    transition:background .15s;
+  }
+  .share-actions button:hover{ background:rgba(60,64,120,.9) }
+  .share-actions .share-primary{
+    background:linear-gradient(90deg,#ff5c8a,#ff8d4d); border:none; color:#fff;
+    box-shadow:0 6px 22px rgba(255,90,130,.35);
+  }
+  .share-actions .share-primary:hover{ filter:brightness(1.08) }
+  .share-hint{ display:none; margin:0; font-size:12px; line-height:1.6; color:#9ba2c6 }
+  .share-hint.show{ display:block }
+  .share-toast{
+    position:fixed; left:50%; bottom:34px; z-index:80; transform:translate(-50%,14px);
+    opacity:0; pointer-events:none; padding:10px 18px; border-radius:10px;
+    font-size:13px; background:rgba(40,44,88,.96); color:#eef1ff;
+    border:1px solid rgba(150,140,255,.35);
+    box-shadow:0 12px 32px rgba(0,0,0,.35); transition:opacity .2s, transform .2s;
+  }
+  .share-toast.show{ opacity:1; transform:translate(-50%,0) }
+  @media (max-width:640px){
+    .share-actions{ flex-direction:column }
+    .share-actions button{ width:100% }
+  }
+
   /* Google 广告位（与其他游戏同账号同广告位） */
   .ad-container{margin-top:24px; width:100%; display:flex; justify-content:center; z-index:10; position:relative; min-height:90px}
   .ad-container ins{display:block; width:728px; max-width:100%; min-height:90px}
@@ -257,6 +322,12 @@
   <button class="btn" id="btnRestart" title="重新开始" aria-label="重新开始">🔄</button>
   <button class="btn" id="btnSound" title="音效开关" aria-label="音效开关">🔊</button>
   <button class="btn" id="btnHelp" title="游戏说明" aria-label="游戏说明">📖</button>
+  <button class="btn btn-share" id="btnShare" title="分享海报" aria-label="分享海报">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+      <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+    </svg><span>分享</span>
+  </button>
 </div>
 
 <div class="modal" id="helpModal" aria-hidden="true">
@@ -268,6 +339,21 @@
     <div class="modal-body" id="helpBody"></div>
   </div>
 </div>
+
+<div class="share-overlay" id="shareOverlay" aria-hidden="true">
+  <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="share-close" id="btnShareClose" aria-label="关闭">×</button>
+    <div class="share-head" id="shareTitle">分享海报</div>
+    <div class="share-preview"><img id="shareImg" alt="打砖块 Boss核心 分享海报" /></div>
+    <div class="share-actions">
+      <button type="button" class="share-primary" id="btnShareDownload">下载海报图</button>
+      <button type="button" id="btnShareSystem">系统分享</button>
+      <button type="button" id="btnShareCopy">复制图片</button>
+    </div>
+    <p class="share-hint" id="shareHint"></p>
+  </div>
+</div>
+<div class="share-toast" id="shareToast"></div>
 
 <div class="ad-container">
   <ins class="adsbygoogle"
